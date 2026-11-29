@@ -34,7 +34,7 @@ export const MEMBER_GROUPS: Record<MemberGroup, string> = {
 export const MEMBERS: readonly Member[] = [
   /* ---------------- 小组成员 ---------------- */
   { id: 'shutiaoqiepian', name: '薯条切片', group: 'core', titles: ['首领', '海口市摄影家协会成员'] },
-  { id: 'duo', name: 'DUO', group: 'core', titles: ['审核员'] },
+  { id: 'duo', name: 'DUO', group: 'core', titles: ['审核员', '海口市摄影家协会会员', 'nisi地标摄影师'] },
   {
     id: 'kelei',
     name: '柯雷',
@@ -44,6 +44,8 @@ export const MEMBERS: readonly Member[] = [
   { id: 'baoxue', name: '暴雪踏墨行', group: 'core', titles: ['审核员'] },
   { id: 'echoism', name: 'ECHOISM', group: 'core', titles: [] },
   { id: 'zhangyuanhu', name: '张源潮', group: 'core', titles: [] },
+  { id: 'ueimh2', name: '無爲', group: 'core', titles: ['海口市摄影家协会会员'] },
+  { id: 'ucp6fy', name: '罗伯斯庇尔', group: 'core', titles: [] },
 
   /* ---------------- 交流群成员 ---------------- */
   {
