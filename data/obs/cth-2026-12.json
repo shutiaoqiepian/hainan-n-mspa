@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "rows": [
+  {
+   "spot": "cj-qizhiwan",
+   "name": "昌江棋子湾",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 19.36,
+   "lon": 108.68,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 949,
+   "cloudPixels": 949,
+   "cloudFraction": 1,
+   "meanCloudTopM": 2843,
+   "bands": {
+    "below2km": 693,
+    "2to5km": 0,
+    "5to8km": 56,
+    "above8km": 200
+   },
+   "bandFraction": {
+    "below2km": 0.73,
+    "2to5km": 0,
+    "5to8km": 0.059,
+    "above8km": 0.211
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "cm-yingbin",
+   "name": "澄迈盈滨半岛",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 19.95,
+   "lon": 110.13,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 940,
+   "cloudPixels": 940,
+   "cloudFraction": 1,
+   "meanCloudTopM": 4121,
+   "bands": {
+    "below2km": 618,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 322
+   },
+   "bandFraction": {
+    "below2km": 0.657,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 0.343
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "df-yulinzhou",
+   "name": "东方鱼鳞洲",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 19.1,
+   "lon": 108.62,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 1021,
+   "cloudPixels": 1021,
+   "cloudFraction": 1,
+   "meanCloudTopM": 3131,
+   "bands": {
+    "below2km": 710,
+    "2to5km": 0,
+    "5to8km": 56,
+    "above8km": 255
+   },
+   "bandFraction": {
+    "below2km": 0.695,
+    "2to5km": 0,
+    "5to8km": 0.055,
+    "above8km": 0.25
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "hk-xihai",
+   "name": "海口西海岸观海台",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 20.026,
+   "lon": 110.285,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 914,
+   "cloudPixels": 914,
+   "cloudFraction": 1,
+   "meanCloudTopM": 3865,
+   "bands": {
+    "below2km": 626,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 288
+   },
+   "bandFraction": {
+    "below2km": 0.685,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 0.315
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "ld-longmuwan",
+   "name": "乐东龙沐湾",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 18.55,
+   "lon": 108.72,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 1024,
+   "cloudPixels": 1024,
+   "cloudFraction": 1,
+   "meanCloudTopM": 3090,
+   "bands": {
+    "below2km": 738,
+    "2to5km": 0,
+    "5to8km": 84,
+    "above8km": 202
+   },
+   "bandFraction": {
+    "below2km": 0.721,
+    "2to5km": 0,
+    "5to8km": 0.082,
+    "above8km": 0.197
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "lg-jiao",
+   "name": "临高角",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 19.92,
+   "lon": 109.68,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 916,
+   "cloudPixels": 916,
+   "cloudFraction": 1,
+   "meanCloudTopM": 2523,
+   "bands": {
+    "below2km": 756,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 160
+   },
+   "bandFraction": {
+    "below2km": 0.825,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 0.175
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "sy-tianya",
+   "name": "三亚天涯海角",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 18.3,
+   "lon": 109.35,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 1024,
+   "cloudPixels": 1024,
+   "cloudFraction": 1,
+   "meanCloudTopM": 2748,
+   "bands": {
+    "below2km": 788,
+    "2to5km": 0,
+    "5to8km": 44,
+    "above8km": 192
+   },
+   "bandFraction": {
+    "below2km": 0.77,
+    "2to5km": 0,
+    "5to8km": 0.043,
+    "above8km": 0.188
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  },
+  {
+   "spot": "wzs-main",
+   "name": "五指山主峰",
+   "date": "2026-12-01",
+   "layer": "MODIS_Terra_Cloud_Top_Height_Day",
+   "lat": 18.9,
+   "lon": 109.68,
+   "tile": "6/51/28",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Cloud_Top_Height_Day/default/2026-12-01/GoogleMapsCompatible_Level6/6/51/28.png",
+   "pixels": 1024,
+   "validPixels": 1024,
+   "cloudPixels": 1024,
+   "cloudFraction": 1,
+   "meanCloudTopM": 922,
+   "bands": {
+    "below2km": 1024,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 0
+   },
+   "bandFraction": {
+    "below2km": 1,
+    "2to5km": 0,
+    "5to8km": 0,
+    "above8km": 0
+   },
+   "unknownColors": [],
+   "note": "MODIS Terra 白天过境（约 13:30 地方时），不是日落时刻；取 32px≈78 km 邻域；只有\"有云顶反演\"的像素会被着色，透明=晴空或无反演（不计入，也不当 0 米云）"
+  }
+ ],
+ "generatedAt": "2026-12-02T10:31:34Z",
+ "layer": "MODIS_Terra_Cloud_Top_Height_Day (NASA GIBS)"
+}
