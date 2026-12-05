@@ -71,6 +71,10 @@ Vue 3 + TypeScript + Vite 多页应用，部署在 Cloudflare Pages（构建命�
 
 ## 2. 三条硬约束
 
+> 这三条管的是「**AI 怎么改算法**」。
+> 若主人给你的是 `docs/项目开发提示词模板库.md` 里的需求，按那里的「五条铁律」执行
+> （先问后做、确定与猜测分开、引用要有出处、分步确认、结论可验证）——两套对象不同，不冲突。
+
 > ⚠️ **2026-11-07 授权变更**：主人明确表示「**为了优化算法，修改是允许的**」。
 > 因此第 1 条从「不许改公式」下调为「**可以改，但必须版本化 + 有证据**」。
 > 完整条款见 [`docs/ALGORITHM-COLLAB.md`](docs/ALGORITHM-COLLAB.md) 第一节。
@@ -126,7 +130,7 @@ grep -rn "挂起决定" src/
 ```bash
 node node_modules/vue-tsc/bin/vue-tsc.js --noEmit   # vue-tsc 不在 PATH 里
 npm run build
-node tools/test-boundaries.mjs                      # 53 项：边界 + 六档映射 + 区间档位
+node tools/test-boundaries.mjs                      # 54 项：边界 + 六档映射 + 区间档位
 node tools/test-physics.mjs                         # 23 项物理
 node tools/test/text-lint.mjs                       # 预测页文案穷举自检（7680 + 324 组合）
 ```
