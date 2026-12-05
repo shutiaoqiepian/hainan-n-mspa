@@ -38,7 +38,7 @@
   margin: 0 0 16px;
   break-inside: avoid;
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--r-md);
   overflow: hidden;
   background: var(--surface-solid);
   cursor: zoom-in;
@@ -113,7 +113,7 @@
   }
   .wall figure {
     margin-bottom: 10px;
-    border-radius: 10px;
+    border-radius: var(--r-md);
   }
   /* 竖构图超过 1.25 高的图在两列里会变成一条竖长条，把整列拉长。
      统一限高，宁可裁掉一点上下，也别让 9 张图占出 6 屏。 */

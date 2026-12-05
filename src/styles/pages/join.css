@@ -82,7 +82,7 @@
 .join-tip {
   margin: 0;
   padding: 16px 20px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--accent-a-soft);
   border: 1px solid var(--accent-a-line);
   color: var(--text-2);
@@ -92,7 +92,7 @@
   width: 190px;
   height: 190px;
   border: 1.5px dashed var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   display: flex;
   align-items: center;
   justify-content: center;

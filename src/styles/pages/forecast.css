@@ -128,7 +128,7 @@
   align-items: center;
   gap: 20px;
   padding: 15px 22px;
-  border-radius: 16px;
+  border-radius: var(--r-lg);
   background: var(--glass);
   border: 1px solid var(--line);
   backdrop-filter: blur(18px) saturate(140%);
@@ -194,7 +194,7 @@
   color: var(--muted);
   margin-left: 8px;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   background: var(--fill-2);
 }
 
@@ -224,7 +224,7 @@
   margin-top: 7px;
   font-size: 12px;
   padding: 2px 9px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   background: var(--accent-a-soft);
   color: var(--link);
 }
@@ -245,7 +245,7 @@
   font-size: 14.5px;
   line-height: 1.9;
   border: 1px dashed var(--line-strong);
-  border-radius: 16px;
+  border-radius: var(--r-lg);
 }
 
 .fc-note {
@@ -333,7 +333,7 @@
 .ref-disclaimer {
   margin: 0 0 26px;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--fill-1);
   border: 1px solid var(--fill-2);
   font-size: 12.8px;
@@ -409,7 +409,7 @@
   gap: 8px;
   align-items: center;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   font-size: 13.5px;
   color: var(--text-2);
   font-variant-numeric: tabular-nums;
@@ -442,7 +442,7 @@
   flex: 0 0 auto;
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--fill-1);
   color: var(--muted);
@@ -466,7 +466,7 @@
   flex: 0 0 auto;
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--fill-1);
   color: var(--muted);
@@ -523,7 +523,7 @@
   width: 100%;
   max-width: 460px;
   padding: 32px 30px 26px;
-  border-radius: 22px;
+  border-radius: var(--r-lg);
 }
 
 .fb-close {
@@ -590,7 +590,7 @@
   width: 100%;
   margin-bottom: 10px;
   padding: 12px 14px;
-  border-radius: 11px;
+  border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: var(--fill-1);
   color: var(--text);
@@ -692,7 +692,7 @@
    时间条：预报对象 / 数据更新 / 数据来源
    ============================================================ */
 
-.fc-timebar { padding: 18px 22px; margin: 0 0 18px; border-radius: 16px; }
+.fc-timebar { padding: 18px 22px; margin: 0 0 18px; border-radius: var(--r-lg); }
 
 .fct-grid {
   display: grid;
@@ -739,7 +739,7 @@
 .fc-detail-btn {
   flex: 0 0 auto;
   padding: 8px 14px;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--fill-1);
   color: var(--muted);
@@ -763,7 +763,7 @@
    预报详情面板
    ============================================================ */
 
-.fcd { padding: 24px 26px 26px; border-radius: 16px; margin: 0 0 6px; }
+.fcd { padding: 24px 26px 26px; border-radius: var(--r-lg); margin: 0 0 6px; }
 
 .fcd-top {
   display: flex;
@@ -814,7 +814,7 @@
 .fcd-headline {
   margin: 0 0 20px;
   padding: 12px 16px;
-  border-radius: 11px;
+  border-radius: var(--r-md);
   background: var(--accent-a-soft);
   border-left: 3px solid var(--accent-a-line);
   font-size: 14px;
@@ -872,7 +872,7 @@
 
 .fcd-tipcard {
   padding: 12px 14px;
-  border-radius: 11px;
+  border-radius: var(--r-md);
   background: var(--fill-1);
   border: 1px solid var(--fill-2);
   font-size: 12.8px;
@@ -968,7 +968,7 @@
    摄影天象词库
    ============================================================ */
 
-.fc-pheno { margin: 34px 0 22px; padding: 28px 30px; border-radius: 18px; }
+.fc-pheno { margin: 34px 0 22px; padding: 28px 30px; border-radius: var(--r-lg); }
 
 .fc-pheno-title { margin: 0 0 12px; font-size: 22px; letter-spacing: 0.03em; }
 
@@ -985,7 +985,7 @@
 .fc-pheno-rarity {
   margin: -6px 0 20px;
   padding: 9px 13px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--fc-line, var(--line));
   background: var(--fill-1);
   font-size: 12.2px;
@@ -1003,7 +1003,7 @@
 }
 
 .fc-pheno-group {
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--fill-2);
   background: var(--fill-1);
   padding: 12px 16px;
@@ -1132,7 +1132,7 @@ button.fcp-row {
   font-size: inherit;
   text-align: left;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   transition: background 0.18s ease;
 }
 
@@ -1174,7 +1174,7 @@ button.fcp-row {
 .fcp-note {
   margin: 2px 0 8px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   background: var(--accent-a-soft);
   border-left: 2px solid var(--accent-a-line);
   font-size: 12.2px;
@@ -1257,7 +1257,7 @@ button.fcp-row {
 .fcd-conflict {
   margin: 14px 0 0;
   padding: 12px 15px;
-  border-radius: 11px;
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--warn) 10%, transparent);
   border-left: 3px solid color-mix(in srgb, var(--warn) 65%, transparent);
 }

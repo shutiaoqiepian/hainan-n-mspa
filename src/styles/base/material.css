@@ -1,0 +1,112 @@
+/* ============================================================
+   材质分层（2026-12-05）
+   ------------------------------------------------------------
+   HIG liquid-glass.md › The two layers 把界面分成两层：
+     · Content layer（内容层）：文字、图片、列表、数据表。
+       这一层需要深度时用**标准材质**，绝不用 Liquid Glass。
+     · Functional layer（功能层）：导航栏、工具栏、弹层、浮层。
+       Liquid Glass 只属于这里。
+
+   改之前本站 29 处玻璃里大部分是内容卡：决策卡、数据表、成员卡、
+   引言块、入口卡。问题有三个：
+     1. 背后内容滚过时卡片颜色一直在变，预报页那种密集数字读起来累；
+     2. 作品照片是主角，玻璃卡会抢照片的戏；
+     3. backdrop-filter 很贵，几十处玻璃在手机上费电。
+
+   ★ 所以本文件只做一件事：把内容卡改成实色底 + 1px 描边。
+     浮层（.nav / .theme-switch / .fc-modes / 灯箱 / 弹窗 .fb-panel /
+     .card-modal / toast）一律不动 —— 那些本来就该是玻璃。
+
+   ★ 本文件必须排在 liquid.css / liquid-motion.css / theme-modes.css 之后，
+     performance.css 之前：它要覆盖前面三处的玻璃声明，
+     而 performance.css 必须保持最后（它要压掉全站 backdrop-filter）。 */
+
+.dh,
+.fc-rank,
+.fcd2-card,
+.fc-hours2,
+.fc-fold,
+.fc-tipcard,
+.fcm-table,
+.glass,
+.fc-row,
+.fc-timebar,
+.fcd,
+.fc-pheno,
+.fc-note,
+.fc-refs,
+.member,
+.login-card,
+.login-side,
+.card,
+.step,
+.home-entry,
+.home-join,
+.quote {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 玻璃的光学细节（指针跟随高光 / 顶沿一线反光）对实色卡没有意义，关掉。
+   保留 ::before / ::after 的 content 不变，只是不显示，避免影响别的层叠。 */
+.dh::before,
+.dh::after,
+.fc-rank::before,
+.fc-rank::after,
+.fcd2-card::before,
+.fcd2-card::after,
+.fc-hours2::before,
+.fc-hours2::after,
+.fc-fold::before,
+.fc-fold::after,
+.fc-tipcard::before,
+.fc-tipcard::after,
+.fcm-table::before,
+.fcm-table::after,
+.glass::before,
+.glass::after,
+.fc-row::before,
+.fc-row::after,
+.fc-timebar::before,
+.fc-timebar::after,
+.fcd::before,
+.fcd::after,
+.fc-pheno::before,
+.fc-pheno::after,
+.fc-note::before,
+.fc-note::after,
+.fc-refs::before,
+.fc-refs::after,
+.member::before,
+.member::after,
+.login-card::before,
+.login-card::after,
+.login-side::before,
+.login-side::after,
+.card::before,
+.card::after,
+.step::before,
+.step::after,
+.home-entry::before,
+.home-entry::after,
+.home-join::before,
+.home-join::after,
+.quote::before,
+.quote::after {
+  display: none;
+}
+
+/* 悬停：实色卡不再换底色（原来靠 --glass-hover 半透明叠一层），
+   只保留「抬起 + 描边加深」，语义更干净，也少一次重绘。 */
+.card:hover,
+.step:hover,
+.member:hover,
+.home-entry:hover,
+.home-join:hover {
+  background: var(--surface-solid);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
+}

@@ -15,12 +15,11 @@ const editOpen = ref(false)
 const coreMembers = computed(() => MEMBERS.filter((m) => m.group !== 'community'))
 const communityMembers = computed(() => MEMBERS.filter((m) => m.group === 'community'))
 
-/** 顶部概览：让「分配作者 → 成员卡长出作品」这件事在页面上可见 */
+/** 顶部概览：让「分配作者 → 成员卡长出作品」这件事在页面上可见。
+ *  2026-12-05：删掉了「N 位成员有作品」。目前只有 1 位成员有作品，
+ *  这句话等于在页头宣布「这站只有一个人在发图」，对新站是减分。 */
 const totalWorks = computed(() => PHOTOS.length)
 const pendingWorks = computed(() => PHOTOS.filter((p) => !p.a || p.a === '待署名').length)
-const coveredMembers = computed(() =>
-  MEMBERS.filter((m) => PHOTOS.some((p) => p.a === m.name)).length
-)
 
 function lockScroll(on: boolean): void {
   document.body.style.overflow = on ? 'hidden' : ''
@@ -76,7 +75,6 @@ onBeforeUnmount(() => {
       <p>小组成员与交流群成员。排名不分先后，每一位都在按下快门。</p>
       <div class="member-stats reveal">
         <span>已收录 <b>{{ totalWorks }}</b> 张作品</span>
-        <span><b>{{ coveredMembers }}</b> 位成员有作品</span>
         <span v-if="pendingWorks">还有 <b>{{ pendingWorks }}</b> 张待署名</span>
       </div>
     </div>

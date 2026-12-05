@@ -19,6 +19,14 @@ interface StripItem {
 }
 
 const works = worksOf(props.member.name)
+
+/**
+ * 首字母头像：不是占位图，是这个成员的标识（有作品的人也一起有）。
+ * 取名字第一个字符：中文取首字，英文取首字母，统一转大写。
+ * 之前这里是一个 62px 虚线空框，被上一轮明确否掉（"占掉整张卡最大的视觉重量"），
+ * 所以改成圆形首字母——语义是"这是这个人"，不是"这里缺一张图"。
+ */
+const initial = props.member.name.trim().charAt(0).toUpperCase()
 const strip = ref<StripItem[]>(
   works.slice(0, 4).map((photo) => ({ photo, state: 'thumb' as const }))
 )
@@ -35,6 +43,7 @@ function onImgError(item: StripItem): void {
 <template>
   <article :id="'m-' + member.id" class="member glass reveal">
     <div class="member-head">
+      <div class="member-avatar" aria-hidden="true">{{ initial }}</div>
       <div class="name silver">{{ member.name }}</div>
       <div v-if="member.titles.length" class="tags">
         <span v-for="t in member.titles" :key="t">{{ t }}</span>
@@ -43,7 +52,11 @@ function onImgError(item: StripItem): void {
 
     <!-- 没有作品时不再画一个 62px 高的虚线空框：
          那块框会占掉整张卡最大的视觉重量，让人以为卡是空的。
-         作品数和「待署名」的提示合并到下面一行 meta 里。 -->
+         作品数和「待署名」的提示合并到下面一行 meta 里。
+         2026-12-05：空卡那行字原本是写给维护者的操作提示
+         （"把作品作者改成这位成员…"）。本站是纯静态站，没有服务器、
+         不分访客与管理员，这句话对任何访问者都没有意义也藏不掉，
+         所以改成面向访客的"作品整理中"。 -->
     <div v-if="works.length" class="member-works">
       <figure v-for="item in strip" :key="item.photo.f">
         <img
@@ -59,7 +72,7 @@ function onImgError(item: StripItem): void {
     </div>
 
     <div class="member-meta" :class="{ 'is-empty': !works.length }">
-      {{ works.length ? '已收录 ' + works.length + ' 张 · 点开看全部' : '把作品作者改成这位成员，作品就会出现在这里' }}
+      {{ works.length ? '已收录 ' + works.length + ' 张 · 点开看全部' : '作品整理中' }}
     </div>
 
     <div class="member-actions">

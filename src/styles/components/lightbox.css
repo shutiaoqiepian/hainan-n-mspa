@@ -34,7 +34,7 @@
   /* 给底部图注与「第几张 / 共几张」留出位置，避免竖构图把翻页提示挤出屏幕 */
   max-height: calc(100vh - 190px);
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
 }
 

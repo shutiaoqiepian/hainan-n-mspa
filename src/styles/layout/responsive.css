@@ -140,7 +140,31 @@
   .stats > div { padding: 26px 16px; }
 
   /* 图片墙在窄屏逐张显示时不要太高 */
-  .wall figure { border-radius: 12px; }
+  .wall figure { border-radius: var(--r-md); }
+
+  /* 作品集分类栏：手机上 7 个胶囊换行成 4 行，把首屏挤掉一半、照片只露半张
+     （看图发现：360px 下首屏约 45% 是按钮）。改成「横向滑动的一行」，
+     高度从 4 行压到 1 行，首屏能完整露出第一排照片。
+     ★ 不能用 flex-wrap: nowrap + justify-content: center：
+       居中会让溢出部分在左侧不可滚动（负偏移），手指滑不到第一个按钮。
+       所以用 flex-start + 负 margin 把左右边距吃掉，让第一个胶囊贴齐版心。 */
+  .filter-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* ★ 不能用负 margin 外扩：360px 下实测会让 scrollWidth 变成 364 > clientWidth
+       360（横向溢出 4px）。改为 padding 内缩 + width 100%，内容超出时在元素
+       自己的滚动容器里滚，页面本身不产生溢出。 */
+    margin: 0 0 24px;
+    padding: 0 0 4px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-bar .chip { flex: 0 0 auto; }
 }
 
 @media (max-width: 420px) {

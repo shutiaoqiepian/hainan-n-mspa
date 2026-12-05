@@ -153,23 +153,12 @@
               box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease;
 }
 
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: -40% -10%;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    color-mix(in srgb, #ffffff 34%, transparent) 48%,
-    transparent 62%
-  );
-  opacity: 0;
-  transform: translateX(-55%);
-  transition: opacity 0.3s ease, transform 0.65s cubic-bezier(0.22, 0.7, 0.2, 1);
-}
-
-.btn:hover::after { opacity: 0.75; transform: translateX(55%); }
+/* 2026-12-05：按钮「光带扫过」已删除。
+   HIG motion.md › Best practices：给频繁发生的交互加动效要克制——
+   每次交互都让人多花时间注意不必要的运动。
+   这道光带是纯装饰、不传递任何信息，却在每次 hover 都触发一次。
+   按钮的反馈改由 .btn:active 的按下微缩 + 底色/描边变化承担（见下）。
+   ★ 删的是 ::after 这一层；.btn 自己的 overflow: hidden 保留（别的变体还在用）。 */
 .btn:active { transform: translateY(0) scale(0.985); }
 
 .btn-primary {
@@ -241,7 +230,7 @@
 :focus-visible {
   outline: 2px solid color-mix(in srgb, var(--accent-a) 72%, transparent);
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
 }
 
 ::-webkit-scrollbar { width: 11px; height: 11px; }
@@ -367,6 +356,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .step, .member, .btn, .btn::after { transition: none; }
+  .card, .step, .member, .btn { transition: none; }
   .card:hover, .step:hover, .member:hover { transform: none; }
 }

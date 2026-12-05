@@ -25,7 +25,7 @@
 .member .tags span {
   font-size: 12px;
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: rgba(255, 255, 255, 0.06);
   color: var(--muted);
   letter-spacing: 0.04em;

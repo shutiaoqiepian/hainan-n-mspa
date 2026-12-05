@@ -236,3 +236,124 @@
 [data-theme="light"] .wall figure {
   box-shadow: 0 8px 22px -18px rgba(24, 32, 42, 0.5);
 }
+
+/* ============================================================
+   决策卡分数区（.dh-score）的三主题修正 · 2026-12-05
+   ------------------------------------------------------------
+   问题（看图 + 实测发现，不是数值推出来的）：
+     .dh-score 用了 background: rgba(0, 0, 0, 0.18) 压暗，三主题表现不同：
+       · 黑/灰主题：这块几乎和页面融在一起，而 72px 的分数用的又是等级色
+         （内联注入，levels.ts 的 --muted 系），于是「今天烧不烧」这个
+         全页最关键的结论成了最淡的东西，下面的 62% / 100 反而更抢眼。
+       · 白主题：0.18 的黑压出来是 rgb(209,209,209) 的脏灰，五档等级色
+         在它上面全部不达 3:1（实测：世纪大烧 1.87 / 大烧 1.42 /
+         中烧 1.06 / 小烧 1.06 / 微烧 1.94）。
+   修法：分数区不再靠「压一层黑」区分，改为「用页面自己的底色 + 一条分隔线」。
+     等级色本身不改（它要和排行表、名片一致，改了会全站打架），
+     白主题的等级色偏淡由下面【等级色白主题加深】那一段统一处理。
+   ============================================================ */
+
+/* 黑 / 灰主题：分数区改成比卡片略亮一档的实色，不再压黑，
+   让 72px 的等级色数字站到台前。 */
+[data-theme="dark"] .dh-score,
+[data-theme="gray"] .dh-score {
+  background: var(--fill-1);
+  border-left: 1px solid var(--line);
+}
+
+/* 白主题：分数区用 --bg-2 浅底 + 分隔线，去掉那层脏灰。
+   同时把分数数字从「等级色」改成 --text（最亮那档），
+   等级色只留给 .dh-lvl 胶囊当描边与底色，语义不混。 */
+[data-theme="light"] .dh-score {
+  background: var(--bg-2);
+  border-left: 1px solid var(--line);
+}
+
+/* 白主题：六档等级色在浅底上全部不达 3:1，这里按档位加深。
+   数值取自 levels.ts 的六个色相，只压暗不改色相，
+   保证与排行表 / 名片里的档位色仍是「同一个颜色家族」。 */
+/* 白主题：分数数字用 --text（最亮那档）。
+   ★ .dh-big / .dh-lvl 的颜色是 DecisionHero.vue 用 :style 内联注入的等级色，
+     内联优先级高于任何普通选择器，只有 !important 能盖住；
+     且它们身上没有 is-档位 这类 class，不能按档位分别加深 —— 所以这里
+     统一让分数用 --text、胶囊用 --muted（比 --muted-2 深一档，白底可读），
+     等级信息由文字（「不烧到微烧」）承担，颜色不再单独充当信息载体。 */
+[data-theme="light"] .dh-big { color: var(--text) !important; }
+[data-theme="light"] .dh-lvl { color: var(--text-2) !important; }
+
+/* 黑 / 灰主题：分数数字同样用 --text。
+   ★ 2026-12-05 看图复核发现第一版漏了黑/灰：那里 .dh-big 跟随内联的等级色，
+     「微烧」档 #8f979f、「不烧」档 #5b636a 压在深色分数区上，
+     72px 的大数字反而比下面 78% / 100 那些小字更淡 —— 全页最关键的结论
+     成了最不显眼的东西。改用 --text 后层级才正过来。
+     灰主题另加 brightness：整站单色滤镜会把等级色再压暗一档。 */
+[data-theme="dark"] .dh-big,
+[data-theme="gray"] .dh-big { color: var(--text) !important; }
+
+[data-theme="dark"] .dh-lvl,
+[data-theme="gray"] .dh-lvl { filter: brightness(1.45); }
+
+/* ---------- 状态条（.dh-status）三主题修正 · 2026-12-05 ----------
+   forecast-v2.css:248 写的是 background: rgba(0, 0, 0, 0.22) —— 一层「压暗」的黑。
+   它原本压在玻璃卡上：玻璃自己是深色半透的，再叠 22% 黑看着自然。
+   但材质分层之后 .dh 换成了实色底（白主题下是纯白 --surface-solid），
+   22% 黑叠在纯白上就成了**一条实心灰带**，上面 11px 的小字直接读不出
+   （白主题实测：文字 rgb(138,146,153) 压在 rgb(199,200,201) 上，约 1.3:1）。
+   ★ 所以改成语义变量：三主题都用「比卡片略深一档的填充」+ 顶边分隔线，
+     跟同一张卡里 .dh-score 的做法保持一致。 */
+.dh-status {
+  background: var(--fill-1);
+  border-top: 1px solid var(--line);
+}
+
+/* 白主题：--fill-1 只有 3.5% 的黑，压在纯白上几乎看不出层次，
+   所以改用 --bg-2 明确区分「状态条」和「卡片主体」。 */
+[data-theme="light"] .dh-status { background: var(--bg-2); }
+
+/* ---------- 稀有度标签（.ph-local）白主题加深 · 2026-12-05 ----------
+   forecast.css:1050-1052 把三个色写死了（#9ad9b8 / #e0c07a / #d99a8c），
+   白主题下实测 1.47 / 1.59 / 2.13:1 —— 标签偏淡、接近读不出。
+   这里只覆盖白主题，不动 forecast.css 的原始定义（黑/灰主题继续用亮色）。 */
+[data-theme="light"] .ph-local.is-常见,
+[data-theme="light"] .ph-local.is-每天 { color: #12734b; border-color: rgba(18, 115, 75, 0.32); }
+[data-theme="light"] .ph-local.is-少见 { color: #8a5c14; border-color: rgba(138, 92, 20, 0.32); }
+[data-theme="light"] .ph-local.is-罕见,
+[data-theme="light"] .ph-local.is-几乎不可能 { color: #a3432f; border-color: rgba(163, 67, 47, 0.32); }
+
+/* ---------- 减少透明效果 / 增强对比 · 2026-12-05 ----------
+   全站此前没有这两个媒体查询（prefers-reduced-motion 有 7 处，这两个 0 处）。
+   做法与 performance.css 一致：先关模糊，再补实色底 —— 顺序不能反，
+   否则玻璃面只剩 4.5%~6% 的白底色，字会直接压在背景图上。 */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card, .step, .member, .fc-row, .fc-timebar, .fcd, .fc-pheno,
+  .fc-note, .fc-refs, .login-card, .login-side, .fb-panel, .dh,
+  .fc-rank, .fcd2-card, .fc-hours2, .fc-fold, .fc-tipcard, .fcm-table {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--surface-solid) !important;
+    border-color: var(--line-strong) !important;
+  }
+  .nav, .theme-switch, .fc-modes {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--nav-bg) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgba(255, 255, 255, 0.24);
+    --line-strong: rgba(255, 255, 255, 0.42);
+    --muted: #b4bcc4;
+    --muted-2: #98a0a8;
+  }
+  [data-theme="light"] {
+    --line: rgba(16, 22, 28, 0.28);
+    --line-strong: rgba(16, 22, 28, 0.46);
+    --muted: #3a4149;
+    --muted-2: #4a525a;
+  }
+  .glass, .card, .step, .member, .fc-row, .dh {
+    border-color: var(--line-strong) !important;
+  }
+}

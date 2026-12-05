@@ -29,6 +29,9 @@
 @import "./pages/login.css";
 @import "./base/liquid.css";
 @import "./base/theme-modes.css";
+/* 材质分层必须排在 liquid / liquid-motion / theme-modes 之后（要覆盖它们的玻璃声明），
+   且在 performance 之前（performance 必须保持最后）。 */
+@import "./base/material.css";
 /* 性能模式必须放在最后：它要覆盖上面所有 backdrop-filter / 动画声明。
    放中间会被后面的规则盖掉，且不报错——很难查。 */
 @import "./base/performance.css";

@@ -122,7 +122,7 @@
   .footer { margin-top: 24px; padding: 40px 0 32px; }
   .footer .logo { height: 88px; }
 
-  .hero-brand { padding: 8px 16px; margin-bottom: 22px; border-radius: 20px; }
+  .hero-brand { padding: 8px 16px; margin-bottom: 22px; border-radius: var(--r-lg); }
   .hero-logo { width: 220px; }
   .hero-logo-wrap { margin: -48px 0 -64px; }
 
