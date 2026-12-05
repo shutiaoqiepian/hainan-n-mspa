@@ -94,5 +94,10 @@ export const PHOTO_SIZES: Readonly<Record<string, PhotoSize>> = {
   '微信图片_20261205214914_1860_236.jpg': { w: 775, h: 800 },
   '微信图片_20261205214915_1861_236.jpg': { w: 800, h: 432 },
   '微信图片_20261205214936_1862_236.jpg': { w: 800, h: 477 },
+  '10c6cb202244575b982dc8725ec38217.jpg': { w: 800, h: 541 },
+  '265089ab1cef81ab8688bae2495117f2.jpg': { w: 533, h: 800 },
+  'cb21dea34ad2bea18400fdc9501f77e1.jpg': { w: 800, h: 600 },
+  'e435303a5f3aa2d95f37e6b6ddf375b2.jpg': { w: 800, h: 533 },
+  'e5a0686a01be034b4b437d57fa0710b6.jpg': { w: 449, h: 800 },
 }
 
