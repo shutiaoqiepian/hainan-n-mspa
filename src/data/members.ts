@@ -75,6 +75,7 @@ export const MEMBERS: readonly Member[] = [
   { id: 'xiaochen', name: '萧晨WaterGhost', group: 'community', titles: ['重庆·雾核 FOCUS 首领'] },
   { id: 'dynamiczzr', name: 'Dynamic·ZZR', group: 'community', titles: [] },
   { id: 'mak', name: 'mak', group: 'community', titles: [] },
+  { id: 'lxs', name: '你干嘛-ay', group: 'community', titles: [] },
   { id: 'raven', name: 'Raven', group: 'community', titles: [] },
   { id: 'y1', name: 'Y-1', group: 'community', titles: [] },
   { id: 'yms', name: 'yms', group: 'community', titles: [] }
