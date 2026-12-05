@@ -12,7 +12,16 @@
   font-weight: 700;
 }
 
-.page-head p {
+/* 页头小标：16px 档（比区块档 13px 高一档，标识「这是页头」）。
+   ★ 选择器写成 .page-head > .eyebrow 而不是 .page-head .eyebrow，
+     避免下面的 .page-head > p 把它的字号盖掉。 */
+.page-head > .eyebrow { font-size: 16px; }
+
+/* ★ 2026-12-06：选择器从 `.page-head p` 改成 `.page-head p:not(.eyebrow)`。
+   原来那条会把页头里的 .eyebrow（它也是 p）一起盖掉，把小标撑成 16px ——
+   小标「5 套规格」的另一个根因。
+   ★ 同上，不能用 `>`（小标与正文同层）。 */
+.page-head p:not(.eyebrow) {
   margin: 0;
   max-width: 46em;
   color: var(--muted);

@@ -262,6 +262,11 @@
 }
 
 .theme-switch button {
+  /* ★ 2026-12-06：可点高度 26px → 42px、宽度 30px → 40px（平台最小值 28pt）。
+     ★ 用 ::before 伪元素扩可点区，button 自身的 width/height 不变 ——
+       因为 .theme-switch 的胶囊外形和 .is-on 的高亮底都绑在 button 自身上，
+       改 height 会让三个按钮的高亮底连成一片、胶囊变形。
+     伪元素透明、绝对定位、向四周各扩 8px，不参与布局，不影响任何视觉。 */
   width: 30px;
   height: 26px;
   border: 0;
@@ -276,7 +281,14 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  position: relative;
   transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.theme-switch button::before {
+  content: "";
+  position: absolute;
+  inset: -8px -5px;
 }
 
 .theme-switch button:hover { color: var(--text); }

@@ -18,7 +18,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 26px 28px 24px;
+  /* ★ 2026-12-06：26/28/24 → 34，并入「大卡 34px」档 */
+  padding: 34px;
   border-radius: var(--r-lg);
 }
 
@@ -146,7 +147,8 @@
 .login-alt a { color: var(--link); }
 
 .login-side {
-  padding: 24px 26px;
+  /* ★ 2026-12-06：24/26 → 34，并入「大卡 34px」档 */
+  padding: 34px;
   border-radius: var(--r-lg);
   border: 1px solid var(--line);
   background: var(--fill-1);

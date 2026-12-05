@@ -27,7 +27,8 @@
 }
 
 .step {
-  padding: 30px 26px;
+  /* ★ 2026-12-06：30/26 → 34，并入「大卡 34px」档 */
+  padding: 34px;
 }
 
 .step-num {

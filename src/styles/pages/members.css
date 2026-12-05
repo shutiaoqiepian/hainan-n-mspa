@@ -51,7 +51,10 @@
 }
 
 .member {
-  padding: 18px 18px 16px;
+  /* ★ 2026-12-06：18/18/16 → 18，并入「小卡 18px」档。
+     改前下边比左右少 2px（18/18/16），是为了让按钮贴底时视觉更紧，
+     但同一张卡三边不一，量出来就是「有 6 套内边距」里的一套。 */
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -146,13 +149,6 @@
   font-size: 12.5px;
   color: var(--muted);
   letter-spacing: 0.04em;
-}
-
-/* 没有作品的成员：一行小字提示，让卡片以名字为主体，不再画空框。
-   2026-12-05：原文案是写给维护者的操作提示，本站无管理员身份，已改为面向访客的「作品整理中」。 */
-.member-meta.is-empty {
-  font-size: 12px;
-  color: var(--muted-2);
 }
 
 .member-actions {
@@ -603,7 +599,7 @@
 
 .me-chip-x {
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11.5px;
   line-height: 1;
   width: 16px;
   height: 16px;

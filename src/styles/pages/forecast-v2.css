@@ -19,18 +19,26 @@
   padding: 20px 0 0;
   min-height: 0;
 }
+/* ★ 2026-12-06：字号 11px → 13px、字距 0.2em → 0.34em，并入全站「区块档」。
+   改前这里自成一套（11px / 2.2px），是 5 套小标规格里最小的一套，
+   而 11px 已经贴到平台最小值边缘。颜色用 --muted（与全站一致），
+   原来用 --muted-2 是为了在预报页压低存在感，现在不需要了。 */
 .fc-head .eyebrow {
   margin: 0 0 2px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--muted-2);
+  color: var(--muted);
 }
+/* ★ 2026-12-06：26px → clamp(30px, 4.6vw, 54px)，与全站页头 h1 同档。
+   改前预报页 h1 是 26px，首页 h1 是 78px —— 差 3 倍，从首页点过来像换了个站。
+   ★ 字号上去之后字重从 600 改成 700（h1 全站都是 700），
+     否则 54px 的 600 字重会显得发虚。 */
 .fc-head .fc-h1 {
   margin: 0;
-  font-size: 26px;
-  line-height: 1.35;
-  font-weight: 600;
+  font-size: clamp(30px, 4.6vw, 54px);
+  line-height: 1.2;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 .fc-head .fc-h1 b {
@@ -94,9 +102,13 @@
   background: var(--fill-1);
   color: var(--muted);
 }
+/* ★ 2026-12-06：23px → 21px，降为 h3 档。
+   改前预报页有**两个 h1**：页面标题 26px + 决策卡标题 23px，两者只差 3px，
+   层级分不出来。页面标题升到 54px 后，卡片标题降到 21px 归 h3 档，
+   两者差 33px，主次才立住。 */
 .dh-name {
   margin: 6px 0 0;
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -177,10 +189,10 @@
   gap: 0;
   background: var(--fill-1);
 }
-.dh-mom .k { font-size: 10px; letter-spacing: 0.08em; color: var(--muted-2); }
+.dh-mom .k { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted-2); }
 .dh-mom b { font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .dh-mom .v { font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.dh-mom .n { font-size: 9.5px; color: var(--muted-2); line-height: 1.2; }
+.dh-mom .n { font-size: 11.5px; color: var(--muted-2); line-height: 1.2; }
 
 .dh-grid {
   grid-area: grid;
@@ -199,7 +211,7 @@
   justify-content: center;
   min-width: 0;
 }
-.dh-cell .k { font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted-2); }
+.dh-cell .k { font-size: 11.5px; letter-spacing: 0.1em; color: var(--muted-2); }
 .dh-cell .v {
   font-size: 19px;
   font-weight: 600;
@@ -230,10 +242,10 @@
 }
 .dh-opp { background: var(--bg); padding: 6px 12px 7px; display: flex; flex-direction: column; gap: 3px; }
 .dh-opp .oh { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-.dh-opp .oh b { font-size: 10px; letter-spacing: 0.08em; color: var(--muted-2); font-weight: 500; white-space: nowrap; }
+.dh-opp .oh b { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted-2); font-weight: 500; white-space: nowrap; }
 .dh-opp .oh span { margin-left: auto; font-size: 16px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 /* 档位词（原 .ow）并入标题行，省一行；解释文字（原 .on）移到 title 悬停 */
-.dh-opp .oh em { font-style: normal; font-size: 10px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
+.dh-opp .oh em { font-style: normal; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
 .dh-opp .ob { height: 3px; border-radius: 2px; background: var(--fill-2); overflow: hidden; }
 .dh-opp .ob i { display: block; height: 100%; border-radius: 2px; }
 
@@ -250,7 +262,7 @@
   color: var(--muted-2);
 }
 .dh-status b { color: var(--text-2); font-weight: 500; font-variant-numeric: tabular-nums; }
-.dh-status em { font-style: normal; color: var(--muted-2); margin-left: 4px; font-size: 10.5px; }
+.dh-status em { font-style: normal; color: var(--muted-2); margin-left: 4px; font-size: 11.5px; }
 .dh-status .q { margin-left: auto; }
 .dh-status .q.bad, .dh-status .q.bad b { color: var(--warn); }
 
@@ -331,7 +343,7 @@
 }
 .fc-tipcard summary .ph-local { flex: 0 0 auto; margin-left: 0; }
 .fc-tipcard summary small {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted-2);
   /* 一行放不下时折两行，不要截成「耶稣光 / 曙条 / 曙暮…」——
      这行正是「这个天象具体怎么拍」的索引，截了等于没写。 */
@@ -383,7 +395,7 @@
 }
 .fc-tipother b {
   flex: 0 0 auto;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--muted-2);
@@ -393,7 +405,7 @@
 /* 出现时间跟在名字后面，弱一档 —— 名字是「拍什么」，时间是「几点去」 */
 .fc-tipother em span {
   margin-left: 5px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted-2);
 }
 
@@ -419,7 +431,7 @@
 }
 .fr-row.fr-hd {
   height: 32px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   letter-spacing: 0.12em;
   color: var(--muted-2);
   border-bottom: 1px solid var(--fc-line);
@@ -439,22 +451,22 @@
 .fr-rk.top { color: var(--accent-b); font-weight: 700; }
 .fr-name { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .fr-name b { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fr-name .fac { font-size: 10.5px; color: var(--muted-2); border: 1px solid var(--fc-line); border-radius: 4px; padding: 0 4px; flex: none; }
-.fr-name .tag { font-size: 10.5px; color: var(--warn); flex: none; }
+.fr-name .fac { font-size: 11.5px; color: var(--muted-2); border: 1px solid var(--fc-line); border-radius: 4px; padding: 0 4px; flex: none; }
+.fr-name .tag { font-size: 11.5px; color: var(--warn); flex: none; }
 .fr-bar { height: 5px; border-radius: 3px; background: var(--fill-2); position: relative; overflow: hidden; }
 .fr-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; display: block; }
 .fr-score { font-size: 15px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .fr-lvl { font-size: 11.5px; text-align: center; border-radius: 999px; padding: 2px 0; border: 1px solid currentColor; letter-spacing: 0.06em; white-space: nowrap; }
 /* 区间写法「小烧到中烧」比单档名长一倍：压缩字距并去掉 letter-spacing，
    保证 360px 窄屏的 54px 列里也不撑破（实测 5 字 × 10px = 50px）。 */
-.fr-lvl.is-range { font-size: 10px; letter-spacing: 0; }
+.fr-lvl.is-range { font-size: 11.5px; letter-spacing: 0; }
 /* 表头「等级」点击展开的六档图例（2026-11-07 补回入口）。
    不用浮层：.fc-rank 有 overflow:hidden，绝对定位会被裁剪，
    所以做成表格内的一行，桌面/手机都点开看，行为一致。 */
 .fr-lvl-hd { cursor: pointer; user-select: none; }
 .fr-lvl-hd i {
   font-style: normal;
-  font-size: 9px;
+  font-size: 11.5px;
   margin-left: 3px;
   opacity: 0.65;
   display: inline-block;
@@ -558,7 +570,7 @@
 }
 .fcm-row.fcm-hd {
   height: 30px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
   color: var(--muted-2);
   border-bottom: 1px solid var(--fc-line);
@@ -570,13 +582,13 @@
 .fcm-row:hover { background: var(--fill-2); }
 .fcm-n { display: flex; align-items: baseline; gap: 6px; }
 .fcm-n b { font-weight: 600; font-size: 13px; }
-.fcm-n i { font-style: normal; font-size: 10.5px; color: var(--muted-2); }
+.fcm-n i { font-style: normal; font-size: 11.5px; color: var(--muted-2); }
 .fcm-c { color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
 .fcm-s { text-align: right; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
 .fcm-bar { position: relative; height: 6px; border-radius: 3px; background: var(--fill-2); }
 .fcm-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; display: block; }
-.fcm-bar em { position: absolute; left: 0; top: 9px; font-style: normal; font-size: 9.5px; color: var(--muted-2); white-space: nowrap; }
-.fcm-u { font-size: 10.5px; color: var(--muted-2); text-align: right; }
+.fcm-bar em { position: absolute; left: 0; top: 9px; font-style: normal; font-size: 11.5px; color: var(--muted-2); white-space: nowrap; }
+.fcm-u { font-size: 11.5px; color: var(--muted-2); text-align: right; }
 .fcm-note { margin: 8px 0 0; font-size: 11px; color: var(--muted-2); line-height: 1.6; }
 
 /* ---------- 气象条件分析 ---------- */
@@ -601,8 +613,8 @@
 }
 .fcd2-ch { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
 .fcd2-ch h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
-.fcd2-ch label { font-size: 10.5px; color: var(--muted-2); letter-spacing: 0.02em; }
-.fcd2-ch s { margin-left: auto; text-decoration: none; font-size: 10.5px; color: var(--muted-2); }
+.fcd2-ch label { font-size: 11.5px; color: var(--muted-2); letter-spacing: 0.02em; }
+.fcd2-ch s { margin-left: auto; text-decoration: none; font-size: 11.5px; color: var(--muted-2); }
 
 /* 云层逐层表 */
 .fcl { display: flex; flex-direction: column; gap: 1px; }
@@ -621,23 +633,23 @@
   padding: 0 4px;
   border-radius: var(--r-sm);
 }
-.fcl-row.fcl-hd { font-size: 10px; letter-spacing: 0.08em; color: var(--muted-2); padding-bottom: 4px; }
+.fcl-row.fcl-hd { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted-2); padding-bottom: 4px; }
 button.fcl-row { height: 25px; cursor: pointer; transition: background 0.15s; }
 button.fcl-row:hover { background: var(--fill-2); }
 button.fcl-row.open { background: var(--fill-2); }
 .fcl-row .h { color: var(--text-2); font-variant-numeric: tabular-nums; font-size: 11.5px; white-space: nowrap; }
-.fcl-row .h i { font-style: normal; color: var(--muted-2); font-size: 10px; margin-left: 5px; }
+.fcl-row .h i { font-style: normal; color: var(--muted-2); font-size: 11.5px; margin-left: 5px; }
 .fcl-row .cb { display: flex; align-items: center; gap: 6px; }
 .fcl-row .trk { flex: 1; height: 6px; border-radius: 3px; background: var(--fill-2); position: relative; overflow: hidden; }
 .fcl-row .trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent-a), var(--accent-b)); }
-.fcl-row .cb s { flex: 0 0 30px; text-decoration: none; font-size: 10px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+.fcl-row .cb s { flex: 0 0 30px; text-decoration: none; font-size: 11.5px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
 .fcl-row .cg { font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fcl-row .cg b { color: var(--text); font-weight: 600; }
-.fcl-row .cg em { font-style: normal; font-size: 10px; }
+.fcl-row .cg em { font-style: normal; font-size: 11.5px; }
 .fcl-row .cg .lit { color: var(--accent-b); }
 .fcl-row .cg .unlit { color: var(--muted-2); }
 .fcl-row .cw, .fcl-row .ct { font-size: 11px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-.fcl-row .cbt { font-size: 10.5px; color: var(--muted-2); text-align: right; font-variant-numeric: tabular-nums; }
+.fcl-row .cbt { font-size: 11.5px; color: var(--muted-2); text-align: right; font-variant-numeric: tabular-nums; }
 .fcl-note {
   font-size: 11.5px;
   color: var(--muted);
@@ -649,7 +661,7 @@ button.fcl-row.open { background: var(--fill-2); }
 .fcl-note p { margin: 2px 0; }
 .fcl-note b { color: var(--text-2); }
 .fcl-note .muted, .muted { color: var(--muted-2); }
-.fcl-legend { margin: 8px 0 0; font-size: 10.5px; color: var(--muted-2); line-height: 1.5; }
+.fcl-legend { margin: 8px 0 0; font-size: 11.5px; color: var(--muted-2); line-height: 1.5; }
 /* 中云云底照亮窗口：摄影上最实用的一个数（几点到几分去拍） */
 .fcl-midlit {
   margin: 6px 0 0; padding: 6px 8px; border-radius: var(--r-sm);
@@ -672,9 +684,9 @@ button.fcl-row.open { background: var(--fill-2); }
   overflow: hidden;
 }
 .fcmc { background: var(--bg-2); padding: 6px 9px; display: flex; flex-direction: column; }
-.fcmc .k { font-size: 10px; letter-spacing: 0.08em; color: var(--muted-2); white-space: nowrap; }
+.fcmc .k { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted-2); white-space: nowrap; }
 .fcmc .v { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.fcmc .v em { font-style: normal; font-size: 10.5px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+.fcmc .v em { font-style: normal; font-size: 11.5px; font-weight: 400; color: var(--muted); margin-left: 2px; }
 .fcmc.miss .v { color: var(--muted-2); font-weight: 400; font-size: 12.5px; }
 
 /* 天文与拍摄 */
@@ -683,19 +695,19 @@ button.fcl-row.open { background: var(--fill-2); }
 .fckv-r:last-child { border-bottom: 0; }
 .fckv-r .k { color: var(--muted); font-size: 11.5px; min-width: 76px; }
 .fckv-r .v { font-variant-numeric: tabular-nums; font-weight: 500; }
-.fckv-r .n { margin-left: auto; font-size: 10.5px; color: var(--muted-2); }
+.fckv-r .n { margin-left: auto; font-size: 11.5px; color: var(--muted-2); }
 
 /* 模型与可信度 */
 .fcchain { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; padding: 2px 0 8px; }
 .fcchain b { font-size: 15px; font-variant-numeric: tabular-nums; }
 .fcchain .arw { color: var(--muted-2); }
-.fcchain .st { font-size: 10.5px; color: var(--muted-2); border: 1px solid var(--fc-line); border-radius: 5px; padding: 1px 6px; }
+.fcchain .st { font-size: 11.5px; color: var(--muted-2); border: 1px solid var(--fc-line); border-radius: 5px; padding: 1px 6px; }
 .fcbox { display: flex; align-items: center; gap: 8px; font-size: 12px; height: 26px; border-bottom: 1px solid var(--line); }
 .fcbox:last-of-type { border-bottom: 0; }
 .fcbox .nm { min-width: 92px; color: var(--text-2); }
 .fcbox .bar { flex: 1; height: 5px; border-radius: 3px; background: var(--fill-2); position: relative; overflow: hidden; }
 .fcbox .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent-a), var(--accent-b)); }
-.fcbox .sg { font-size: 10.5px; color: var(--muted-2); }
+.fcbox .sg { font-size: 11.5px; color: var(--muted-2); }
 .fcd2-note { margin: 6px 0 0; font-size: 11.5px; color: var(--muted-2); line-height: 1.5; }
 /* 「档位为什么写成区间」（2026-11-06）：和 fcd2-note 同一档文字，左侧一条提示色 */
 .fcd2-range {
@@ -713,21 +725,21 @@ button.fcl-row.open { background: var(--fill-2); }
 .fc-hours2 { margin-top: var(--fc-gap-card); border: 1px solid var(--fc-line); border-radius: var(--r-md); background: var(--fill-1); padding: var(--fc-gap-in) 14px; }
 .fh-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
 .fh-head h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
-.fh-sub { margin-left: auto; font-size: 10.5px; color: var(--muted-2); }
+.fh-sub { margin-left: auto; font-size: 11.5px; color: var(--muted-2); }
 .fh-scroll { overflow-x: auto; }
 .fh-table { display: flex; flex-direction: column; gap: 1px; min-width: 560px; font-size: 12px; }
 .fh-row { display: grid; grid-template-columns: 74px repeat(var(--fc-cols, 5), minmax(86px, 1fr)); gap: 1px; align-items: center; }
 .fh-k { color: var(--muted); font-size: 11px; }
 .fh-th { padding: 6px 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; background: var(--fill-2); }
 .fh-th b { font-size: 13px; font-variant-numeric: tabular-nums; }
-.fh-th em { font-style: normal; font-size: 10px; color: var(--muted-2); letter-spacing: 0.04em; }
+.fh-th em { font-style: normal; font-size: 11.5px; color: var(--muted-2); letter-spacing: 0.04em; }
 .fh-th.is-best { background: var(--accent-a-soft); box-shadow: inset 0 -2px 0 var(--accent-a); }
 .fh-th.is-best b { color: var(--accent-b); }
 .fh-th.is-vivid { background: var(--accent-b-soft); box-shadow: inset 0 -2px 0 var(--accent-b); }
 .fh-v { text-align: right; padding: 5px 8px; font-variant-numeric: tabular-nums; color: var(--text-2); display: flex; align-items: center; justify-content: flex-end; }
-.fh-v em { font-style: normal; font-size: 9.5px; color: var(--muted-2); margin-left: 3px; }
+.fh-v em { font-style: normal; font-size: 11.5px; color: var(--muted-2); margin-left: 3px; }
 .fh-s { font-weight: 700; }
-.fh-note { margin: 8px 0 0; font-size: 10.5px; color: var(--muted-2); }
+.fh-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted-2); }
 
 /* ---------- 折叠面板 ---------- */
 /* 两列并排，但各行按自己的内容高度排（align-items:start）。
@@ -758,13 +770,13 @@ button.fcl-row.open { background: var(--fill-2); }
   border: 1px solid var(--line-strong);
   border-radius: 3px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--muted);
   flex: none;
 }
 .fc-fold > summary .sq::before { content: '+'; }
 .fc-fold[open] > summary .sq::before { content: '−'; }
-.fc-fold > summary .c { margin-left: auto; font-size: 10.5px; color: var(--muted-2); }
+.fc-fold > summary .c { margin-left: auto; font-size: 11.5px; color: var(--muted-2); }
 .fc-fold .body {
   padding: 2px 14px 12px;
   font-size: 12.5px;
@@ -863,15 +875,15 @@ button.fcl-row.open { background: var(--fill-2); }
      实际只有 2mm 高，远看就是一坨灰点。统一抬到 12px，
      代价是这几行会略微变高，但可读性优先。 */
   .dh-mom .k, .dh-cell .k, .dh-mom .n { font-size: 11px; }
-  .dh-mom .v,   .dh-opp .oh em { font-size: 10.5px; }
+  .dh-mom .v,   .dh-opp .oh em { font-size: 11.5px; }
   /* 表格里的小标签同理（.r 分 / .c 等级 / .mlab 鲜亮度 / # 序号） */
   .fr-row .r, .fr-row .c, .fr-row .mlab, .fr-row .tag { font-size: 11px; }
 
   /* 四个机会指数在手机上再收一档（信息一条不删，只是更靠后） */
   .dh-opp { padding: 6px 10px 7px; gap: 2px; }
-  .dh-opp .oh b { font-size: 10px; }
+  .dh-opp .oh b { font-size: 11.5px; }
   .dh-opp .oh span { font-size: 15px; }
-  .dh-opp .oh em { font-size: 10px; }
+  .dh-opp .oh em { font-size: 11.5px; }
 
   /* 排行表：560px 宽下要摆 6 列，固定列吃掉 328px，机位名只剩 30px，
      截断后就是「海…」。这里改两行：第一行 名次/机位/分数/等级，
@@ -901,13 +913,13 @@ button.fcl-row.open { background: var(--fill-2); }
   .fr-row.fr-line .fr-score { grid-area: score; font-size: 14.5px; }
   .fr-row.fr-line .fr-lvl { grid-area: lvl; font-size: 11px; }
   /* 区间写法要压得比单档名更小才放得下 5 个字（54–60px 的列宽） */
-  .fr-row.fr-line .fr-lvl.is-range { font-size: 10px; letter-spacing: 0; }
+  .fr-row.fr-line .fr-lvl.is-range { font-size: 11.5px; letter-spacing: 0; }
   .fr-row.fr-line .col-vivid { grid-area: meta; text-align: left; font-size: 11px; }
   .fr-row.fr-line .col-vivid .mlab {
     display: inline;
     margin-right: 4px;
     font-style: normal;
-    font-size: 10.5px;
+    font-size: 11.5px;
     color: var(--muted-2);
   }
   .fr-row.fr-line .fr-acts { grid-area: acts; }
@@ -990,7 +1002,7 @@ button.fcl-row.open { background: var(--fill-2); }
 
 .dh-share-btn .tx { display: flex; flex-direction: column; gap: 0; }
 .dh-share-btn .tx b { font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.3; }
-.dh-share-btn .tx small { font-size: 10.5px; opacity: 0.78; letter-spacing: 0.02em; line-height: 1.3; }
+.dh-share-btn .tx small { font-size: 11.5px; opacity: 0.78; letter-spacing: 0.02em; line-height: 1.3; }
 
 /* 悬停：抬起 + 一道扫光，和 liquid.css 里 .btn 的手法一致 */
 .dh-share-btn::after {
@@ -1478,7 +1490,7 @@ button.fcl-row.open { background: var(--fill-2); }
 .fc-fog-frac {
   flex: 0 0 auto;
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted-2);
   font-variant-numeric: tabular-nums;
 }

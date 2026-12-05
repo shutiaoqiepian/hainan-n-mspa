@@ -74,19 +74,28 @@
   letter-spacing: 0.08em;
   transition: color 0.2s ease;
   position: relative;
-  padding: 4px 0;
+  /* ★ 2026-12-06：可点高度 25px → 43px（平台移动端最小值 28pt，默认 44pt）。
+     改法：上下 padding 4px → 13px，再用等量负 margin 把**文字位置**拉回原处。
+     ★ 这样视觉位置一像素不变，只有手指能点到的范围变大。
+     负 margin 不能省：省了文字会整体下移 9px，与品牌字标不再对齐。
+     43px < --nav-h 68px，不会撑破导航栏。 */
+  padding: 13px 0;
+  margin: -9px 0;
 }
 
 .nav ul a:hover { color: var(--text); }
 
 .nav ul a.is-active { color: var(--text); }
 
+/* ★ 2026-12-06：下划线位置跟着 padding 变化调整。
+   padding 从 4px 涨到 13px 后，bottom: -3px 会让下划线跑到文字下方 16px 处，
+   所以改成 bottom: 6px，让它回到「贴着文字下沿」的位置。 */
 .nav ul a.is-active::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -3px;
+  bottom: 6px;
   height: 1.5px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--accent-a), var(--accent-b));

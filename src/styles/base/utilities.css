@@ -42,8 +42,17 @@
   -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
 
+/* 英文小标（eyebrow）· 2026-12-06 收成两档。
+   改前实测有 5 套规格并存：12px/4.08、15.5px/5.27、16px/5.44、11px/2.2，
+   外加首页首屏压在照片上的 12px/4.08。
+   根因不是「有人写了 5 遍」，而是 specificity 意外覆盖：
+     · .section-head p（15.5px）盖掉了 .section-head 里的 .eyebrow；
+     · .page-head p（16px）盖掉了 .page-head 里的 .eyebrow；
+     · .fc-head .eyebrow（11px）是预报页自己压小的。
+   ★ 两档：区块 13px / 字距 0.34em（=4.4px）；页头 16px（见 page-head.css）。
+     卡片内的小标（.home-entry / .home-join）继承区块档。 */
 .eyebrow {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--muted);

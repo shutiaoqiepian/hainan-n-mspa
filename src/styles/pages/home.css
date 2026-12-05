@@ -15,7 +15,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 38px 34px 34px;
+  /* ★ 2026-12-06：38/34/34 → 34，并入「大卡 34px」档 */
+  padding: 34px;
   border-radius: var(--r-lg);
 }
 
@@ -23,9 +24,14 @@
   margin: 0;
 }
 
+/* ★ 2026-12-06：clamp(21,2.2vw,27) → 21px。
+   这是**卡片内**的标题（入口卡），不是区块标题，所以不并入 h2 的 34px 档，
+   而是归到 21px 那一档（与 .card h3 / .prose h3 同档）。
+   改前它自成 27px 一档，与 34px 的区块 h2 差 7px、和 21px 的卡片 h3 差 6px ——
+   夹在中间看不出归属，是标题「11 档」里最没道理的一档。 */
 .home-entry h2 {
   margin: 0;
-  font-size: clamp(21px, 2.2vw, 27px);
+  font-size: 21px;
   line-height: 1.35;
   letter-spacing: 0.01em;
 }
@@ -57,9 +63,12 @@
   border-radius: var(--r-lg);
 }
 
+/* ★ 2026-12-06：clamp(20,2.4vw,28) → 21px，同上归到卡片标题档。
+   改前是 28px，与 .home-entry h2 的 27px 差 1px —— 两个几乎一样大的字号
+   分给两张同级的卡，纯粹是历史遗留。 */
 .home-join h2 {
   margin: 0 0 8px;
-  font-size: clamp(20px, 2.4vw, 28px);
+  font-size: 21px;
   line-height: 1.35;
 }
 

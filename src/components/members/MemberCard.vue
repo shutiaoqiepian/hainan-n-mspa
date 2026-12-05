@@ -52,11 +52,13 @@ function onImgError(item: StripItem): void {
 
     <!-- 没有作品时不再画一个 62px 高的虚线空框：
          那块框会占掉整张卡最大的视觉重量，让人以为卡是空的。
-         作品数和「待署名」的提示合并到下面一行 meta 里。
          2026-12-05：空卡那行字原本是写给维护者的操作提示
          （"把作品作者改成这位成员…"）。本站是纯静态站，没有服务器、
          不分访客与管理员，这句话对任何访问者都没有意义也藏不掉，
-         所以改成面向访客的"作品整理中"。 -->
+         所以改成面向访客的"作品整理中"。
+         2026-12-06：连"作品整理中"也去掉了 —— 18 张空卡写同一句话，
+         会被读成噪音而不是信息（写的人不知道它白占了位置）。
+         现在空卡只有「名字 + 头衔 + 两个按钮」，以名字为主体。 -->
     <div v-if="works.length" class="member-works">
       <figure v-for="item in strip" :key="item.photo.f">
         <img
@@ -71,8 +73,9 @@ function onImgError(item: StripItem): void {
       </figure>
     </div>
 
-    <div class="member-meta" :class="{ 'is-empty': !works.length }">
-      {{ works.length ? '已收录 ' + works.length + ' 张 · 点开看全部' : '作品整理中' }}
+    <!-- 只有有作品的人才显示这一行；空卡不显示（v-if 而不是三元表达式） -->
+    <div v-if="works.length" class="member-meta">
+      已收录 {{ works.length }} 张 · 点开看全部
     </div>
 
     <div class="member-actions">
