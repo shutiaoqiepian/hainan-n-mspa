@@ -59,7 +59,7 @@ function onImgError(item: StripItem): void {
     </div>
 
     <div class="member-meta" :class="{ 'is-empty': !works.length }">
-      {{ works.length ? '已收录 ' + works.length + ' 张' : '作品待署名 · 暂无收录' }}
+      {{ works.length ? '已收录 ' + works.length + ' 张 · 点开看全部' : '把作品作者改成这位成员，作品就会出现在这里' }}
     </div>
 
     <div class="member-actions">

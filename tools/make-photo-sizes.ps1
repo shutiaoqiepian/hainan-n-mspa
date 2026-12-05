@@ -1,4 +1,4 @@
-# Generate src/data/photo-sizes.ts -- real pixel size of every photo.
+﻿# Generate src/data/photo-sizes.ts -- real pixel size of every photo.
 #
 # Why: the wall uses <img width:100%; height:auto>. Before the file loads the
 # browser does not know the height, so everything below jumps once it arrives

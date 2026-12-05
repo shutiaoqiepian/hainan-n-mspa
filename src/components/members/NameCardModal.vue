@@ -20,12 +20,27 @@ const inWeChat = /MicroMessenger/i.test(navigator.userAgent)
 /** 旧版存在 modal.dataset.url 里，复制按钮读它 */
 const shareUrl = ref('')
 
+/* 快速换人时，上一位的图片可能后加载完。每次换人递增 token，
+   旧回调回来发现 token 不是最新的就直接丢弃，避免把新名片覆盖成旧名片。 */
+let renderToken = 0
+
 watch(
   () => props.member,
   (m) => {
-    if (!m) return
+    const token = ++renderToken
+    /* 先清掉上一位的预览：图片没加载完之前不要继续挂着旧名片 */
+    preview.value = ''
+
+    if (!m) {
+      shareUrl.value = ''
+      const cv = canvas.value
+      if (cv) cv.getContext('2d')?.clearRect(0, 0, cv.width, cv.height)
+      return
+    }
+
     shareUrl.value = siteBase() + 'members.html#m-' + m.id
     loadCardImages(m, (shots) => {
+      if (token !== renderToken || props.member?.id !== m.id) return
       if (!canvas.value) return
       drawCard(canvas.value, m, shots)
       try {

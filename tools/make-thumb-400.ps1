@@ -1,4 +1,4 @@
-# Generate images/thumbs-400/ -- a 400px-wide tier of the wall thumbnails.
+﻿# Generate images/thumbs-400/ -- a 400px-wide tier of the wall thumbnails.
 #
 # Why: the wall is 2 columns on a phone (~180 CSS px per photo) but thumbs are
 # 800px, so a phone downloads roughly 4x the pixels it can show. The home page

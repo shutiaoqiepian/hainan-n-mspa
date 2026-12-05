@@ -4,6 +4,7 @@ import MemberCard from '@/components/members/MemberCard.vue'
 import MemberEditModal from '@/components/members/MemberEditModal.vue'
 import NameCardModal from '@/components/members/NameCardModal.vue'
 import { MEMBERS, type Member } from '@/data/members'
+import { PHOTOS } from '@/data/photos'
 
 /** 名片弹窗的当前成员；null 表示关闭（旧版 closeModals） */
 const cardMember = ref<Member | null>(null)
@@ -13,6 +14,13 @@ const editOpen = ref(false)
 /** 分组：group 为 community 的进交流群网格，其余都进小组成员网格（同旧版） */
 const coreMembers = computed(() => MEMBERS.filter((m) => m.group !== 'community'))
 const communityMembers = computed(() => MEMBERS.filter((m) => m.group === 'community'))
+
+/** 顶部概览：让「分配作者 → 成员卡长出作品」这件事在页面上可见 */
+const totalWorks = computed(() => PHOTOS.length)
+const pendingWorks = computed(() => PHOTOS.filter((p) => !p.a || p.a === '待署名').length)
+const coveredMembers = computed(() =>
+  MEMBERS.filter((m) => PHOTOS.some((p) => p.a === m.name)).length
+)
 
 function lockScroll(on: boolean): void {
   document.body.style.overflow = on ? 'hidden' : ''
@@ -66,6 +74,11 @@ onBeforeUnmount(() => {
         <button type="button" class="me-trigger" @click="openEdit">修改成员资料</button>
       </div>
       <p>小组成员与交流群成员。排名不分先后，每一位都在按下快门。</p>
+      <div class="member-stats reveal">
+        <span>已收录 <b>{{ totalWorks }}</b> 张作品</span>
+        <span><b>{{ coveredMembers }}</b> 位成员有作品</span>
+        <span v-if="pendingWorks">还有 <b>{{ pendingWorks }}</b> 张待署名</span>
+      </div>
     </div>
   </section>
 
@@ -74,7 +87,7 @@ onBeforeUnmount(() => {
       <div class="section-head reveal">
         <p class="eyebrow">Core Team</p>
         <h2 class="silver">小组成员</h2>
-        <p id="core-note">这些是日常一起蹲机位、一起维护这个站的人。</p>
+        <p id="core-note">这些是日常一起蹲机位、一起维护这个站的人。作品按署名自动出现。</p>
       </div>
 
       <div class="member-grid" id="grid-core" data-group="core">
@@ -94,7 +107,7 @@ onBeforeUnmount(() => {
       <div class="section-head reveal">
         <p class="eyebrow">Community</p>
         <h2 class="silver">交流群成员</h2>
-        <p id="community-note">名单持续补充中 · 想把自己加进来，见「加入我们」。</p>
+        <p id="community-note">名单持续补充中 · 作品分配作者后也会出现在这里。</p>
       </div>
 
       <div class="member-grid" id="grid-community" data-group="community">

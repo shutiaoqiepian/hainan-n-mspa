@@ -99,7 +99,7 @@
 > 但**不要**把里面的设想当成现状，也**不要**据此改 `scoring.ts`——
 > 必须先经主人拍板 + 走 `ALGORITHM-COLLAB.md` 的 7 步流程。
 > 拍板后：立项的移到第 1 层；否掉的移到第 2 层 `handoff/archive/`。
-> 这 8 篇由 WorkBuddy 撰写与维护，**留在 `docs/analysis/` 不动**。
+> 这 9 篇由 WorkBuddy 撰写与维护，**留在 `docs/analysis/` 不动**。
 
 | 文档 | 规模 | 是什么 |
 |---|---|---|
@@ -111,6 +111,7 @@
 | [`analysis/sky-glow-learning-notes.md`](analysis/sky-glow-learning-notes.md) | 98 行 | 天空霞方向 · 学习验收与依据对照表 |
 | [`analysis/phenomena-audit-national.md`](analysis/phenomena-audit-national.md) | 297 行 | **天象词库 70 条的气象学合理性审计**：逐条判定（合理 / 存疑 / 不合理）、判据阈值与时空尺度的矛盾、死判据清单、资料缺口。2026-11-28 据此重写了 `phenomena.ts` 的几何判据与时段域 |
 | [`analysis/org-facts.md`](analysis/org-facts.md) | 约 190 行 | **组织事实的外部核验**：名称谱系（早期「中学生摄影联盟」→ 现「椰青摄影联盟」）、群结构与加入七步、成员履历、**凯迪网/公众号《摄影新势力》五期**（第一、四期为本联盟首领与审核员）、与站内文案的逐项冲突、待组织方确认项。改「关于 / 加入 / 成员」页文案前先看 |
+| [`analysis/website-photo-selection.md`](analysis/website-photo-selection.md) | 30 行 | **未来想法登记**：网站内勾选作品收录。静态站无后台，暂不实现；记录可沿用成员编辑弹窗的「勾选→复制数据行→发给管理员」做法与前置条件 |
 
 > 相关：`tools/_tmp-exp-scan.mjs` 的结论已作为**反向证据**写进
 > `ALGORITHM-COLLAB.md` §1.1（"为什么 1.8 次方不能动"），那一项不需要再看分析文档。
@@ -155,6 +156,7 @@
 | `research/scoring-thresholds.md`（68 行） | 评分各系数的阈值来源笔记，**调参前必读** |
 | [`使用说明.md`](../使用说明.md)（380 行） | 面向**非开发者**：加图、发布、排错、反馈通道现状 |
 | [`README.md`](../README.md)（~180 行） | 对外技术概览、发布流程、加作品/机位步骤 |
+| [`项目开发提示词模板库.md`](项目开发提示词模板库.md)（868 行） | 通用开发提示词库 v1.1（11 个模板）。约定：用户说「优化提示词」时先按库出提示词、等「开工」再动手 |
 | `src/components/forecast/References.vue` | 页面上展示的 13 条正式文献（用户可见）。**改它必须同步改 `research/README.md` 第一节** |
 
 ---

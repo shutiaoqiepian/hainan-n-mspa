@@ -11,6 +11,33 @@
 .page-head--tight h1 { margin-bottom: 12px; }
 .page-head--tight .eyebrow { margin-bottom: 12px; }
 
+/* 作品署名概览：把「分配作者 → 成员卡长出作品」的因果摆在页头 */
+.member-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.member-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.member-stats span + span::before {
+  content: '·';
+  color: var(--line-strong);
+}
+
+.member-stats b {
+  color: var(--link);
+  font-weight: 600;
+}
+
 .section--tight { padding: 34px 0 54px; }
 .section--tight + .section--tight { padding-top: 0; }
 .section--tight .section-head { margin-bottom: 22px; }
