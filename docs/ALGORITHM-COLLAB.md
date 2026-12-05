@@ -49,9 +49,15 @@
 
 ### 1.2 改公式的标准做法（新增 v2 时的检查清单）
 
+> ✅ **2026-12-05：版本开关骨架已就位**，可以照着下面做：
+> - `scoring.ts` 已有 `export type ScoreFormula = 'v1'` 和 `ScoreOpts.formula?: ScoreFormula`
+> - `scoreOfAt()` 开头有版本闸门：不传 = `'v1'`；**传未知版本会抛错**（不静默回退，防止"假 v2"数据）
+> - 契约测试 `tools/test-formula-version.mjs`（36 项）守住「不传 ≡ `scoreOf`」「9 组基准未变」
+> - 加 v2 时：把 `'v2'` 加进 `ScoreFormula` 联合类型，在闸门后开分支，**v1 分支逐位不变**
+
 ```
 1. scoring.ts 里保留 v1 路径，新增 v2 路径，用 ScoreOpts.formula 切换
-2. 不传 formula 时 = v1（向后兼容），先保证 test-boundaries/physics 全过
+2. 不传 formula 时 = v1（向后兼容），先保证 test-boundaries/physics/formula-version 全过
 3. api.ts 显式传 formula: 'v2'，页面才看到新分
 4. 快照（data/obs/forecast-*.json）写入 scoreVersion 字段
 5. 用 diff-scores.mjs 对比 v1 vs v2 逐机位差异，写清影响面

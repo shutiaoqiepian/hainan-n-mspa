@@ -132,6 +132,7 @@ node node_modules/vue-tsc/bin/vue-tsc.js --noEmit   # vue-tsc 不在 PATH 里
 npm run build
 node tools/test-boundaries.mjs                      # 54 项：边界 + 六档映射 + 区间档位
 node tools/test-physics.mjs                         # 23 项物理
+node tools/test-formula-version.mjs                 # 36 项：评分公式版本契约（不传 ≡ scoreOf）
 node tools/test/text-lint.mjs                       # 预测页文案穷举自检（7680 + 324 组合）
 ```
 

@@ -89,6 +89,19 @@ export function aodSlant(
   return clamp(aod * clamp(ratio, 0.45, 1.6), 0, 5)
 }
 
+/**
+ * 评分公式的版本标识。
+ *
+ * 目前**只有 `'v1'`** —— 这是 2026-11-07 主人授权「为优化算法可以改公式」之后
+ * 预埋的版本开关骨架（见 docs/ALGORITHM-COLLAB.md 红线 1 / §1.2）。
+ *
+ * 将来加 v2 时按这里的规矩来：
+ *   · 把 `'v2'` 加进这个联合类型，并在 `scoreOfAt` 里开一条独立分支；
+ *   · **v1 分支永远保留且逐位不变**（历史快照 `data/obs/forecast-*.json` 要能复算）；
+ *   · `api.ts` 显式传版本，页面才会切到新分；不传时代码走 v1。
+ */
+export type ScoreFormula = 'v1'
+
 export interface ScoreOpts {
   /** 该小时的太阳高度角（度）；给了就启用斜程 AOD 修正 */
   sunEl?: number | null
@@ -112,6 +125,14 @@ export interface ScoreOpts {
    *     实测一次 +61 分，太猛。详见 midcloud.ts 的 MidEvaluation.lift。
    */
   midLift?: number | null
+  /**
+   * 评分公式版本。**不传 = `'v1'`**，与历史快照逐位一致。
+   *
+   * 目前只接受 `'v1'`。传其它值会**直接抛错**，而不是静默按 v1 算 ——
+   * 静默回退会让人以为自己在跑新公式、实际拿到旧分，等于造假数据。
+   * 加 v2 的步骤见 `ScoreFormula` 的注释与 `docs/ALGORITHM-COLLAB.md` §1.2。
+   */
+  formula?: ScoreFormula
 }
 
 /**
@@ -119,6 +140,17 @@ export interface ScoreOpts {
  * 不传 opts 时与 scoreOf 完全等价（历史上所有分数都能对它复算）。
  */
 export function scoreOfAt(m: Measure, opts: ScoreOpts = {}): number {
+  /* 版本闸门（2026-11-07 预埋）：目前只认 'v1'。
+     故意「未知版本直接抛错」而不是回退到 v1 —— 静默回退会让人以为在跑新公式，
+     实际拿到的是旧分，等于造假数据。加 v2 时在这里开分支，v1 路径保持逐位不变。 */
+  const formula = (opts.formula ?? 'v1') as string
+  if (formula !== 'v1') {
+    throw new Error(
+      `scoreOfAt: 未知的评分公式版本 "${formula}"（当前只支持 'v1'）。` +
+        ' 加 v2 的步骤见 docs/ALGORITHM-COLLAB.md §1.2。'
+    )
+  }
+
   /* 缺数据时按“最不利”处理：宁可低估，也不虚高。
      注意 NaN / Infinity 也会被当成缺测 —— 否则分数会变成 NaN 直接显示在页面上。 */
   const high = num(m.high, 90, 0, 100)
