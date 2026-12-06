@@ -30,11 +30,11 @@ import { ws } from '@/composables/useWhitespace'
       <div class="reveal" data-delay="120">
         <div class="glass" style="padding:40px 32px;text-align:center">
           <img class="about-logo" src="images/mspa透明底.png" alt="18N-MSPA logo" style="aspect-ratio:1402/1402" />
-          <p class="muted" style="margin:0;font-size:14px;line-height:1.9">{{ ws(14) }}相机与椰树<br />是海南与影像最直接的相遇{{ ws(12) }}</p>
+          <p class="muted" style="margin:0;font-size:0.875rem;line-height:1.9">{{ ws(14) }}相机与椰树<br />是海南与影像最直接的相遇{{ ws(12) }}</p>
         </div>
         <div class="glass" style="padding:32px;margin-top:18px">
           <p class="eyebrow" style="margin-bottom:14px">定位</p>
-          <p style="margin:0;font-size:15px;line-height:1.9;color:var(--text-2)">{{ ws(14) }}成员以海南为主，覆盖中学生到大学生，同时也有散落在{{ ws(14) }}北京、上海、广州、深圳、香港、西安、重庆、长沙等地的伙伴。{{ ws(14) }}无论在哪，拍的都是同一件事 —— 此刻。{{ ws(12) }}</p>
+          <p style="margin:0;font-size:0.9375rem;line-height:1.9;color:var(--text-2)">{{ ws(14) }}成员以海南为主，覆盖中学生到大学生，同时也有散落在{{ ws(14) }}北京、上海、广州、深圳、香港、西安、重庆、长沙等地的伙伴。{{ ws(14) }}无论在哪，拍的都是同一件事 —— 此刻。{{ ws(12) }}</p>
         </div>
       </div>
     </div>

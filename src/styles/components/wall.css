@@ -13,7 +13,7 @@
   border: 1px solid var(--line);
   background: var(--glass);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -69,11 +69,16 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 34px 18px 16px;
-  font-size: 13px;
+  /* ★ 2026-12-06 首页审计 C2：34px → 44px，并把遮罩从「一档纯色」改成三档。
+     原来 var(--photo-scrim) 在最底下一行够暗，但往上一档就散得很快，
+     白主题下标题正好落在渐变中段 —— 实测 97.4% 的文字面积不达 4.5:1。
+     三档（.86 / .72 / 0）+ 文字阴影把整条标题带都压到 4.5:1 以上（实测最低 9.89:1）。 */
+  padding: 44px 18px 16px;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   color: var(--on-photo-2);
-  background: linear-gradient(0deg, var(--photo-scrim), transparent);
+  background: linear-gradient(0deg, rgba(6, 8, 10, 0.86) 0%, rgba(6, 8, 10, 0.72) 55%, rgba(6, 8, 10, 0) 100%);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -84,7 +89,11 @@
 @media (hover: none) {
   .wall figcaption {
     opacity: 1;
-    background: linear-gradient(0deg, var(--photo-scrim), var(--photo-scrim-2) 62%, transparent);
+    /* ★ 必须和上面主规则用同一套三档遮罩。
+       触屏没有 hover，标题常显 —— 这条才是触屏设备上真正生效的那条，
+       只改主规则会让触屏端继续用旧的 var(--photo-scrim)。 */
+    background: linear-gradient(0deg, rgba(6, 8, 10, 0.86) 0%, rgba(6, 8, 10, 0.72) 55%, rgba(6, 8, 10, 0) 100%);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -92,7 +101,7 @@
 /* 图片缺失时的文件名提示（颜色要跟主题走，不能写死） */
 .photo-missing-note {
   padding: 24px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.1em;
   word-break: break-all;
@@ -124,7 +133,7 @@
   }
   .wall figcaption {
     padding: 22px 10px 9px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 0.04em;
     line-height: 1.45;
     /* 两列里标题会折行，露出两行就够，多了要盖掉半张图 */

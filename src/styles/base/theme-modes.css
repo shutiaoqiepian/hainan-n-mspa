@@ -356,4 +356,14 @@
   .glass, .card, .step, .member, .fc-row, .dh {
     border-color: var(--line-strong) !important;
   }
+
+  /* ★ 2026-12-06 首页审计 I8：原来这个媒体查询只管边框，
+     首屏雾（.hero-body::before）和作品标题遮罩（.wall figcaption）都没覆盖，
+     而这两处恰好是全站对比度最吃紧的地方。补上。 */
+  .hero-body::before {
+    background: radial-gradient(closest-side, rgba(6, 8, 10, 0.92), rgba(6, 8, 10, 0.75) 60%, rgba(6, 8, 10, 0.3) 78%, transparent 90%) !important;
+  }
+  .wall figcaption {
+    background: linear-gradient(0deg, rgba(6, 8, 10, 0.94) 0%, rgba(6, 8, 10, 0.86) 60%, rgba(6, 8, 10, 0) 100%) !important;
+  }
 }

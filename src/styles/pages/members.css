@@ -17,7 +17,7 @@
   flex-wrap: wrap;
   gap: 8px 18px;
   margin-top: 14px;
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -95,7 +95,7 @@
   background: var(--fill-2);
   border: 1px solid var(--line);
   color: var(--text-2);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0;
@@ -103,7 +103,7 @@
 }
 
 .member .name {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -115,7 +115,7 @@
 }
 
 .member .tags span {
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   padding: 3px 9px;
   border-radius: var(--r-sm);
   background: var(--accent-a-soft);
@@ -146,7 +146,7 @@
 }
 
 .member-meta {
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -161,7 +161,7 @@
 .member-link,
 .member-btn {
   font-family: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -183,7 +183,7 @@
   grid-column: 1 / -1;
   padding: 34px 0;
   text-align: center;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* ---------- 名片弹窗 ---------- */
@@ -230,7 +230,7 @@
   border: 1px solid var(--line-strong);
   background: var(--fill-2);
   color: var(--text);
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
   z-index: 2;
@@ -258,7 +258,7 @@
   background: transparent;
   color: rgba(255, 255, 255, 0.72);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   line-height: 1;
   /* 44px 高：HIG 的移动端默认触达尺寸 */
   min-height: 44px;
@@ -296,11 +296,11 @@
   justify-content: center;
 }
 
-.card-modal-actions .btn { padding: 11px 22px; font-size: 14px; }
+.card-modal-actions .btn { padding: 11px 22px; font-size: 0.875rem; }
 
 .card-modal-tip {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted-2);
 }
 
@@ -315,7 +315,7 @@
   background: var(--surface-solid);
   border: 1px solid var(--accent-b-line);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   letter-spacing: 0.05em;
   opacity: 0;
   pointer-events: none;
@@ -337,11 +337,11 @@
 @media (max-width: 760px) {
   .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .member { padding: 14px 12px 12px; gap: 9px; }
-  .member .name { font-size: 16px; }
-  .member-meta, .member-meta.is-empty { font-size: 11px; }
+  .member .name { font-size: 1rem; }
+  .member-meta, .member-meta.is-empty { font-size: 0.6875rem; }
   .member-actions { gap: 6px; }
   .member-link, .member-btn {
-    font-size: 11.5px;
+    font-size: 0.71875rem;
     padding: 6px 10px;
     /* 三个按钮在 ~174px 宽里排不下，允许换行但行距收紧 */
     line-height: 1.35;
@@ -351,7 +351,7 @@
 }
 .filter-note {
   align-self: center;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   letter-spacing: 0.04em;
   padding-left: 4px;
@@ -366,14 +366,14 @@
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
 
 .fc-select {
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   color: var(--text);
   background: transparent;
   border: 0;
@@ -393,7 +393,7 @@
 }
 
 .fc-badge {
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   letter-spacing: 0.04em;
   padding: 2px 9px;
   border-radius: var(--r-sm);
@@ -433,7 +433,7 @@
 
 @media (max-width: 760px) {
   .fc-model-wrap { width: 100%; justify-content: center; }
-  .fc-badge { font-size: 11px; padding: 2px 7px; }
+  .fc-badge { font-size: 0.6875rem; padding: 2px 7px; }
 }
 
 /* 名片预览：canvas 只用来画，真正显示的是 img（微信里 img 才能长按保存） */
@@ -469,7 +469,7 @@
 
 .me-trigger {
   font-family: inherit;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   padding: 9px 18px;
   border-radius: 999px;
@@ -509,7 +509,7 @@
 .me-tab {
   flex: 1;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   padding: 9px 10px;
   border: 0;
   border-radius: var(--r-sm);
@@ -544,7 +544,7 @@
 
 .me-group-title {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--muted-2);
 }
@@ -570,13 +570,13 @@
 }
 
 .me-row-name {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text);
   white-space: nowrap;
 }
 
 .me-row-titles {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted-2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -591,7 +591,7 @@
 
 .me-editor-head {
   margin: 0 0 12px;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   color: var(--text-2);
 }
 
@@ -605,7 +605,7 @@
 
 .me-field-label {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--muted-2);
 }
@@ -619,7 +619,7 @@
 
 .me-warn {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.7;
   color: var(--warn);
 }
@@ -627,7 +627,7 @@
 /* 输入框下面的一句解释，比如 id 是干什么的 */
 .me-note {
   margin: 6px 0 0;
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   line-height: 1.75;
   color: var(--muted-2);
 }
@@ -643,7 +643,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   padding: 4px 6px 4px 11px;
   border-radius: var(--r-sm);
   background: var(--accent-a-soft);
@@ -652,7 +652,7 @@
 
 .me-chip-x {
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   line-height: 1;
   width: 16px;
   height: 16px;
@@ -667,7 +667,7 @@
 .me-chip-x:hover { opacity: 1; background: var(--fill-2); }
 
 .me-chips-empty {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted-2);
 }
 
@@ -681,11 +681,11 @@
 /* .fb-input 自带 10px 下边距，这里和「加入」按钮同一行，归零 */
 .me-input { margin-bottom: 0; flex: 1; min-width: 0; }
 
-.me-add-btn { padding: 11px 16px; font-size: 13px; white-space: nowrap; }
+.me-add-btn { padding: 11px 16px; font-size: 0.8125rem; white-space: nowrap; }
 
 .me-hint {
   margin: 18px 0 0;
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   color: var(--muted-2);
   text-align: center;
 }
@@ -699,7 +699,7 @@
 .me-pick-btn {
   flex: 1;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 0.8125rem;
   padding: 10px;
   border-radius: var(--r-sm);
   border: 1px solid var(--line);
@@ -718,8 +718,8 @@
 @media (max-width: 760px) {
   .me-panel { padding: 24px 18px 20px; max-height: 92vh; }
   .page-head-row { gap: 12px; }
-  .me-trigger { font-size: 12.5px; padding: 8px 14px; }
+  .me-trigger { font-size: 0.78125rem; padding: 8px 14px; }
   .me-list { max-height: 26vh; }
-  .me-row-titles { font-size: 11.5px; }
-  .fb-submit { font-size: 13.5px; }
+  .me-row-titles { font-size: 0.71875rem; }
+  .fb-submit { font-size: 0.84375rem; }
 }

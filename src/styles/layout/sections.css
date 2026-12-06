@@ -15,7 +15,7 @@
    ★ 同时不再用 .silver 银灰渐变：银灰只留给 h1（见 §43.1 的「签名只留一处」）。 */
 .section-head h2 {
   margin: 0 0 16px;
-  font-size: clamp(24px, 2.9vw, 34px);
+  font-size: clamp(1.5rem, 2.9vw, 2.125rem);
   line-height: 1.3;
   font-weight: 700;
 }
@@ -29,7 +29,7 @@
 .section-head p:not(.eyebrow) {
   margin: 0;
   color: var(--muted);
-  font-size: 15.5px;
+  font-size: 0.96875rem;
 }
 
 /* ---------- 卡片网格 ---------- */
@@ -65,13 +65,17 @@
    改前 h3 有 19 / 21px 两档（卡片内 19、正文 21），差 2px 看不出区别却确实不一致。 */
 .card h3 {
   margin: 16px 0 10px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 600;
+  /* ★ 2026-12-06 首页审计 Craft：标题里的 <br> 在窄卡片上会断错地方
+     （「中学生到大学生 / 都在这里拍」在 300px 宽的卡里第二行只剩三个字）。
+     去掉 <br> 交给浏览器自己折，再加 text-wrap:balance 让各行长度均衡。 */
+  text-wrap: balance;
 }
 
 .card p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   color: var(--muted);
   line-height: 1.85;
 }
@@ -100,14 +104,14 @@
 
 .stats strong {
   display: block;
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 6px;
 }
 
 .stats span {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   letter-spacing: 0.12em;
 }

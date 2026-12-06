@@ -124,11 +124,11 @@ onBeforeUnmount(() => {
     <div class="wrap">
       <div class="glass reveal" style="padding:26px 28px;text-align:center">
         <p class="eyebrow" style="margin-bottom:12px">Name Card</p>
-        <p class="muted" style="margin:0 0 8px;font-size:14.5px;line-height:1.9">
+        <p class="muted" style="margin:0 0 8px;font-size:0.90625rem;line-height:1.9">
           每张成员卡都能生成一张<b>名片图</b>：带你的头衔、作品数，<br />
           以及两个二维码——一个指向你的主页，一个指向公众号。
         </p>
-        <p class="muted" style="margin:0;font-size:13px">
+        <p class="muted" style="margin:0;font-size:0.8125rem">
           点任意成员卡上的「名片」按钮即可生成并下载，1080×1350，适合直接发朋友圈。
         </p>
       </div>

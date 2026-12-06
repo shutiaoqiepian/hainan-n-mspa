@@ -15,11 +15,13 @@
 }
 
 .footer .logo {
-  height: 132px;
+  /* ★ 2026-12-06 首页审计 Craft：132px → 88px。
+     页脚是收尾，不该有一个比首屏 logo（300px 宽）小不了多少的大图标抢视线。 */
+  height: 88px;
   /* 图片没下载完之前宽度是按比例算出来的，这里把比例写死，
      否则加载完成那一刻宽度变大，会把整行链接推向右边（CLS） */
   aspect-ratio: 1 / 1;
-  width: 132px;
+  width: 88px;
   object-fit: contain;
   opacity: 1;
 }
@@ -35,7 +37,7 @@
   display: flex;
   gap: 26px;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -45,7 +47,7 @@
   margin-top: 40px;
   padding-top: 24px;
   border-top: 1px solid var(--fill-2);
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   color: var(--muted-2);
   letter-spacing: 0.08em;
   display: flex;

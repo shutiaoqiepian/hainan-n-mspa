@@ -250,7 +250,15 @@ body {
   background-repeat: no-repeat;
   font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
                "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
-  font-size: 16px;
+  /* ★ 2026-12-06 首页审计 C3：16px → 1rem。
+     原来写死 16px，全站 400 多处 font-size 也全是 px —— 结果是
+     「用户在浏览器里把默认字号调成大/特大」时，整站文字一个像素都不动。
+     改成 1rem 后 root 取浏览器默认（默认仍是 16px，视觉零变化），
+     但会跟着用户的字号偏好整体缩放。
+
+     ★ 配套：全站所有 font-size 的 px 已统一按 16px=1rem 换算，
+       以后别再往样式里加 px 的 font-size。 */
+  font-size: 1rem;
   line-height: 1.75;
   letter-spacing: 0.02em;
   -webkit-font-smoothing: antialiased;

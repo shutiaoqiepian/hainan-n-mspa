@@ -46,9 +46,9 @@
     color: #fff;
     text-shadow: 0 6px 40px rgba(0, 0, 0, 0.62);
   }
-  .hero h1 { font-size: clamp(28px, 8.6vw, 40px); line-height: 1.24; }
+  .hero h1 { font-size: clamp(1.75rem, 8.6vw, 2.5rem); line-height: 1.24; }
   .hero p.lead {
-    font-size: 14.5px;
+    font-size: 0.90625rem;
     line-height: 1.85;
     margin-bottom: 26px;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8), 0 0 34px rgba(0, 0, 0, 0.55);
@@ -67,14 +67,14 @@
     max-width: none;
     justify-content: center;
     padding: 14px 12px;
-    font-size: 14.5px;
+    font-size: 0.90625rem;
   }
   .hero-actions .btn-primary { grid-column: 1 / -1; }
 
   /* 区块间距收紧 */
   .section { padding: 56px 0; }
   .section-head { margin-bottom: 32px; }
-  .section-head h2 { font-size: clamp(22px, 6.4vw, 30px); }
+  .section-head h2 { font-size: clamp(1.375rem, 6.4vw, 1.875rem); }
 
   /* 预报列表：改成两行式，第一行分数/等级/分享，第二行名称与指标 */
   .fc-row {
@@ -84,13 +84,13 @@
     padding: 14px 16px;
   }
   .fc-score { order: 1; width: 52px; height: 52px; }
-  .fc-score span { width: 42px; height: 42px; font-size: 14px; }
-  .fc-level { order: 2; margin-left: auto; min-width: auto; font-size: 13px; }
+  .fc-score span { width: 42px; height: 42px; font-size: 0.875rem; }
+  .fc-level { order: 2; margin-left: auto; min-width: auto; font-size: 0.8125rem; }
   .fc-share { order: 3; width: 30px; height: 30px; }
   .fc-main { order: 4; flex: 1 1 100%; min-width: 0; margin-top: 2px; }
-  .fc-name { font-size: 15px; }
-  .fc-meta { font-size: 11.5px; line-height: 1.75; margin-top: 4px; }
-  .fc-prof { font-size: 12px; }
+  .fc-name { font-size: 0.9375rem; }
+  .fc-meta { font-size: 0.71875rem; line-height: 1.75; margin-top: 4px; }
+  .fc-prof { font-size: 0.75rem; }
 
   /* 控制区。原来 .fc-controls 是 column，里面的 .fc-picks 又是纵向折行，
      省市区那一整块竖着排下来占 152px —— 但它们本来就是同一个
@@ -117,27 +117,31 @@
   /* 区域 chip 是纯短词，一行排 3–4 个 */
   .fc-areas { flex-wrap: wrap; gap: 6px; }
   .fc-areas .chip {
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     padding: 7px 13px;
   }
-  .fc-mode { padding: 8px 14px; font-size: 13px; }
+  .fc-mode { padding: 8px 14px; font-size: 0.8125rem; }
   .fc-select { min-width: 0; max-width: 100%; }
 
   /* 海口详细表格 */
   .fc-detail { padding: 20px 16px; }
   .fcd-head { gap: 14px; margin-bottom: 16px; }
   .fcd-share { width: 100%; justify-content: center; }
-  .fcd-row { font-size: 11.5px; gap: 4px; padding: 8px 6px; }
-  .fcd-title { font-size: 19px; }
-  .fcd-sub { font-size: 12.5px; line-height: 1.8; }
+  .fcd-row { font-size: 0.71875rem; gap: 4px; padding: 8px 6px; }
+  .fcd-title { font-size: 1.1875rem; }
+  .fcd-sub { font-size: 0.78125rem; line-height: 1.8; }
 
   /* 导航 */
   .nav .wrap { gap: 10px; }
-  .brand .mark { font-size: 16px; letter-spacing: 0.12em; }
+  .brand .mark { font-size: 1rem; letter-spacing: 0.12em; }
 
   /* 卡片内边距 */
   .card { padding: 24px 20px; }
-  .stats > div { padding: 26px 16px; }
+  /* ★ 2026-12-06 首页审计 I5：三列后每格只有 118px，26px 的左右内边距会把数字挤到换行。
+     压到 22px / 8px，字号和字距同步收一档（见下面两条）。 */
+  .stats > div { padding: 22px 8px; }
+  .stats span { font-size: 0.75rem; letter-spacing: 0.04em; }
+  .stats strong { font-size: 1.625rem; }
 
   /* 图片墙在窄屏逐张显示时不要太高 */
   .wall figure { border-radius: var(--r-md); }
@@ -179,7 +183,7 @@
   /* 注意：这里曾经写 48px，比 760px 断点的 44px 还大 —— 越窄屏留白越多，
      方向相反。收到 36px。 */
   .section { padding: 36px 0 32px; }
-  .btn { padding: 13px 22px; font-size: 14.5px; }
+  .btn { padding: 13px 22px; font-size: 0.90625rem; }
 
   /* 320–400px：品牌字标 + 主题切换（3 个按钮）+ 汉堡按钮一共要 384px，
      320px 屏上会横向溢出。窄屏藏掉品牌文字，只留 logo 图形；
@@ -188,14 +192,15 @@
   .brand { gap: 0; }
   .nav-right { gap: 6px; }
   .theme-switch { padding: 3px; gap: 0; }
-  .theme-switch button { width: 26px; height: 24px; font-size: 10.5px; }
+  .theme-switch button { width: 26px; height: 24px; font-size: 0.65625rem; }
 }
 
 /* 触屏设备（平板 / 手机 / 触屏本）：文字链接的行高只有 25px，手指不好点。
    桌面鼠标环境维持原来的紧凑节奏，只在没有 hover 的设备上撑开。 */
 @media (hover: none) {
   .nav ul a {
-    /* 手机端菜单在 motion.css 里已经改成 52px 整行，这里只影响 761–1024 的平板 */
+    /* 手机端菜单在 motion.css 里已经改成 52px 整行，这里只影响 761–1024 的平板
+       （导航折叠断点 2026-12-06 起是 1024px，见 motion.css） */
     padding-top: 10px;
     padding-bottom: 10px;
   }

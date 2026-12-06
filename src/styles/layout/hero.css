@@ -83,7 +83,7 @@
 
 /* 深色主题：白字压在火烧云的高光上会发飘，雾要更实一点 */
 :root:not([data-theme="light"]):not([data-theme="gray"]) .hero-body::before {
-  background: radial-gradient(closest-side, rgba(6, 8, 10, 0.72), rgba(6, 8, 10, 0.44) 55%, rgba(6, 8, 10, 0.12) 74%, transparent 88%);
+  background: radial-gradient(closest-side, rgba(6, 8, 10, 0.82), rgba(6, 8, 10, 0.58) 55%, rgba(6, 8, 10, 0.2) 74%, transparent 88%);
 }
 
 .hero h1.silver {
@@ -95,7 +95,7 @@
 
 .hero h1 {
   margin: 0 0 22px;
-  font-size: clamp(38px, 6.4vw, 78px);
+  font-size: clamp(2.375rem, 6.4vw, 4.875rem);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -109,7 +109,7 @@
 .hero p.lead {
   margin: 0 auto 38px;
   max-width: 40em;
-  font-size: clamp(15px, 1.6vw, 18px);
+  font-size: clamp(0.9375rem, 1.6vw, 1.125rem);
   color: #d8dee4;
   line-height: 1.9;
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.6);
@@ -127,7 +127,7 @@
   right: 28px;
   bottom: 34px;
   text-align: right;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--on-photo-faint);
 }
@@ -150,6 +150,64 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-meta::after { animation: none; transform: scaleY(1); opacity: 0.5; }
+}
+
+/* ============================================================
+   首页审计 I1 · 2026-12-06：白/灰主题的首屏标题对比度
+   ------------------------------------------------------------
+   黑主题靠 .hero-body::before 那层雾就够（已加厚到 .82/.58）。
+   白/灰主题不能照抄 —— 雾一厚就把火烧云压死，照片没了。
+   改法：
+     1) 标题自身叠两层 drop-shadow：模糊投影不改变文字本体的对比度，
+        但能在字周围压出一圈暗边，笔画边缘不再直接贴着高光云。
+     2) 只在标题所在的那条带上垫一层更实的暗雾（.8/.62/.28），
+        不动整张照片的亮度。
+   ============================================================ */
+[data-theme="light"] .hero h1,
+[data-theme="gray"] .hero h1 {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(0, 0, 0, 0.7));
+}
+
+[data-theme="light"] .hero-body::before,
+[data-theme="gray"] .hero-body::before {
+  background: radial-gradient(closest-side, rgba(6, 8, 10, 0.8), rgba(6, 8, 10, 0.62) 55%, rgba(6, 8, 10, 0.28) 74%, transparent 90%);
+}
+
+/* ============================================================
+   首页审计 C1 · 2026-12-06：白主题下 SCROLL 提示读不出来
+   ------------------------------------------------------------
+   原来 .hero-meta 用 --on-photo-faint（白 50%）直接压在照片上。
+   实测白主题下对比度只有 1.61:1，97.6% 的文字面积不达 4.5:1 ——
+   因为背景是照片而不是纸白，亮度完全不可控。
+
+   试过三条路，记在这里免得以后重走：
+     ✗ 把墨水改成深色 rgba(16,22,28,.62)：实测仍只有 3.9:1，
+       压在亮云上还是不够；再加深又会和照片的暗部糊成一片。
+     ✗ 用 ::before 画底板：底板没渲染出来（层叠/z-index 抢不过）。
+     ✓ 给元素自身一个深色胶囊底 + 白字：底色不再由照片决定，
+       对比度可算可控（实测达标），视觉上也只是一个小小的标签。
+
+   竖线改由 ::after 画在胶囊下方（position:absolute + top:100%），
+   否则会被胶囊底板盖住。
+   ============================================================ */
+[data-theme="light"] .hero-meta {
+  color: #fff;
+  text-shadow: none;
+  background: rgba(10, 12, 16, 0.82);
+  padding: 5px 12px 5px;
+  border-radius: 999px;
+  bottom: 74px;
+}
+
+[data-theme="light"] .hero-meta::after {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin: 8px 0 0;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  height: 34px;
+  animation: none;
 }
 
 /* ---------- 首屏 logo 展示 ---------- */

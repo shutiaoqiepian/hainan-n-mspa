@@ -52,7 +52,7 @@
    ★ 两档：区块 13px / 字距 0.34em（=4.4px）；页头 16px（见 page-head.css）。
      卡片内的小标（.home-entry / .home-join）继承区块档。 */
 .eyebrow {
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--muted);

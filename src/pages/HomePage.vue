@@ -92,17 +92,17 @@ function onHeroError(event: Event): void {
            标题里没有的信息，只是装饰。删掉后卡片更干净，和作品集页的克制气质一致。 -->
       <div class="grid-3">
         <article class="card glass reveal" data-delay="0">
-          <h3>中学生到大学生<br />都在这里拍</h3>
+          <h3>中学生到大学生都在这里拍</h3>
           <p>成员以海南为主，也有散落在北京、上海、广州、深圳、香港、西安、重庆、长沙的伙伴。</p>
         </article>
 
         <article class="card glass reveal" data-delay="90">
-          <h3>从风光到人文<br />都拍</h3>
+          <h3>从风光到人文都拍</h3>
           <p>海岸日出日落、城市夜色爬楼、公期军坡民俗、银河与流星、航拍视角 —— 什么都愿意拍。</p>
         </article>
 
         <article class="card glass reveal" data-delay="180">
-          <h3>不是比赛<br />是同行</h3>
+          <h3>不是比赛是同行</h3>
           <p>一起蹲机位、一起等天气、一起翻车、一起出片。这里更像一个愿意陪你熬夜的群。</p>
         </article>
       </div>
@@ -115,10 +115,13 @@ function onHeroError(event: Event): void {
       <!-- 2026-12-06：删掉了第四格「∞ 次按下快门」。
            理由：前三格（2 年 / 6 个方向 / 8 位核心成员）都是可核对的事实，
            「∞」不是事实，只是抒情。留下三个数字，数字条从 4 格变 3 格。 -->
+      <!-- 2026-12-06 首页审计 Craft：三个数字去掉了 class="grad"（青蓝渐变）。
+           理由：这套青蓝渐变在本项目里专属于「主操作」（.btn-primary / .chip.is-on），
+           数字是内容不是操作，套上渐变会被误读成可点的东西。改成继承 --text。 -->
       <div class="stats">
-        <div><strong class="grad">{{ YEARS }}</strong><span>年</span></div>
-        <div><strong class="grad">{{ DIRECTIONS }}</strong><span>大作品方向</span></div>
-        <div><strong class="grad">{{ CORE_MEMBERS }}</strong><span>核心成员</span></div>
+        <div><strong>{{ YEARS }}</strong><span>年</span></div>
+        <div><strong>{{ DIRECTIONS }}</strong><span>大作品方向</span></div>
+        <div><strong>{{ CORE_MEMBERS }}</strong><span>核心成员</span></div>
       </div>
     </div>
   </section>

@@ -53,7 +53,7 @@ function onQrError(): void {
     <div class="two-col">
       <div class="reveal">
         <p class="eyebrow">How to join</p>
-        <h2 class="silver" style="margin:0 0 26px;font-size:clamp(24px,3.2vw,34px)">如何加入我们？</h2>
+        <h2 class="silver" style="margin:0 0 26px;font-size:clamp(1.5rem,3.2vw,2.125rem)">如何加入我们？</h2>
         <div class="prose">
           <p>目前有两个群：</p>
           <ul>
@@ -74,7 +74,7 @@ function onQrError(): void {
           <div class="auditor">
             <div class="auditor-name silver">暴雪踏墨行</div>
           </div>
-          <p class="muted" style="margin:20px 0 0;font-size:13.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:18px">{{ ws(14) }}<b>温馨提示</b>：添加好友请备注「<span class="grad">椰青摄影入群</span>」，可更快通过审核哦。{{ ws(12) }}</p>
+          <p class="muted" style="margin:20px 0 0;font-size:0.84375rem;line-height:1.9;border-top:1px solid var(--line);padding-top:18px">{{ ws(14) }}<b>温馨提示</b>：添加好友请备注「<span class="grad">椰青摄影入群</span>」，可更快通过审核哦。{{ ws(12) }}</p>
         </div>
         <div class="glass" style="padding:40px 32px;text-align:center;margin-top:18px">
           <p class="eyebrow" style="margin-bottom:20px">公众号</p>
@@ -92,7 +92,7 @@ function onQrError(): void {
               class="qr-fallback"
             >二维码暂时加载不出来<br />请在微信搜索公众号「北纬18度椰青摄联」<br />关注后私信「我要加入」</div>
           </div>
-          <p class="muted" style="margin:22px 0 0;font-size:14px;line-height:1.9">{{ ws(14) }}扫码关注，或在微信搜索 <b>北纬18度椰青摄联</b><br />{{ ws(14) }}关注后私信 <b class="grad">我要加入</b>{{ ws(12) }}</p>
+          <p class="muted" style="margin:22px 0 0;font-size:0.875rem;line-height:1.9">{{ ws(14) }}扫码关注，或在微信搜索 <b>北纬18度椰青摄联</b><br />{{ ws(14) }}关注后私信 <b class="grad">我要加入</b>{{ ws(12) }}</p>
         </div>
       </div>
     </div>
@@ -146,9 +146,9 @@ function onQrError(): void {
   <div class="wrap">
     <div class="quote glass reveal">
       <p class="eyebrow" style="margin-bottom:22px">最后想说</p>
-      <blockquote class="silver" style="font-size:clamp(20px,2.8vw,30px)">{{ ws(10) }}椰风藏山海，光影赴初心{{ ws(8) }}</blockquote>
-      <p class="muted" style="max-width:44em;margin:0 auto 26px;font-size:15px;line-height:2">{{ ws(10) }}在北纬18度的海南，我们以镜头为媒介，汇聚每一份对摄影的热爱。{{ ws(10) }}从校园到山海，从日出到夜幕，我们愿意陪你一起，{{ ws(10) }}用镜头定格海岛的每一寸美好，让每一份真诚的创作，都能被看见。{{ ws(8) }}</p>
-      <p class="grad" style="font-size:15.5px;letter-spacing:.05em;margin:0">{{ ws(10) }}非常欢迎大家投稿，也期待你的加入，和我们一起，做一个「椰青」{{ ws(8) }}</p>
+      <blockquote class="silver" style="font-size:clamp(1.25rem,2.8vw,1.875rem)">{{ ws(10) }}椰风藏山海，光影赴初心{{ ws(8) }}</blockquote>
+      <p class="muted" style="max-width:44em;margin:0 auto 26px;font-size:0.9375rem;line-height:2">{{ ws(10) }}在北纬18度的海南，我们以镜头为媒介，汇聚每一份对摄影的热爱。{{ ws(10) }}从校园到山海，从日出到夜幕，我们愿意陪你一起，{{ ws(10) }}用镜头定格海岛的每一寸美好，让每一份真诚的创作，都能被看见。{{ ws(8) }}</p>
+      <p class="grad" style="font-size:0.96875rem;letter-spacing:.05em;margin:0">{{ ws(10) }}非常欢迎大家投稿，也期待你的加入，和我们一起，做一个「椰青」{{ ws(8) }}</p>
     </div>
   </div>
 </section>

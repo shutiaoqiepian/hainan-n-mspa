@@ -7,7 +7,7 @@
 
 .page-head h1 {
   margin: 0 0 18px;
-  font-size: clamp(30px, 4.6vw, 54px);
+  font-size: clamp(1.875rem, 4.6vw, 3.375rem);
   line-height: 1.2;
   font-weight: 700;
 }
@@ -15,7 +15,7 @@
 /* 页头小标：16px 档（比区块档 13px 高一档，标识「这是页头」）。
    ★ 选择器写成 .page-head > .eyebrow 而不是 .page-head .eyebrow，
      避免下面的 .page-head > p 把它的字号盖掉。 */
-.page-head > .eyebrow { font-size: 16px; }
+.page-head > .eyebrow { font-size: 1rem; }
 
 /* ★ 2026-12-06：选择器从 `.page-head p` 改成 `.page-head p:not(.eyebrow)`。
    原来那条会把页头里的 .eyebrow（它也是 p）一起盖掉，把小标撑成 16px ——
@@ -25,7 +25,7 @@
   margin: 0;
   max-width: 46em;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* ---------- 正文排版 ---------- */
@@ -33,13 +33,13 @@
 .prose p {
   margin: 0 0 22px;
   color: var(--text-2);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.95;
 }
 
 .prose h3 {
   margin: 46px 0 16px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 600;
 }
 

@@ -6,7 +6,7 @@
   gap: 10px;
   padding: 14px 30px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   letter-spacing: 0.06em;
   border: 1px solid transparent;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;

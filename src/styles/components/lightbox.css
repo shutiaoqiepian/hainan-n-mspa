@@ -24,7 +24,7 @@
   margin: 0;
   max-width: 90vw;
   text-align: center;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   letter-spacing: 0.08em;
   color: #c8cfd6;
 }
@@ -48,7 +48,7 @@
   border: 1px solid var(--line-strong);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -64,7 +64,7 @@
   border: 1px solid var(--line-strong);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: 26px;
+  font-size: 1.625rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -75,7 +75,7 @@
 
 .lightbox-count {
   margin: -4px 0 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: #8f979f;
   font-variant-numeric: tabular-nums;
@@ -90,7 +90,7 @@
   .lightbox-nav {
     width: 40px;
     height: 40px;
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 
   .lightbox-nav.is-prev { left: 8px; }

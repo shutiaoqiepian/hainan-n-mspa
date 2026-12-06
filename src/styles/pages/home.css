@@ -31,14 +31,14 @@
    夹在中间看不出归属，是标题「11 档」里最没道理的一档。 */
 .home-entry h2 {
   margin: 0;
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.35;
   letter-spacing: 0.01em;
 }
 
 .home-entry-p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.85;
   color: var(--text-2);
 }
@@ -48,7 +48,7 @@
   margin-top: auto;
   align-self: flex-start;
   padding: 12px 24px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* 加入我们：一条横向 CTA，不再是一整块大玻璃 */
@@ -68,7 +68,7 @@
    分给两张同级的卡，纯粹是历史遗留。 */
 .home-join h2 {
   margin: 0 0 8px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.35;
 }
 
@@ -78,7 +78,7 @@
 
 .home-join-p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.8;
 }
 
