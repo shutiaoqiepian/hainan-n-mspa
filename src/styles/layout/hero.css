@@ -122,36 +122,6 @@
   gap: 14px;
 }
 
-.hero-meta {
-  position: absolute;
-  right: 28px;
-  bottom: 34px;
-  text-align: right;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  color: var(--on-photo-faint);
-}
-
-.hero-meta::after {
-  content: "";
-  display: block;
-  width: 1px;
-  height: 54px;
-  margin: 12px 0 0 auto;
-  background: linear-gradient(180deg, var(--on-photo-rule), transparent);
-  transform-origin: top center;
-  animation: scrollCue 2.6s ease-in-out infinite;
-}
-
-@keyframes scrollCue {
-  0%, 100% { transform: scaleY(0.35); opacity: 0.35; }
-  45%      { transform: scaleY(1);    opacity: 0.9; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-meta::after { animation: none; transform: scaleY(1); opacity: 0.5; }
-}
-
 /* ============================================================
    首页审计 I1 · 2026-12-06：白/灰主题的首屏标题对比度
    ------------------------------------------------------------
@@ -171,43 +141,6 @@
 [data-theme="light"] .hero-body::before,
 [data-theme="gray"] .hero-body::before {
   background: radial-gradient(closest-side, rgba(6, 8, 10, 0.8), rgba(6, 8, 10, 0.62) 55%, rgba(6, 8, 10, 0.28) 74%, transparent 90%);
-}
-
-/* ============================================================
-   首页审计 C1 · 2026-12-06：白主题下 SCROLL 提示读不出来
-   ------------------------------------------------------------
-   原来 .hero-meta 用 --on-photo-faint（白 50%）直接压在照片上。
-   实测白主题下对比度只有 1.61:1，97.6% 的文字面积不达 4.5:1 ——
-   因为背景是照片而不是纸白，亮度完全不可控。
-
-   试过三条路，记在这里免得以后重走：
-     ✗ 把墨水改成深色 rgba(16,22,28,.62)：实测仍只有 3.9:1，
-       压在亮云上还是不够；再加深又会和照片的暗部糊成一片。
-     ✗ 用 ::before 画底板：底板没渲染出来（层叠/z-index 抢不过）。
-     ✓ 给元素自身一个深色胶囊底 + 白字：底色不再由照片决定，
-       对比度可算可控（实测达标），视觉上也只是一个小小的标签。
-
-   竖线改由 ::after 画在胶囊下方（position:absolute + top:100%），
-   否则会被胶囊底板盖住。
-   ============================================================ */
-[data-theme="light"] .hero-meta {
-  color: #fff;
-  text-shadow: none;
-  background: rgba(10, 12, 16, 0.82);
-  padding: 5px 12px 5px;
-  border-radius: 999px;
-  bottom: 74px;
-}
-
-[data-theme="light"] .hero-meta::after {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  margin: 8px 0 0;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
-  height: 34px;
-  animation: none;
 }
 
 /* ---------- 首屏 logo 展示 ---------- */
@@ -269,3 +202,271 @@
   }
 }
 
+
+/* ============================================================
+   2026-12-06 · 首屏第二版：纯色底 + 左对齐文字 + 右半区斜图带
+   ------------------------------------------------------------
+   为什么另起一个修饰类 .hero--bands，而不是直接改 .hero：
+   404 页（NotFoundPage.vue）还在用 .hero / .hero-media / .hero-body。
+   直接改基础规则会把 404 一起改掉。下面每条都挂在 .hero.hero--bands 上，
+   优先级 (0,2,x) 也顺带压过 responsive.css / theme-modes.css 的旧规则
+   —— 那两个文件在 index.css 里排在 hero.css 之后，同优先级会盖掉这里。
+
+   分层：图带 z=0 → 渐变盖板 z=1 → 文字 z=2。
+   「文字压在渐变层上方、渐变层压在图带上方」就是这三层的字面顺序。
+   ============================================================ */
+
+.hero.hero--bands {
+  /* 文字左缘按屏宽贴边，不用版心（1920 下 106px）。
+     和下面区块的版心不对齐是故意的：首屏是满屏构图，标题贴边比跟正文对齐重要。 */
+  --hb-gutter: max(28px, 5.5vw);
+  --hb-tilt: -6deg;
+  /* 行高 22vh（1080 上封顶 240px）：三条带子的外接高度 ≈ 行高x3 + 间距x2
+     + 斜带宽度xsin6°，整面图墙占首屏 7 成多，上下各留一成多呼吸位。 */
+  --hb-band-h: clamp(130px, 22vh, 240px);
+  --hb-band-gap: 24px;
+  --hb-fig-gap: 18px;
+  --hb-copy-w: max(320px, 45vw - var(--hb-gutter));
+  background: var(--bg);
+}
+
+/* 旧首屏的三层照片装饰全部关掉：暗角、文字底下的暗雾、标题投影 */
+.hero.hero--bands::after { content: none; }
+.hero.hero--bands .hero-body::before { content: none; }
+.hero.hero--bands h1 { text-shadow: none; }
+
+/* 文字：外层占满一屏只负责左边距，内层用 --hb-copy-w 收窄，
+   这样文字右缘正好落在屏幕 45%。 */
+.hero.hero--bands .hero-body {
+  position: relative;
+  z-index: 2;
+  max-width: none;
+  margin: 0;
+  padding: 0 28px 0 var(--hb-gutter);
+  text-align: left;
+}
+.hero.hero--bands .hero-copy { max-width: var(--hb-copy-w); }
+
+/* 纯色底上不再有「白字压照片」的问题，颜色改回语义色
+   （--on-photo-* 是照片专用的一组，搬到纯色底上白主题会直接消失）。 */
+.hero.hero--bands .eyebrow { color: var(--muted); }
+.hero.hero--bands p.lead {
+  margin: 0 0 38px;
+  max-width: 32em;
+  color: var(--text-2);
+  text-shadow: none;
+}
+.hero.hero--bands .hero-actions { justify-content: flex-start; }
+
+/* ---------- 图带 ---------- */
+.hero.hero--bands .hero-bands {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* 不可点的两层保证：① 点击根本不落到图带元素上；
+     ② 类名里没有 wall，灯箱的 closest('.wall figure') 永远匹配不到。 */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.hb-stack {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--hb-band-gap);
+  transform: rotate(var(--hb-tilt));
+}
+.hb-band { height: var(--hb-band-h); display: flex; flex: none; }
+.hb-track {
+  display: flex;
+  gap: var(--hb-fig-gap);
+  width: max-content;
+  will-change: transform;
+  animation: bandScroll linear infinite;
+}
+.hb-band.is-rev .hb-track { animation-direction: reverse; }
+.hb-seq { display: flex; gap: var(--hb-fig-gap); }
+
+/* 横图裁 3:2、竖图裁 3:4（--figw 由 HomePage.vue 按每张图的横竖写进去） */
+.hb-fig {
+  margin: 0;
+  height: 100%;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+  width: calc(var(--hb-band-h) * var(--figw, 1.5));
+}
+.hb-fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  -webkit-user-drag: none;
+}
+.hb-fig.is-missing {
+  background: linear-gradient(135deg, var(--accent-a-soft, var(--bg-3)), var(--accent-b-soft, var(--bg-3)));
+}
+
+/* 接缝：track 自己也有 gap，所以位移要多走半个 gap。
+   2xseq+gap 的一半 = seq+gap/2，再减 gap/2 正好等于 seq+gap。
+   少了这半格，每转一圈都会有一对图贴死（旧版就是这样）。 */
+@keyframes bandScroll { to { transform: translateX(calc(-50% - var(--hb-fig-gap) / 2)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-track { animation: none; }
+}
+
+/* ---------- 渐变盖板 ---------- */
+.hero.hero--bands .hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* 每一档都是「--bg 这个颜色，透明度 x%」——颜色跟着主题走。
+     窄屏上这几个位置一起退化成 0px，整条渐变等于全透明。 */
+  background-image:
+    linear-gradient(90deg,
+      var(--bg) 0,
+      var(--bg) var(--v0, 0px),
+      color-mix(in srgb, var(--bg) 96%, transparent) var(--v1, 0px),
+      color-mix(in srgb, var(--bg) 90%, transparent) var(--v2, 0px),
+      color-mix(in srgb, var(--bg) 68%, transparent) var(--v3, 0px),
+      color-mix(in srgb, var(--bg) 30%, transparent) var(--v4, 0px),
+      transparent var(--v5, 0px)),
+    linear-gradient(180deg, transparent calc(100% - 60px), var(--bg) 100%);
+}
+
+/* ---------- 宽屏：左右分栏 ---------- */
+@media (min-width: 1001px) {
+  /* 图带容器从 30% 起：交界开始的位置就是图带开始的位置 */
+  .hero.hero--bands .hero-bands { left: 30%; }
+
+  /* 渐变层整幅盖住首屏，再绕「图带那块的中心」转到同一个角度：
+     角度和旋转中心跟图带完全一致，交界线就是一排排照片的平行线。
+     整幅盖而不是只盖 30% 往右，是因为旋转后左下/左上会露三角形，
+     把照片露出「半张边」的竖条。 */
+  .hero.hero--bands .hero-veil {
+    transform: rotate(var(--hb-tilt));
+    transform-origin: 65% 50%;
+  }
+
+  /* 30% 纯色挡死 → 36% 96% → 40% 90% → 45% 68% → 48% 30% → 52% 全透明。
+     45% 是文字右缘。匀速淡出的话，白主题下标题尾部实测只有 1.8:1（要 4.5:1），
+     所以 45% 处仍留 68%，真正的打开放在 45%→52% 这一段。 */
+  .hero.hero--bands {
+    --v0: 30%;
+    --v1: 36%;
+    --v2: 40%;
+    --v3: 45%;
+    --v4: 48%;
+    --v5: 52%;
+  }
+
+  /* 标题：第二行 10 个字要塞进 45% 那条栏。字距 -.01em 后每字占 .99em，
+     所以 字号 = 栏宽 / 9.9，再用 4.5rem（72px）封顶。
+     1920 = 72px、1440 = 57.5px、1024 = 40.9px，始终两行。 */
+  .hero.hero--bands h1 {
+    font-size: min(4.5rem, calc((45vw - var(--hb-gutter)) / 9.9));
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+  }
+  /* 正文不能跟着标题走到 45%：18px 的字踩进 40% 以后那段半透明照片，
+     对比度会掉到 3:1 上下（白主题下深字压深照片）。正文右缘一律不超过 38%。 */
+  .hero.hero--bands p.lead { max-width: min(32em, calc(38vw - var(--hb-gutter))); }
+  /* 整块文字上移首屏高度的 5% */
+  .hero.hero--bands .hero-body { top: calc((100vh - var(--nav-h)) * -0.05); }
+}
+
+/* ---------- 窄屏：文字在上、图带在下 ---------- */
+@media (max-width: 1000px) {
+  /* 竖排 flex + order：DOM 里图带写在文字前面（宽屏要靠绝对定位压在底层），
+     窄屏让它回到文档流时用 order 把它排到文字后面 ——
+     三颗按钮就永远压不到照片上（这是上一版的毛病）。 */
+  .hero.hero--bands {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    /* 窄屏行高按「屏宽」而不是「屏高」走：平板宽度下 12vh 只有 84px，
+       一条带子会变成细长条，而且图越窄要的图越多（1000px 宽时要 27 张 / 386 KB）。 */
+    --hb-band-h: clamp(96px, 22vw, 130px);
+    --hb-band-gap: 14px;
+    --hb-fig-gap: 14px;
+  }
+  .hero.hero--bands .hero-body { order: 1; padding: 52px 16px 0; }
+  .hero.hero--bands .hero-bands { order: 2; }
+  .hero.hero--bands .hero-copy { max-width: none; }
+  .hero.hero--bands .hero-veil { display: none; }
+  .hero.hero--bands .hero-bands {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+  }
+  .hb-stack { top: -6%; bottom: -6%; }
+
+  /* 上下过渡：三个主题都取 --bg，跟着主题自动变，不用写三套 */
+  .hero.hero--bands .hero-bands::before,
+  .hero.hero--bands .hero-bands::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hero.hero--bands .hero-bands::before { top: 0; background: linear-gradient(180deg, var(--bg), transparent); }
+  .hero.hero--bands .hero-bands::after { bottom: 0; background: linear-gradient(0deg, var(--bg), transparent); }
+}
+
+@media (max-width: 420px) {
+  .hero.hero--bands .hero-body { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- 与既有多主题的冲突修整 ----------
+   旧首屏是「照片底」，theme-modes.css / hero.css 里有一批专门为照片底写的
+   「白主题兜底」：按钮用半透明白玻璃（--photo-glass）、标题用白色渐变 +
+   深色投影。现在底色改成纯 --bg，这些兜底会把按钮变成白底白字、标题糊一圈灰边。
+   统统在 .hero--bands 里退回语义 token。 */
+[data-theme="light"] .hero.hero--bands .btn-ghost,
+[data-theme="light"] .hero.hero--bands .btn-accent {
+  background: var(--glass);
+  border-color: var(--line-strong);
+  color: var(--text);
+  box-shadow: none;
+  text-shadow: none;
+}
+[data-theme="light"] .hero.hero--bands .btn-ghost:hover,
+[data-theme="light"] .hero.hero--bands .btn-accent:hover {
+  background: var(--glass-hover);
+  border-color: var(--line-strong);
+}
+
+[data-theme="light"] .hero.hero--bands h1.silver,
+[data-theme="gray"] .hero.hero--bands h1.silver {
+  /* --silver-image 本身按主题变（tokens.css），不用在这里写死颜色 */
+  background-image: var(--silver-image);
+  /* 旧首屏靠两层 drop-shadow 把白字从高光云里拎出来；纯色底上只会糊成一圈灰边 */
+  filter: none;
+}
+
+/* 窄屏也保住「银色渐变」这件招牌：responsive.css 在手机上把 .hero h1.silver
+   改成纯白 + 深色投影（那是给照片底写的）。纯色底上，白主题会变成白底白字。 */
+.hero.hero--bands h1.silver {
+  background-image: var(--silver-image);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}

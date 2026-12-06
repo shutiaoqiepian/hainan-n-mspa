@@ -147,15 +147,7 @@ html[data-perf='on'] .hero-body::after {
   opacity: 1;
 }
 
-/* ---------- 6. 滚动提示细线 ---------- */
-
-html[data-perf='on'] .hero-meta::after {
-  animation: none !important;
-  transform: scaleY(1);
-  opacity: 0.6;
-}
-
-/* ---------- 7. 开关本身的视觉反馈 ---------- */
+/* ---------- 6. 开关本身的视觉反馈 ---------- */
 
 /* 性能模式开启时，导航上的开关要看得出来（否则用户忘了自己开过） */
 .theme-switch .perf-toggle.is-on {

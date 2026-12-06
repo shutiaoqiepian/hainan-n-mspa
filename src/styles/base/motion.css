@@ -114,7 +114,6 @@
      第一屏全是空烧的天空。改成按内容高度 + 上下限，让标题能在首屏露出来。 */
   .hero { min-height: 0; }
   .hero-body { padding: 76px 0 44px; }
-  .hero-meta { display: none; }
   .hero h1 { margin-bottom: 16px; }
   .hero p.lead { margin-bottom: 26px; line-height: 1.75; }
 

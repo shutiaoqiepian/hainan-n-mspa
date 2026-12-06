@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import PhotoWall from '@/components/PhotoWall.vue'
-import { CATEGORIES, HERO_IMAGE, PHOTOS } from '@/data/photos'
+import { CATEGORIES, PHOTOS } from '@/data/photos'
+import { PHOTO_SIZES } from '@/data/photo-sizes'
 import { MEMBERS } from '@/data/members'
 
 /** 首页（对应旧版 index.html + initHomeWall） */
@@ -11,68 +12,256 @@ const YEARS = Math.max(1, new Date().getFullYear() - 2024)
 const DIRECTIONS = CATEGORIES.length
 const CORE_MEMBERS = MEMBERS.filter((m) => m.group !== 'community').length
 
-const heroSrc = 'images/' + HERO_IMAGE
+/* ============================================================
+   首屏图带（2026-12-06 改版）
+   ------------------------------------------------------------
+   原来的「一张大照片 + 文字居中」换成「纯色底 + 左对齐文字 + 右半区斜图带」。
+   图带是纯装饰：容器 aria-hidden，不可点（CSS pointer-events:none），
+   容器类名里也没有 wall —— 灯箱的 closest('.wall figure') 永远匹配不到。
 
-/* 首屏大图三档尺寸，浏览器按屏幕宽度自己挑：
-   手机拿 1000w（119 KB）、平板/小笔记本拿 1400w（194 KB）、大屏仍用原图（459 KB）。
-   两档小图由 tools/make-hero-sizes.ps1 生成，换首屏照片后要重跑一次。 */
-const heroSrcset =
-  'images/hero-1000.jpg 1000w, images/hero-1400.jpg 1400w, ' + heroSrc + ' 2200w'
+   三个数字在这里定死，改观感只需要动它们：
+     BAND_ROWS 3    —— 3 条带子。4 条要把行高砍到 150px，铺满同一段宽度
+                       反而要多下一倍照片（31 张 / 443 KB，3 条是 15 张 / 215 KB）。
+     BAND_TILT -6   —— 倾斜角度，图带和渐变层共用同一个值。
+     BAND_PPS  26   —— 每秒 26 像素的慢滚，三条带子一正一反。
+   ============================================================ */
+const BAND_ROWS = 3
+const BAND_TILT = -6
+const BAND_PPS = 26
+/* 固定种子：每次打开首页都是同一批照片。好处是第二次访问全部命中浏览器缓存，
+   也不会出现「刷新一下构图就变了」的意外。 */
+const BAND_SEED = 20261206
+
+interface BandPhoto {
+  f: string
+  webp: string
+  w: number
+  h: number
+}
+
+/** 抽图池：全部作品。宽高来自 PHOTO_SIZES（tools/make-photo-sizes.ps1 生成），
+    用来给 <img> 写死 width/height —— 图没到之前位置就占好了，不会跳。 */
+const BAND_POOL: readonly BandPhoto[] = PHOTOS.map((p) => {
+  const size = PHOTO_SIZES[p.f] ?? { w: 4, h: 3 }
+  return {
+    f: p.f,
+    webp: encodeURI(p.f.replace(/\.(jpe?g|png)$/i, '.webp')),
+    w: size.w,
+    h: size.h
+  }
+})
+
+/** xorshift32：几行代码的确定性随机，同一个种子永远给同一串数。
+    不用 Math.random() —— 那样每次刷新照片都换一批，缓存全废。 */
+function makeRng(seed: number): () => number {
+  let s = seed >>> 0 || 1
+  return () => {
+    s ^= s << 13
+    s >>>= 0
+    s ^= s >>> 17
+    s ^= s << 5
+    s >>>= 0
+    return s / 4294967296
+  }
+}
+
+function shuffled<T>(list: readonly T[], rand: () => number): T[] {
+  const out = list.slice()
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1))
+    const tmp = out[i]
+    out[i] = out[j]
+    out[j] = tmp
+  }
+  return out
+}
 
 /** 精选作品：有分类的前 9 张 */
 const picks = computed(() => PHOTOS.filter((p) => p.c !== '').slice(0, 9))
 
-/** 首屏大图缺失时退回径向渐变底，避免露出裂图 */
-function onHeroError(event: Event): void {
-  const img = event.target as HTMLImageElement
-  /* 小尺寸备份图可能没生成（换了首屏照片但忘了跑脚本）：
-     先退回原图，原图也失败才隐藏。 */
-  if (img.getAttribute('srcset')) {
-    img.removeAttribute('srcset')
-    img.removeAttribute('sizes')
-    img.src = heroSrc
+/* ---------- 首屏图带：构建 ---------- */
+
+const stackEl = ref<HTMLElement | null>(null)
+
+/** 一张图。宽高比决定裁切比例：横图裁 3:2、竖图裁 3:4（保留的画幅最差 0.694）。 */
+function makeFigure(p: BandPhoto): HTMLElement {
+  const fig = document.createElement('figure')
+  fig.className = 'hb-fig'
+  fig.style.setProperty('--figw', (p.w / p.h >= 1 ? 1.5 : 0.75).toFixed(4))
+
+  const img = document.createElement('img')
+  img.alt = '' // 整块图带 aria-hidden，纯装饰，alt 必须为空
+  img.decoding = 'async'
+  img.loading = 'eager'
+  img.width = p.w
+  img.height = p.h
+  img.draggable = false
+  img.dataset.f = p.f
+  img.dataset.stage = '0'
+  img.src = 'images/thumbs-400-webp/' + p.webp
+  fig.appendChild(img)
+  return fig
+}
+
+/** 400webp 缺失 → 400px jpg → 原图 → 渐变色块（和 PhotoFigure.vue 同一思路）。
+    挂在容器上捕获（error 不冒泡，但捕获阶段能收到）——
+    因为 seq.cloneNode(true) 出来的克隆不带监听器，逐张挂会在克隆里失效。 */
+function onBandImgError(event: Event): void {
+  const img = event.target as HTMLImageElement | null
+  if (!img || img.tagName !== 'IMG' || !img.dataset.f) return
+  if (img.dataset.stage === '0') {
+    img.dataset.stage = '1'
+    img.src = 'images/thumbs/' + encodeURI(img.dataset.f)
     return
   }
-  img.style.display = 'none'
-  const parent = img.parentNode as HTMLElement | null
-  if (parent) {
-    // 首屏图缺失时退回一层柔和渐变，跟着主题走（白主题别露出一块黑）
-    parent.style.background =
-      'radial-gradient(120% 90% at 70% 10%, var(--bg-3) 0%, var(--bg-2) 55%, var(--bg) 100%)'
+  if (img.dataset.stage === '1') {
+    img.dataset.stage = '2'
+    img.src = 'images/' + encodeURI(img.dataset.f)
+    return
+  }
+  const fig = img.parentElement
+  if (fig) {
+    fig.classList.add('is-missing')
+    img.remove()
   }
 }
+
+function buildBands(): void {
+  const stack = stackEl.value
+  const host = stack?.parentElement
+  if (!stack || !host) return
+
+  /* 铺图宽度取容器实际宽度。动画是 translateX(-50%)，一趟跑完内容只剩
+     [-seq, +seq]，所以 seq 必须 ≥ 容器宽度，否则右端会空掉（旧版的 bug）。 */
+  const regionW = Math.max(220, host.clientWidth)
+
+  /* 先量一张图的宽度和图间距：塞两个隐形 figure 进 DOM 再量，
+     不能用 getBoundingClientRect —— 图带是斜的，包围盒会偏大。 */
+  let figW = host.clientWidth / 3
+  let gap = 18
+  {
+    const probe = document.createElement('div')
+    probe.className = 'hb-seq'
+    probe.style.visibility = 'hidden'
+    probe.appendChild(makeFigure(BAND_POOL[0]))
+    probe.appendChild(makeFigure(BAND_POOL[1] ?? BAND_POOL[0]))
+    stack.appendChild(probe)
+    const first = probe.children[0] as HTMLElement
+    const second = probe.children[1] as HTMLElement
+    figW = first.offsetWidth || figW
+    gap = second.offsetLeft - (first.offsetLeft + figW)
+    if (!Number.isFinite(gap) || gap < 0) gap = 18
+    stack.removeChild(probe)
+  }
+
+  const rand = makeRng(BAND_SEED)
+  const picks = shuffled(BAND_POOL, rand)
+  let cursor = 0
+  const next = (): BandPhoto => {
+    const p = picks[cursor % picks.length]
+    cursor += 1
+    return p
+  }
+
+  stack.textContent = ''
+  const tracks: HTMLElement[] = []
+
+  for (let b = 0; b < BAND_ROWS; b += 1) {
+    const band = document.createElement('div')
+    band.className = 'hb-band' + (b % 2 === 1 ? ' is-rev' : '')
+    const track = document.createElement('div')
+    track.className = 'hb-track'
+    const seq = document.createElement('div')
+    seq.className = 'hb-seq'
+
+    const per = Math.max(3, Math.min(14, Math.ceil(regionW / (figW + gap))))
+    for (let k = 0; k < per; k += 1) seq.appendChild(makeFigure(next()))
+
+    /* 必须先挂进 DOM 再量：没挂进去时 offsetWidth 永远是 0，
+       补图循环会被误判成「还没铺满」，一路补到上限。 */
+    track.appendChild(seq)
+    band.appendChild(track)
+    stack.appendChild(band)
+    let guard = 0
+    while (seq.offsetWidth < regionW * 1.02 && seq.childElementCount < 18 && guard < 18) {
+      seq.appendChild(makeFigure(next()))
+      guard += 1
+    }
+
+    /* 复制一份接在后面，translateX(-50%) 才能无缝循环。
+       track 自身也有 gap，所以位移要多走半个 gap（见 hero.css 的 bandScroll）。 */
+    const clone = seq.cloneNode(true) as HTMLElement
+    clone.setAttribute('aria-hidden', 'true')
+    track.appendChild(clone)
+    tracks.push(track)
+  }
+
+  /* 统一像素速度：每条按自己的实际宽度算时长，相邻两条快慢一致（只是方向相反）。 */
+  tracks.forEach((track, i) => {
+    const head = track.firstElementChild as HTMLElement | null
+    const w = head ? head.offsetWidth : regionW
+    const dur = w / BAND_PPS
+    track.style.animationDuration = dur.toFixed(2) + 's'
+    track.style.animationDelay = (-dur * (0.23 + 0.19 * i)).toFixed(2) + 's'
+  })
+}
+
+/** 窗口从窄拉到宽（或反过来）时图带宽度变了，得重铺一次。
+    只在宽度真的变了才重建，手机上滚动的地址栏抖动不会触发。 */
+let resizeTimer: number | undefined
+let lastWidth = 0
+function onResize(): void {
+  const host = stackEl.value?.parentElement
+  if (!host) return
+  window.clearTimeout(resizeTimer)
+  resizeTimer = window.setTimeout(() => {
+    if (Math.abs(host.clientWidth - lastWidth) < 2) return
+    lastWidth = host.clientWidth
+    buildBands()
+  }, 220)
+}
+
+onMounted(() => {
+  lastWidth = stackEl.value?.parentElement?.clientWidth ?? 0
+  buildBands()
+  window.addEventListener('resize', onResize)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  window.clearTimeout(resizeTimer)
+})
 </script>
 
 <template>
   <!-- ===== 首屏 ===== -->
-  <section class="hero">
-    <div class="hero-media">
-      <img
-        :src="heroSrc"
-        :srcset="heroSrcset"
-        sizes="100vw"
-        alt="海口世纪大桥火烧云"
-        fetchpriority="high"
-        decoding="async"
-        @error="onHeroError"
-      />
+  <!-- hero--bands 是这一版首屏的修饰类。基础 .hero / .hero-body 还留给 404 页，
+       两边的样式互不影响（见 hero.css 里 .hero.hero--bands 那一段）。 -->
+  <section class="hero hero--bands">
+    <!-- 图带：三层里的最底层 z-index:0。aria-hidden —— 纯装饰，
+         读屏软件不念，也不可点（pointer-events:none）。 -->
+    <div class="hero-bands" aria-hidden="true">
+      <div ref="stackEl" class="hb-stack" @error.capture="onBandImgError"></div>
     </div>
+
+    <!-- 渐变盖板 z-index:1：把左半边的照片按主题底色挡死，再斜着淡出 -->
+    <div class="hero-veil" aria-hidden="true"></div>
 
     <div class="wrap hero-body">
-      <p class="eyebrow">18°N · HAINAN · SINCE 2024</p>
-      <h1 class="silver">未来，<br />我们于此刻以影像开启</h1>
-      <p class="lead">
-        海南北纬18度椰青摄影联盟，海南本土覆盖中学生至大学生的青年摄影交流创作平台。<br />
-        从海岸线的第一缕晨光，到骑楼老街的最后一盏灯笼 —— 我们拍脚下的这座岛。
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="gallery.html">看作品</a>
-        <a class="btn btn-on-photo" href="forecast.html">霞光预报</a>
-        <a class="btn btn-on-photo" href="join.html">加入我们</a>
+      <div class="hero-copy">
+        <p class="eyebrow">18°N · HAINAN · SINCE 2024</p>
+        <h1 class="silver">未来，<br />我们于此刻以影像开启</h1>
+        <p class="lead">
+          海南北纬18度椰青摄影联盟，海南本土覆盖中学生至大学生的青年摄影交流创作平台。<br />
+          从海岸线的第一缕晨光，到骑楼老街的最后一盏灯笼 —— 我们拍脚下的这座岛。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="gallery.html">看作品</a>
+          <a class="btn btn-ghost" href="forecast.html">霞光预报</a>
+          <a class="btn btn-ghost" href="join.html">加入我们</a>
+        </div>
       </div>
     </div>
-
-    <div class="hero-meta">SCROLL</div>
   </section>
 
   <!-- ===== 我们是谁 ===== -->
