@@ -161,7 +161,7 @@ function passthroughPlugin(): Plugin {
 
       /* 兜底校验：任何一页还留着占位符，就说明替换没生效，宁可构建失败 */
       const leftovers: string[] = []
-      for (const name of ['index', 'about', 'gallery', 'forecast', 'members', 'join', 'login', 'cross']) {
+      for (const name of ['index', 'about', 'gallery', 'forecast', 'members', 'join', 'login', 'cross', 'admin']) {
         const p = join(outDir, name + '.html')
         if (!existsSync(p)) continue
         const html = readFileSync(p, 'utf8')

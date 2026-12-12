@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { rootStatic } from './tools/plugins/root-static'
 
 /** 每个 HTML 都是独立入口：多页应用，产物文件名与线上 URL 一一对应 */
-const PAGES = ['index', 'about', 'gallery', 'forecast', 'members', 'join', 'login', '404', 'cross']
+const PAGES = ['index', 'about', 'gallery', 'forecast', 'members', 'join', 'login', '404', 'cross', 'admin']
 
 /**
  * 入口路径必须与 Vite 的 root 同源，都用 process.cwd() 派生。

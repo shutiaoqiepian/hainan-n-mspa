@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>内容管理 · 北纬18度椰青摄联</title>
+<meta name="description" content="北纬18度椰青摄联内容管理后台。" />
+<meta name="theme-color" content="#101113" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="images/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png" />
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+  (function () {
+    var t = 'dark';
+    try {
+      var s = localStorage.getItem('mspa:theme');
+      if (s === 'dark' || s === 'gray' || s === 'light') t = s;
+    } catch (e) { /* 隐私模式等，退回默认黑 */ }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+
+<div id="app">
+  <noscript><p style="padding:48px 24px;text-align:center">后台需要浏览器启用 JavaScript。</p></noscript>
+</div>
+
+<script type="module" src="/src/entries/admin.ts"></script>
+
+</body>
+</html>
