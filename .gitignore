@@ -100,3 +100,7 @@ db/*.db-journal
 
 # 本地内容备份（含账号邮箱，不进仓库）
 db/backups/
+
+# 过程笔记（对话里的 inbox/outbox 之类），不进仓库
+.workbuddy/
+
