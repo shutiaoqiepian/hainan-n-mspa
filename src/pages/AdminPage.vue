@@ -240,6 +240,40 @@ async function togglePublished(photo: AdminPhoto): Promise<void> {
 }
 
 const memberDrafts = ref<Record<string, { name: string; group: string; titles: string; bio: string }>>({})
+/* ---------- 改密码 ---------- */
+const pwOpen = ref(false)
+const pwCurrent = ref('')
+const pwNew = ref('')
+const pwAgain = ref('')
+const pwBusy = ref(false)
+const pwMsg = ref('')
+
+async function changePassword(): Promise<void> {
+  pwMsg.value = ''
+  if (pwNew.value.length < 10) {
+    pwMsg.value = '新密码至少 10 位'
+    return
+  }
+  if (pwNew.value !== pwAgain.value) {
+    pwMsg.value = '两次输入的新密码不一样'
+    return
+  }
+  pwBusy.value = true
+  try {
+    await api('/admin/password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword: pwCurrent.value, newPassword: pwNew.value })
+    })
+    pwMsg.value = '密码已改好，下次用新密码登录'
+    pwCurrent.value = ''
+    pwNew.value = ''
+    pwAgain.value = ''
+  } catch (e) {
+    pwMsg.value = e instanceof Error ? e.message : '改密码失败'
+  } finally {
+    pwBusy.value = false
+  }
+}
 
 function memberDraft(id: string) {
   if (!memberDrafts.value[id]) {
@@ -434,6 +468,28 @@ onMounted(async () => {
           图片上传还没开放：图床（Cloudflare R2）要绑卡才能开通。现在改的是已有图片的信息；
           换新图需要先把图片文件放进仓库，再在作品里登记文件名。
         </p>
+
+        <div class="adm-card adm-pw">
+          <button class="adm-btn" @click="pwOpen = !pwOpen">{{ pwOpen ? '收起改密码' : '改密码' }}</button>
+          <template v-if="pwOpen">
+            <label class="adm-field">
+              <span>当前密码</span>
+              <input v-model="pwCurrent" type="password" autocomplete="current-password" />
+            </label>
+            <label class="adm-field">
+              <span>新密码（至少 10 位）</span>
+              <input v-model="pwNew" type="password" autocomplete="new-password" />
+            </label>
+            <label class="adm-field">
+              <span>新密码再来一次</span>
+              <input v-model="pwAgain" type="password" autocomplete="new-password" />
+            </label>
+            <p v-if="pwMsg" class="adm-note">{{ pwMsg }}</p>
+            <button class="adm-btn primary" :disabled="pwBusy" @click="changePassword">
+              {{ pwBusy ? '提交中…' : '确认改密码' }}
+            </button>
+          </template>
+        </div>
       </div>
     </div>
   </section>
@@ -499,6 +555,7 @@ onMounted(async () => {
 .adm-member .adm-fields { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .adm-field.wide { grid-column: span 2; }
 .adm-foot { padding: 12px 0 40px; }
+.adm-pw { display: grid; gap: 10px; max-width: 420px; margin-bottom: 40px; }
 @media (max-width: 640px) {
   .adm-photo { grid-template-columns: 1fr; }
   .adm-thumb { width: 100%; height: 180px; }

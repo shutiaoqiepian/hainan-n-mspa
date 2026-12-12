@@ -85,6 +85,9 @@ tools/obs/out/
 # 这些脚本的结论应写进文档（docs/analysis/ 或台账），脚本本身用完即删。
 tools/_tmp-*.mjs
 
+# Node 适配器的打包产物（server/build.mjs 生成，不进仓库）
+server/dist/
+
 # TRAE 目录
 .marscode/
 
@@ -97,4 +100,3 @@ db/*.db-journal
 
 # 本地内容备份（含账号邮箱，不进仓库）
 db/backups/
-

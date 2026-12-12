@@ -34,5 +34,6 @@ export const API_ROUTES: ApiRoute[] = [
   { path: '/api/admin/photographers', methods: ['GET', 'POST'], module: 'functions/api/admin/photographers.ts', auth: 'admin', note: '摄影师列表 / 新增' },
   { path: '/api/admin/photographers/:id', methods: ['PATCH', 'PUT', 'DELETE'], module: 'functions/api/admin/photographers/[id].ts', auth: 'admin', note: '改一位摄影师 / 删除（需 owner）' },
   { path: '/api/admin/export', methods: ['GET'], module: 'functions/api/admin/export.ts', auth: 'admin', note: '导出全部内容（不含密码）' },
-  { path: '/api/admin/import', methods: ['POST'], module: 'functions/api/admin/import.ts', auth: 'admin', note: '导入（默认预演；replace 需 owner + confirm）' }
+  { path: '/api/admin/import', methods: ['POST'], module: 'functions/api/admin/import.ts', auth: 'admin', note: '导入（默认预演；replace 需 owner + confirm）' },
+  { path: '/api/admin/password', methods: ['POST'], module: 'functions/api/admin/password.ts', auth: 'admin', note: '改自己的密码（要验当前密码）' }
 ]

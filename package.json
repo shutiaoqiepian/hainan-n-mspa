@@ -12,7 +12,10 @@
     "prebuild": "node tools/restore-shells.mjs",
     "test:text": "node tools/test/text-lint.mjs",
     "check:webp": "node tools/check-webp.mjs",
-    "health": "node tools/site-health.mjs"
+    "health": "node tools/site-health.mjs",
+    "server:build": "node server/build.mjs",
+    "server": "node server/build.mjs && node server/node-server.mjs",
+    "server:test": "node server/build.mjs && node server/test-adapter.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13"

@@ -125,7 +125,7 @@ M3 建表时就定了三条纪律（`db/schema.sql` 顶部写着）：
 | 优先级 | 事 | 为什么 | 风险 |
 |---|---|---|---|
 | 高 | `assetUrl(key)` 收口所有图片路径 | 换图床的唯一障碍 | 碰所有页面，必须单独提交 + 逐页比对 |
-| 高 | Node 适配器（把 `ctx` 从 Pages 抽象出来） | 没有它，搬服务器要重写函数入口 | 中；可以先只做 `/api/health` 一个接口验证 |
+| ~~高~~ ✅ | ~~Node 适配器~~ **已完成**（`server/`） | 没有它，搬服务器要重写函数入口 | 已完成，见第 9 章 |
 | 中 | Postgres 版建表脚本 `db/schema.pg.sql` | 让第 3 步变成"直接跑" | 低（照 2.1 翻译） |
 | 中 | 图片迁对象存储（R2/S3） | 仓库现在 36 MB，离上限还远，不急 | 要花钱/绑卡，等主人拍板 |
 | 低 | 定时备份（把导出文件定期存一份到别处） | 现在备份是手动的 | 低 |
@@ -165,5 +165,20 @@ M3 建表时就定了三条纪律（`db/schema.sql` 顶部写着）：
 | `docs/governance/M4-PLAN.md`（本文） | 依赖清单 + 七步搬家 + 验收清单 | — |
 | `functions/_lib/routes.ts` | 路由表：所有接口的 方法+路径+处理文件，**这是搬家的对照表** | `node tools/db/test-routes.mjs` 校验「路由表 vs 实际文件」一一对应 |
 | `tools/db/test-routes.mjs` | 上面那张表的自动校验（新增接口忘了登记会报错） | 见下 |
+| `server/build.mjs` | 按路由表把 `functions/api/**` 打成 `server/dist/api.mjs`（一个 Node 能跑的模块） | 生成 13 条接口 |
+| `server/node-server.mjs` | Node 版 `/api` 服务（`node:http`，零依赖） | `npm run server` 起在 8787 |
+| `server/test-adapter.mjs` | 适配器自测：200 / 404 / 405 / 401 四条链路 | **6 项全过** |
+| `src/lib/assets.ts` | 图片地址唯一出口 `assetUrl()`，配 `VITE_ASSET_ORIGIN` 即换图床 | 13 个文件 19 处路径已收口 |
 
-**验证**：`node tools/db/test-routes.mjs` → 全部通过；`vue-tsc` 0 错误；`npm run build` 通过。
+**验证**：`node tools/db/test-routes.mjs` → 13/13 通过；`npm run server:test` → 6 项全过；
+`vue-tsc` 0 错误；`npm run build` 通过。
+
+### 9.1 Node 适配器的边界（说清楚，别误会）
+
+它**证明的是「HTTP 层能搬」**，不是「数据层已经能跑」：
+
+- ✅ 路由、方法校验、鉴权链路（401）、JSON 响应、错误处理 —— 都跑通了；
+- ❌ **还没有数据库驱动**：`env.DB` 为空，`/api/health` 会如实报 `dbBound:false`，
+  读内容的接口返回 503。接 PostgreSQL（或 SQLite）要加一个驱动，属于**新依赖**，需要单独决定。
+
+换句话说：搬家那天，缺的只剩「装一个数据库驱动 + 写 20 行连接代码」，不是「重写后端」。
