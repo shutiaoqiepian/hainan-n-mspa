@@ -37,7 +37,7 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
     const where: string[] = ['1 = 1']
     const args: unknown[] = []
     if (q) {
-      where.push('(p.title LIKE ? OR p.file_key LIKE ? OR IFNULL(m.name, \'\') LIKE ?)')
+      where.push('(p.title LIKE ? OR p.file_key LIKE ? OR COALESCE(m.name, \'\') LIKE ?)')
       args.push('%' + q + '%', '%' + q + '%', '%' + q + '%')
     }
     const category = (url.searchParams.get('category') || '').trim()
@@ -50,7 +50,7 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
 
     const sql =
       'SELECT p.id, p.file_key, p.title, p.category, p.photographer_id, p.spot_id, p.width, p.height, ' +
-      'p.featured, p.sort_order, p.published, p.updated_at, IFNULL(m.name, \'\') AS author ' +
+      'p.featured, p.sort_order, p.published, p.updated_at, COALESCE(m.name, \'\') AS author ' +
       'FROM photos p LEFT JOIN photographers m ON m.id = p.photographer_id ' +
       'WHERE ' + where.join(' AND ') + ' ORDER BY p.sort_order ASC, p.id ASC'
     const rows = await db.prepare(sql).bind(...args).all<Record<string, unknown>>()

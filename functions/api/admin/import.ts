@@ -27,23 +27,35 @@ interface ExportPayload {
   site_content?: Row[]
 }
 
-const TABLES: Array<{ key: 'photographers' | 'spots' | 'photos' | 'site_content'; table: string; columns: string[] }> = [
+/**
+ * pk = 主键列名。写库统一用 `INSERT ... ON CONFLICT(pk) DO UPDATE`（标准 upsert），
+ * 不用 SQLite 专有的 `INSERT OR REPLACE` —— 将来换 PostgreSQL 照抄能跑。
+ */
+const TABLES: Array<{
+  key: 'photographers' | 'spots' | 'photos' | 'site_content'
+  table: string
+  pk: string
+  columns: string[]
+}> = [
   {
     key: 'photographers',
     table: 'photographers',
+    pk: 'id',
     columns: ['id', 'name', 'member_group', 'titles', 'bio', 'avatar_key', 'featured', 'sort_order', 'updated_at']
   },
   {
     key: 'spots',
     table: 'spots',
+    pk: 'id',
     columns: ['id', 'name', 'lat', 'lon', 'face', 'area', 'prov', 'obs_code', 'description', 'image_key', 'featured', 'sort_order', 'updated_at']
   },
   {
     key: 'photos',
     table: 'photos',
+    pk: 'id',
     columns: ['id', 'file_key', 'title', 'category', 'photographer_id', 'spot_id', 'width', 'height', 'featured', 'sort_order', 'published', 'updated_at']
   },
-  { key: 'site_content', table: 'site_content', columns: ['key', 'value', 'updated_at'] }
+  { key: 'site_content', table: 'site_content', pk: 'key', columns: ['key', 'value', 'updated_at'] }
 ]
 
 function scalar(value: unknown): string | number | null {
@@ -53,10 +65,12 @@ function scalar(value: unknown): string | number | null {
   return JSON.stringify(value)
 }
 
-async function insertRows(ctx: Ctx, table: string, columns: string[], list: Row[]): Promise<number> {
+async function insertRows(ctx: Ctx, table: string, pk: string, columns: string[], list: Row[]): Promise<number> {
   if (list.length === 0) return 0
+  const updates = columns.filter((c) => c !== pk).map((c) => c + ' = excluded.' + c).join(', ')
   const sql =
-    'INSERT OR REPLACE INTO ' + table + ' (' + columns.join(', ') + ') VALUES (' + columns.map(() => '?').join(', ') + ')'
+    'INSERT INTO ' + table + ' (' + columns.join(', ') + ') VALUES (' + columns.map(() => '?').join(', ') + ')' +
+    ' ON CONFLICT(' + pk + ') DO UPDATE SET ' + updates
   const statements = list.map((row) => ctx.env.DB!.prepare(sql).bind(...columns.map((c) => scalar(row[c]))))
   const CHUNK = 20
   let done = 0
@@ -123,7 +137,10 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
       })
       if (snapshot.length < 900000) {
         await db
-          .prepare('INSERT OR REPLACE INTO site_content (key, value, updated_at) VALUES (?, ?, ?)')
+          .prepare(
+            'INSERT INTO site_content (key, value, updated_at) VALUES (?, ?, ?) ' +
+              'ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at'
+          )
           .bind('_backup_before_import', snapshot, new Date().toISOString())
           .run()
       }
@@ -135,7 +152,7 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
     const written: Record<string, number> = {}
     for (const t of TABLES) {
       const list = Array.isArray(body[t.key]) ? (body[t.key] as Row[]) : []
-      written[t.key] = await insertRows(ctx, t.table, t.columns, list)
+      written[t.key] = await insertRows(ctx, t.table, t.pk, t.columns, list)
     }
     const audited = await writeAudit(ctx, admin.email, 'update', 'import', { mode, written })
     return json({ imported: written, mode, audited })
