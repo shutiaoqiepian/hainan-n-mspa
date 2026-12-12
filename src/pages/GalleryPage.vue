@@ -2,7 +2,11 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import PhotoWall from '@/components/PhotoWall.vue'
 import { openLightbox, useLightbox } from '@/composables/useLightbox'
-import { CATEGORIES, PHOTOS, worksOf, type Photo } from '@/data/photos'
+import { listCategories, listPhotos, photosOf, type Photo } from '@/services/photoService'
+
+/* 数据统一走 photoService：将来作品挪到接口/后台，只改 service，这一页不用动 */
+const PHOTOS = listPhotos()
+const CATEGORIES = listCategories()
 
 /** 作品集（对应旧版 gallery.html + initGallery/buildWall） */
 
@@ -58,7 +62,7 @@ const usedCategories = CATEGORIES.filter((c) => PHOTOS.some((p) => p.c === c))
 
 const photos = computed(() => {
   if (pinned.value) return PHOTOS
-  if (startAuthor) return worksOf(startAuthor)
+  if (startAuthor) return photosOf(startAuthor)
   if (!activeCat.value) return PHOTOS
   return PHOTOS.filter((p) => p.c === activeCat.value)
 })

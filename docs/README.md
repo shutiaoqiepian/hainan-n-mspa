@@ -183,6 +183,7 @@
 |---|---|---|---|
 | [`governance/CODEBASE_AUDIT.md`](governance/CODEBASE_AUDIT.md) | ~420 行 | **已完成**（Milestone 1 只读审计，基线 `4468f1e1`） | 要删任何代码前**必读**：里面写了 A/B/C 分类、为什么 `shadow.ts` 看着像死代码却不能删、回归基线 233 项 |
 | [`governance/CLEANUP_REPORT.md`](governance/CLEANUP_REPORT.md) | ~150 行 | **已完成**（Milestone 2 清理，4 个提交，−670 行） | 想知道「删了什么、为什么删、怎么回滚」时；还列了未做的 58 个死 CSS 类与 5 项 B 类合并 |
+| [`governance/ARCHITECTURE.md`](governance/ARCHITECTURE.md) | ~150 行 | **已完成**（Milestone 2 数据架构：`src/services/` 统一数据访问层） | 要接后端 / 加接口 / 改数据来源前**必读**：写了现在与目标架构、三个环境变量、`VITE_` 安全红线、哪些页还没迁移 |
 
 > 后续会在此登记：`CLEANUP_REPORT.md`（M2 实际删了什么）、`ARCHITECTURE.md`、`DATA_MODEL.md`、
 > `API_SPEC.md`、`DEPLOYMENT.md`、`MIGRATION_PLAN.md`、`CHANGELOG.md`。
