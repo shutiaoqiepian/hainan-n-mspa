@@ -31,10 +31,6 @@ export function currentPerf(): PerfMode {
   return document.documentElement.getAttribute(ATTR) === 'on' ? 'on' : 'off'
 }
 
-export function perfEnabled(): boolean {
-  return currentPerf() === 'on'
-}
-
 export function applyPerf(mode: PerfMode, persist = true): void {
   const root = document.documentElement
   if (mode === 'on') root.setAttribute(ATTR, 'on')

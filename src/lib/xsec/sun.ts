@@ -72,11 +72,6 @@ export function sunInPlane(timeMs: number, lat: number, lon: number, pathAzDeg: 
   }
 }
 
-/** 观察者位置的太阳高度角（用于判断是否已日落） */
-export function sunAboveHorizon(timeMs: number, lat: number, lon: number): boolean {
-  return sunPosition(timeMs, lat, lon).el > 0
-}
-
 /**
  * 把一个「瞬时」换成本站口径的**北京本地日期**（年/月/日三个整数）。
  *

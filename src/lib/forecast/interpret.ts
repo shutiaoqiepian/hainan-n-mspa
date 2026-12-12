@@ -6,9 +6,9 @@
    全部由规则拼出，没有新的数据假设；数字都说清单位。
    ============================================================ */
 
-import { LEVELS, SCORE_MAX, aodBand } from '@/data/forecast/levels'
+import { LEVELS, aodBand } from '@/data/forecast/levels'
 import type { CloudLayer, Conflict, Interpretation, KindKey, Measure, SunPos } from './types'
-import { clamp, fAod, fHigh, fLow, fWet } from './scoring'
+import { fAod, fHigh, fLow, fWet } from './scoring'
 
 export interface InterpretInput {
   kind: KindKey
@@ -317,11 +317,6 @@ function adviceOf(i: InterpretInput, low: number, pop: number, ell: number | nul
   return '这一次不建议专程跑。如果人已经在附近，拍蓝调时刻或维纳斯带（背对太阳方向那条粉蓝带）更稳。'
 }
 
-/** 把解读压成一句给分享用的短话 */
-export function interpretOneLine(it: Interpretation): string {
-  return it.headline + '。' + it.advice
-}
-
 /* ---------- 模式打架：ECMWF（云种用的那套）vs 多模式平均 ----------
    界面上「云量%」是三个模式的平均，而「云种」只有 ECMWF 一家。
    两家差得远时，用户会看到「高云 49%」配「高云：无」这种自相矛盾的组合，
@@ -351,8 +346,4 @@ export function conflictsOf(m: Measure, ecmwf: { high: number | null; mid: numbe
 /** 供别处检查：分数和文案口径别打架 */
 export function scoreBandOf(score: number): 'top' | 'good' | 'ok' | 'low' {
   return score >= B_TOP ? 'top' : score >= B_GOOD ? 'good' : score >= B_OK ? 'ok' : 'low'
-}
-
-export function clampScore(v: number): number {
-  return clamp(Math.round(v), 0, SCORE_MAX)
 }

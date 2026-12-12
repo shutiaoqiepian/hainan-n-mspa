@@ -93,10 +93,4 @@ export function loadSst(lat: number, lon: number): Promise<SstResult> {
   return p
 }
 
-/** 把逐小时海温按「本地小时」对齐到某个时刻（找不到就近取前一个） */
-export function sstAt(result: SstResult, isoLocal: string): number | null {
-  if (!result.times.length) return null
-  const i = result.times.indexOf(isoLocal.slice(0, 16))
-  if (i >= 0) return result.hourly[i] ?? null
-  return result.sst
-}
+

@@ -124,9 +124,6 @@ export const PHOTOS: readonly Photo[] = [
   { f: 'DJI_20250720004008_0289_D-DxO_DeepPRIME XD2s_XD 拷贝-恢复的.jpg', t: '海口夜色', c: '航拍视角', a: '薯条切片' }
 ]
 
-/** 首页首屏大图 */
-export const HERO_IMAGE = '10.4世纪大烧重制.jpg'
-
 /** 某个作者的全部作品 */
 export function worksOf(name: string): Photo[] {
   if (!name) return []

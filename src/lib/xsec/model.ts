@@ -8,7 +8,6 @@ import type { XsecField, XsecPoint, XsecSample, XsecSection, XsecSpotFile } from
 
 /** 纵轴可选高度范围（km） */
 export const Y_RANGES = [8, 16, 22] as const
-export type YRangeKm = (typeof Y_RANGES)[number]
 
 /** 字段名 → 在 levels[] 数组里的下标（不要写死下标，JSON 里给了 levelFields） */
 export function fieldIndex(fields: XsecField[]): Partial<Record<XsecField, number>> {

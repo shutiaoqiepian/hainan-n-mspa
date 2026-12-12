@@ -60,11 +60,6 @@ export function initTheme(): ThemeKey {
   return key
 }
 
-export function nextTheme(key: ThemeKey): ThemeKey {
-  const i = THEMES.findIndex((t) => t.key === key)
-  return THEMES[(i + 1) % THEMES.length].key
-}
-
 /* ---------- 液态玻璃：让高光跟着指针走 ---------- */
 
 const GLASS_SELECTOR =

@@ -45,11 +45,6 @@ export function dateText(date: string, weekday?: string): string {
   return p[0] + '年' + Number(p[1]) + '月' + Number(p[2]) + '日 ' + wd
 }
 
-/** '2026-10-23' + '18:14' → '2026年10月23日 周五 18:14' */
-export function pointText(date: string, time: string, weekday?: string): string {
-  return dateText(date, weekday) + ' ' + time
-}
-
 /** ms → 'HH:MM'（北京时间） */
 export function clockText(ms: number): string {
   const d = new Date(ms)
@@ -105,11 +100,6 @@ export function nextUpdateMs(now = Date.now()): number {
   }
   const future = cands.filter((t) => t > now).sort((a, b) => a - b)
   return future.length ? future[0] : now + 3 * 3600000
-}
-
-/** 目标时刻（按日期的日出/日落）早已过去多久 */
-export function isPast(ms: number, now = Date.now()): boolean {
-  return ms < now - 10 * 60 * 1000
 }
 
 export function kindWord(kind: KindKey): string {
