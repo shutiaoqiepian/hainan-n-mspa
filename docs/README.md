@@ -186,6 +186,7 @@
 | [`governance/ARCHITECTURE.md`](governance/ARCHITECTURE.md) | ~150 行 | **已完成**（Milestone 2 数据架构：`src/services/` 统一数据访问层） | 要接后端 / 加接口 / 改数据来源前**必读**：写了现在与目标架构、三个环境变量、`VITE_` 安全红线、哪些页还没迁移 |
 | [`governance/M3-PLAN.md`](governance/M3-PLAN.md) | ~270 行 | **M3-1 / M3-2 / M3-3 / M3-4 已上线**（D1 + Pages Functions + `/admin` 后台 + 导出导入） | 要动后台 / 接口 / 数据库时看：表设计、接口清单、权限模型、上线记录、踩坑（含 PowerShell 中文写坏数据的坑） |
 | [`governance/M4-PLAN.md`](governance/M4-PLAN.md) | ~200 行 | **预备阶段**（Milestone 4 服务器化预备） | 想「哪天不用 Cloudflare 了怎么搬」时看：6 条平台依赖清单、七步搬家流程、验收清单、三条路线成本对比 |
+| [`governance/CHANGELOG.md`](governance/CHANGELOG.md) | ~230 行 | **完整改动记录**（M1–M4 共 34 个提交，截至 `74e47048`） | 想知道「这一轮到底改了什么 / 怎么回滚 / 还差什么」时**只看这一份**：提交清单、文件级清单、数据库现状、复验命令、6 个已知缺口、6 条踩坑 |
 
 > 后续会在此登记：`CLEANUP_REPORT.md`（M2 实际删了什么）、`ARCHITECTURE.md`、`DATA_MODEL.md`、
 > `API_SPEC.md`、`DEPLOYMENT.md`、`MIGRATION_PLAN.md`、`CHANGELOG.md`。
