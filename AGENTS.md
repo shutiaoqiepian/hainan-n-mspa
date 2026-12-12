@@ -108,7 +108,7 @@ Vue 3 + TypeScript + Vite 多页应用，部署在 Cloudflare Pages（构建命�
 
 ## 3. 哪些事在等数据，别提前做
 
-台账在 `tools/todo.mjs`，7 条。最关键的几条：
+台账在 `tools/todo.mjs`，25 条。最关键的几条：
 
 | id | 事项 | 等什么 |
 |---|---|---|

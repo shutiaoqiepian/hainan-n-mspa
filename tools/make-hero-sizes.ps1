@@ -1,4 +1,4 @@
-﻿# Generate responsive sizes for the hero photo (Windows System.Drawing, no deps).
+# Generate responsive sizes for the hero photo (Windows System.Drawing, no deps).
 #
 # Why: the hero photo is 2200 px / 460 KB and is the largest single file on the
 # site, so it decides mobile LCP. A phone only needs ~800-1000 px.
@@ -23,11 +23,9 @@ if (-not (Test-Path $src)) {
   exit 1
 }
 
-# width -> jpeg quality. Phones get 1000 px at a higher quality because the
-# gradient sky shows compression mush very easily.
+# width -> jpeg quality.
 $tiers = @(
-  @{ width = 1400; quality = 82 },
-  @{ width = 1000; quality = 85 }
+  @{ width = 1400; quality = 82 }
 )
 
 $image = [System.Drawing.Image]::FromFile($src)

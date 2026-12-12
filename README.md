@@ -119,7 +119,7 @@ LEGACY_REF=<commit> node tools/compare-legacy.mjs      # 换一个基线提交
 - 基线固定为迁移前的提交 `01d5019`（不是 HEAD，否则重构提交上去后就成了跟自己比）
 - 旧站起在 4100、`dist/` 起在 4200，用本机 Chrome 无头模式比对，有任何差异都会非零退出
 - 截图走 CDP：先在页面里滚到底把懒加载的图全部触发、等所有 `<img>` 解码完再整页截图。
-  作品集有 40 张图，用 CLI 的 `--screenshot` 只拍视口会出现几十万像素的假差异
+  作品集有 82 张图，用 CLI 的 `--screenshot` 只拍视口会出现几十万像素的假差异
 - 依赖本机的 `google-chrome` 与 ImageMagick 的 `compare`
 
 ## 预报数据缓存
