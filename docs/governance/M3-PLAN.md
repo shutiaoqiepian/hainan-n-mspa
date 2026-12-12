@@ -33,6 +33,25 @@
 
 > 两条替代都不影响 D1 与 Pages Functions，**M3 仍然可以完整交付**。
 
+### 0.2 已写好的代码（2026-12-13 02:10，本地验证通过、**尚未部署**）
+
+| 文件 | 作用 | 验证 |
+|---|---|---|
+| `db/schema.sql` | 6 张表（摄影师/机位/作品/文案/用户/审计），标准 SQL、字符串主键 | 本地 SQLite 建表成功 |
+| `db/seed.json` | 现有内容快照：**19 摄影师 / 224 机位 / 82 作品** | 导出脚本生成 |
+| `tools/db/export-content.mjs` | 从 TS/JSON 常量导出 seed | 跑通 |
+| `tools/db/local-check.py` | 本地灌库 + 完整性检查 | **全过**：外键零违例、尺寸零缺失、55 观测点 |
+| `tools/db/make-admin.mjs` | 生成管理员 INSERT（PBKDF2 哈希，密码不入库） | 跑通 |
+| `functions/_lib/env.ts` | D1 / Env 类型 + 统一 JSON 响应 | 类型检查 |
+| `functions/_lib/auth.ts` | PBKDF2 密码哈希 + HMAC 签名会话 | **12 项测试全过**（含篡改/过期/换密钥） |
+| `functions/api/health.ts` | 体检接口（确认 D1 绑定） | — |
+| `functions/api/photos.ts` | 只读作品接口（分类/作者/精选筛选） | — |
+| `functions/api/admin/login.ts` | 自建登录（限速、统一错误、HttpOnly Cookie） | — |
+
+**还没做**：后台增删改接口、后台界面、导入导出、图片上传、D1 绑定与部署。
+**卡点**：当前登录的 Cloudflare 账号里没有任何 Pages 项目（`No projects found`），
+网站建在另一个账号，需先确认归属才能绑定 D1 与部署。
+
 ---
 
 ## 1. 要开的东西（就三样）
