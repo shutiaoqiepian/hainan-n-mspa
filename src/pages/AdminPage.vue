@@ -66,6 +66,68 @@ const savingId = ref('')
 
 const categories = ['城市夜色', '自然风光', '航拍视角', '民俗人文', '星空银河', '航天发射']
 
+/* ---------- 新增作品 / 新增摄影师（M3 验收补口） ---------- */
+const newPhotoOpen = ref(false)
+const newPhoto = ref({ fileName: '', title: '', category: '', photographerId: '', featured: false })
+const newMemberOpen = ref(false)
+const newMember = ref({ name: '', group: 'community', titles: '' })
+
+async function createPhoto(): Promise<void> {
+  const name = newPhoto.value.fileName.trim().replace(/^images\//, '')
+  if (!name) {
+    status.value = '请先填图片文件名'
+    return
+  }
+  savingId.value = 'new-photo'
+  status.value = ''
+  try {
+    const res = await api<{ id: string }>('/admin/photos', {
+      method: 'POST',
+      body: JSON.stringify({
+        fileKey: 'images/' + name,
+        title: newPhoto.value.title,
+        category: newPhoto.value.category,
+        photographerId: newPhoto.value.photographerId || null,
+        featured: newPhoto.value.featured
+      })
+    })
+    status.value = `已登记新作品《${newPhoto.value.title || name}》（${res.id}）`
+    newPhoto.value = { fileName: '', title: '', category: '', photographerId: '', featured: false }
+    await loadAll()
+  } catch (e) {
+    status.value = e instanceof Error ? e.message : '登记失败'
+  } finally {
+    savingId.value = ''
+  }
+}
+
+async function createMember(): Promise<void> {
+  const name = newMember.value.name.trim()
+  if (!name) {
+    status.value = '请先填名字'
+    return
+  }
+  savingId.value = 'new-member'
+  status.value = ''
+  try {
+    await api('/admin/photographers', {
+      method: 'POST',
+      body: JSON.stringify({
+        name,
+        memberGroup: newMember.value.group,
+        titles: newMember.value.titles.split(/[、,，]/).map((s) => s.trim()).filter(Boolean)
+      })
+    })
+    status.value = `已添加摄影师「${name}」`
+    newMember.value = { name: '', group: 'community', titles: '' }
+    await loadAll()
+  } catch (e) {
+    status.value = e instanceof Error ? e.message : '添加失败'
+  } finally {
+    savingId.value = ''
+  }
+}
+
 async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch('/api' + path, {
     credentials: 'same-origin',
@@ -380,6 +442,44 @@ onMounted(async () => {
         <p v-if="loading" class="adm-note">加载中…</p>
 
         <template v-if="tab === 'photos' && !loading">
+          <div class="adm-card adm-new">
+            <button class="adm-btn" @click="newPhotoOpen = !newPhotoOpen">
+              {{ newPhotoOpen ? '收起' : '＋ 新增作品' }}
+            </button>
+            <template v-if="newPhotoOpen">
+              <div class="adm-fields">
+                <label class="adm-field">
+                  <span>图片文件名（先用老办法放进 images/）</span>
+                  <input v-model="newPhoto.fileName" type="text" placeholder="例如 DSC_1234.jpg" />
+                </label>
+                <label class="adm-field">
+                  <span>标题</span>
+                  <input v-model="newPhoto.title" type="text" placeholder="例如 海口湾日落" />
+                </label>
+                <label class="adm-field">
+                  <span>分类</span>
+                  <select v-model="newPhoto.category">
+                    <option value="">未分类</option>
+                    <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
+                  </select>
+                </label>
+                <label class="adm-field">
+                  <span>作者</span>
+                  <select v-model="newPhoto.photographerId">
+                    <option value="">（不署名）</option>
+                    <option v-for="m in photographers" :key="m.id" :value="m.id">{{ m.name }}</option>
+                  </select>
+                </label>
+              </div>
+              <div class="adm-actions">
+                <label class="adm-check"><input v-model="newPhoto.featured" type="checkbox" /> 首页精选</label>
+                <button class="adm-btn primary" :disabled="savingId === 'new-photo'" @click="createPhoto">
+                  {{ savingId === 'new-photo' ? '登记中…' : '登记这件作品' }}
+                </button>
+              </div>
+            </template>
+          </div>
+
           <div class="adm-filter">
             <input v-model="query" type="search" placeholder="搜索标题 / 文件名 / 作者 / 分类" />
             <span class="adm-note">共 {{ visiblePhotos.length }} 件</span>
@@ -431,6 +531,37 @@ onMounted(async () => {
         </template>
 
         <template v-if="tab === 'photographers' && !loading">
+          <div class="adm-card adm-new">
+            <button class="adm-btn" @click="newMemberOpen = !newMemberOpen">
+              {{ newMemberOpen ? '收起' : '＋ 新增摄影师' }}
+            </button>
+            <template v-if="newMemberOpen">
+              <div class="adm-fields">
+                <label class="adm-field">
+                  <span>名字</span>
+                  <input v-model="newMember.name" type="text" placeholder="例如 张三" />
+                </label>
+                <label class="adm-field">
+                  <span>分组</span>
+                  <select v-model="newMember.group">
+                    <option value="core">小组成员</option>
+                    <option value="community">交流群</option>
+                  </select>
+                </label>
+                <label class="adm-field wide">
+                  <span>头衔（用顿号分隔，可留空）</span>
+                  <input v-model="newMember.titles" type="text" placeholder="例如 海口市摄影家协会会员" />
+                </label>
+              </div>
+              <div class="adm-actions">
+                <span class="adm-file">id 会自动生成（m-0001 起）</span>
+                <button class="adm-btn primary" :disabled="savingId === 'new-member'" @click="createMember">
+                  {{ savingId === 'new-member' ? '添加中…' : '添加摄影师' }}
+                </button>
+              </div>
+            </template>
+          </div>
+
           <div v-for="m in photographers" :key="m.id" class="adm-card adm-member">
             <div class="adm-fields">
               <label class="adm-field">
@@ -556,6 +687,8 @@ onMounted(async () => {
 .adm-field.wide { grid-column: span 2; }
 .adm-foot { padding: 12px 0 40px; }
 .adm-pw { display: grid; gap: 10px; max-width: 420px; margin-bottom: 40px; }
+.adm-new { display: grid; gap: 10px; }
+.adm-new .adm-fields { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 @media (max-width: 640px) {
   .adm-photo { grid-template-columns: 1fr; }
   .adm-thumb { width: 100%; height: 180px; }

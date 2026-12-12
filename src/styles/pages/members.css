@@ -479,6 +479,9 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  /* 2026-12-13：这个按钮现在是个 <a>（跳到 /admin），补两行让它长得跟按钮一样 */
+  display: inline-block;
+  text-decoration: none;
 }
 
 .me-trigger:hover {

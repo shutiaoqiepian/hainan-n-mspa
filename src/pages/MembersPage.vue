@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import MemberCard from '@/components/members/MemberCard.vue'
-import MemberEditModal from '@/components/members/MemberEditModal.vue'
 import NameCardModal from '@/components/members/NameCardModal.vue'
 import type { Member } from '@/data/members'
 import { membersRef, photosRef, refreshContent } from '@/services/liveContent'
 
 /** 名片弹窗的当前成员；null 表示关闭（旧版 closeModals） */
 const cardMember = ref<Member | null>(null)
-/** 成员资料弹窗（修改已有 / 添加新成员） */
-const editOpen = ref(false)
+
+/**
+ * 是不是管理员（M3-3 起成员资料在 /admin 改，不再走「生成一行代码复制给管理员」的老办法）。
+ * 这个检查对普通访客就是一次 401，什么也不显示；登录过的人才看得到入口。
+ */
+const isAdmin = ref(false)
 
 /** 分组：group 为 community 的进交流群网格，其余都进小组成员网格（同旧版） */
 const coreMembers = computed(() => membersRef.value.filter((m) => m.group !== 'community'))
@@ -30,14 +33,8 @@ function openCard(m: Member): void {
   lockScroll(true)
 }
 
-function openEdit(): void {
-  editOpen.value = true
-  lockScroll(true)
-}
-
 function closeModals(): void {
   cardMember.value = null
-  editOpen.value = false
   lockScroll(false)
 }
 
@@ -48,6 +45,14 @@ function onKeydown(e: KeyboardEvent): void {
 onMounted(() => {
   /* M3-2：先显示打包时的快照，再去问接口要最新的成员/作品 */
   void refreshContent()
+  /* 顺手问一句「我是管理员吗」：是就显示去后台的入口，不是就算了 */
+  fetch('/api/admin/session', { credentials: 'same-origin' })
+    .then((r) => {
+      isAdmin.value = r.ok
+    })
+    .catch(() => {
+      isAdmin.value = false
+    })
   document.addEventListener('keydown', onKeydown)
 
   /* 从分享链接直接定位到某个人（旧版延迟 500ms 再滚动并高亮） */
@@ -72,7 +77,7 @@ onBeforeUnmount(() => {
       <p class="eyebrow">Members</p>
       <div class="page-head-row">
         <h1 class="silver">成员</h1>
-        <button type="button" class="me-trigger" @click="openEdit">修改成员资料</button>
+        <a v-if="isAdmin" class="me-trigger" href="/admin">去后台改成员资料</a>
       </div>
       <p>小组成员与交流群成员。排名不分先后，每一位都在按下快门。</p>
       <div class="member-stats reveal">
@@ -141,5 +146,4 @@ onBeforeUnmount(() => {
   <NameCardModal :member="cardMember" @close="closeModals" />
 
   <!-- 成员资料：修改已有 / 添加新成员 -->
-  <MemberEditModal :open="editOpen" @close="closeModals" />
 </template>
