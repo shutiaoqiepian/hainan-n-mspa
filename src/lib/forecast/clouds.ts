@@ -24,9 +24,10 @@
 
 import type { CloudLayer, CloudSheet, Measure, RawPoint, SpotDetail } from './types'
 import { clamp, lclMeters } from './scoring'
+import PROFILE_SPEC from '@/data/forecast/profile-vars.json'
 
-/** 取数的气压层（从低到高） */
-export const PROFILE_LEVELS = [1000, 925, 850, 700, 600, 500, 300, 200] as const
+/** 取数的气压层（从低到高）。来源见 profile-vars.json（与 api.ts / build-cache.mjs 共用） */
+export const PROFILE_LEVELS: number[] = PROFILE_SPEC.levels
 
 /** 各层的标准高度兜底（m），数据缺该层位势高度时用 */
 const FALLBACK_HEIGHT: Record<number, number> = {

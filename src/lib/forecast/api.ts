@@ -3,6 +3,7 @@ import { matchOtherTimes, matchPhenomena, type PhenoContext } from '@/data/forec
 import { ALL_MODELS, MODELS, MULTI_MODELS } from '@/data/forecast/models'
 import { DETAIL_SPOT, dataFileFor, spotsFor } from '@/data/forecast/spots'
 import { fetchStaticJson } from '@/lib/net/static-json'
+import PROFILE_SPEC from '@/data/forecast/profile-vars.json'
 import { cloudProfile, syntheticProfile } from './clouds'
 import { conflictsOf, interpret } from './interpret'
 import { MID_RH_LEVELS, midCanvasPlan } from './midcloud'
@@ -485,23 +486,22 @@ function loadLive(token: number): void {
   })
 }
 
-/* 气压层变量清单：多层 × 多要素，全部来自 ECMWF IFS。
-   与 tools/build-cache.mjs 里的 PROFILE_VARS 必须一致。 */
-export const PROFILE_LEVELS = [1000, 925, 850, 700, 600, 500, 300, 200] as const
+/* 气压层变量清单：唯一来源是 src/data/forecast/profile-vars.json。
+   以前 api.ts / clouds.ts / build-cache.mjs 各抄一份，加变量漏改一处就静默退化
+   （见交接文档 10.2 章），2026-12-13 起三处共用同一份。 */
+export const PROFILE_LEVELS: number[] = PROFILE_SPEC.levels
 
 export const PROFILE_VARS = [
-  ...PROFILE_LEVELS.flatMap((lv) => [
+  ...PROFILE_SPEC.levels.flatMap((lv) => [
     'cloud_cover_' + lv + 'hPa',
     'relative_humidity_' + lv + 'hPa',
     'temperature_' + lv + 'hPa',
     'geopotential_height_' + lv + 'hPa'
   ]),
-  ...[1000, 925, 850, 700].flatMap((lv) => ['dew_point_' + lv + 'hPa']),
+  ...PROFILE_SPEC.dewLevels.map((lv) => 'dew_point_' + lv + 'hPa'),
   /* 400 hPa RH：scoring.ts 的 profileOf() 一直读它，但以前没请求 → 永远 null，
      「高层有云」判据等于半失效。补上后该分支才真正生效。 */
-  'relative_humidity_400hPa',
-  'temperature_2m', 'dew_point_2m', 'visibility',
-  'boundary_layer_height', 'cape', 'precipitation', 'wind_speed_10m'
+  ...PROFILE_SPEC.extra
 ].join(',')
 
 /* 剖面里的单点值：多模式时键名带后缀，优先取不带后缀的。

@@ -1,0 +1,15 @@
+{
+  "_comment": "气压层变量清单的唯一来源。src/lib/forecast/api.ts、clouds.ts 与 tools/build-cache.mjs 都读这一份，改这里三处同时生效（2026-12-13 由 M2-5 合并）。",
+  "levels": [1000, 925, 850, 700, 600, 500, 300, 200],
+  "dewLevels": [1000, 925, 850, 700],
+  "extra": [
+    "relative_humidity_400hPa",
+    "temperature_2m",
+    "dew_point_2m",
+    "visibility",
+    "boundary_layer_height",
+    "cape",
+    "precipitation",
+    "wind_speed_10m"
+  ]
+}

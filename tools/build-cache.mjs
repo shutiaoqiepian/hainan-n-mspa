@@ -49,8 +49,12 @@ const MULTI = ["ecmwf_ifs025", "icon_seamless", "gfs_seamless"];
 const TZ = "timezone=Asia%2FShanghai&forecast_days=3";
 
 /* 气压层变量：云种识别与「大气截面图」的原料。
-   必须与 src/lib/forecast/api.ts 的 PROFILE_VARS 保持一致。 */
-const PROFILE_LEVELS = [1000, 925, 850, 700, 600, 500, 300, 200];
+   唯一来源是 src/data/forecast/profile-vars.json（前端 api.ts / clouds.ts 读同一份），
+   不再各抄一遍——加变量漏改一处会让缓存与实时请求静默不一致（交接文档 10.2）。 */
+const PROFILE_SPEC = JSON.parse(
+  await readFile(resolve(ROOT, "src/data/forecast/profile-vars.json"), "utf8")
+);
+const PROFILE_LEVELS = PROFILE_SPEC.levels;
 const PROFILE_VARS = [
   ...PROFILE_LEVELS.flatMap((lv) => [
     `cloud_cover_${lv}hPa`,
@@ -58,16 +62,8 @@ const PROFILE_VARS = [
     `temperature_${lv}hPa`,
     `geopotential_height_${lv}hPa`
   ]),
-  ...[1000, 925, 850, 700].map((lv) => `dew_point_${lv}hPa`),
-  /* 与 src/lib/forecast/api.ts 的 PROFILE_VARS 一致：400 hPa RH（profileOf 的高层判据用） */
-  "relative_humidity_400hPa",
-  "temperature_2m",
-  "dew_point_2m",
-  "visibility",
-  "boundary_layer_height",
-  "cape",
-  "precipitation",
-  "wind_speed_10m"
+  ...PROFILE_SPEC.dewLevels.map((lv) => `dew_point_${lv}hPa`),
+  ...PROFILE_SPEC.extra
 ].join(",");
 
 /* ---------- 工具 ---------- */
