@@ -29,19 +29,21 @@ interface SetupBody {
   admin?: { id: string; email: string; passwordHash: string }
 }
 
-/** 只允许建表 / 建索引 / PRAGMA，防止这个临时接口变成任意 SQL 执行器 */
-function schemaLooksSafe(sql: string): boolean {
-  const stripped = sql
+/** 去掉行注释后按分号切语句（D1 的 exec() 按行执行，多行建表语句会报 incomplete input，所以自己切） */
+function splitStatements(sql: string): string[] {
+  return sql
     .split('\n')
-    .map((line) => line.replace(/--.*$/, '').trim())
-    .filter((line) => line.length > 0)
+    .map((line) => line.replace(/--.*$/, ''))
     .join('\n')
-  const statements = stripped
     .split(';')
     .map((s) => s.trim())
     .filter((s) => s.length > 0)
+}
+
+/** 只允许建表 / 建索引 / PRAGMA，防止这个临时接口变成任意 SQL 执行器 */
+function schemaLooksSafe(statements: string[]): boolean {
   if (statements.length === 0 || statements.length > 200) return false
-  return statements.every((s) => /^(PRAGMA\s+foreign_keys\s*=\s*ON|CREATE\s+(TABLE|INDEX|UNIQUE INDEX)\s+IF\s+NOT\s+EXISTS\s+\w+)/i.test(s))
+  return statements.every((s) => /^(PRAGMA\s+foreign_keys\s*=\s*ON|CREATE\s+(TABLE|INDEX|UNIQUE\s+INDEX)\s+IF\s+NOT\s+EXISTS\s+\w+)/i.test(s))
 }
 
 /** 把一个 JS 值转成可以 bind 的标量（对象/数组存 JSON 字符串） */
@@ -101,12 +103,16 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
   const report: Record<string, unknown> = {}
 
   if (body.schemaSql) {
-    if (!schemaLooksSafe(body.schemaSql)) {
+    const statements = splitStatements(body.schemaSql)
+    if (!schemaLooksSafe(statements)) {
       return fail('unsafe_schema', 'schemaSql 里出现了建表/建索引以外的语句，已拒绝', 400)
     }
     try {
-      await ctx.env.DB.exec(body.schemaSql)
+      for (const statement of statements) {
+        await ctx.env.DB.prepare(statement).run()
+      }
       report.schema = 'ok'
+      report.schemaStatements = statements.length
     } catch (e) {
       report.schema = 'failed'
       report.schemaError = e instanceof Error ? e.message : String(e)
