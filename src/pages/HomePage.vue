@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import PhotoWall from '@/components/PhotoWall.vue'
 import { CATEGORIES, PHOTOS } from '@/data/photos'
+import { photosRef, refreshContent } from '@/services/liveContent'
 import { PHOTO_SIZES } from '@/data/photo-sizes'
 import { MEMBERS } from '@/data/members'
 
@@ -76,8 +77,8 @@ function shuffled<T>(list: readonly T[], rand: () => number): T[] {
   return out
 }
 
-/** 精选作品：有分类的前 9 张 */
-const picks = computed(() => PHOTOS.filter((p) => p.c !== '').slice(0, 9))
+/** 精选作品：有分类的前 9 张（M3-2 起是活数据，接口回来后自动换成最新内容） */
+const picks = computed(() => photosRef.value.filter((p) => p.c !== '').slice(0, 9))
 
 /* ---------- 首屏图带：构建 ---------- */
 
@@ -222,6 +223,8 @@ function onResize(): void {
 }
 
 onMounted(() => {
+  /* M3-2：先显示打包时的快照，再去问接口要最新作品 */
+  void refreshContent()
   lastWidth = stackEl.value?.parentElement?.clientWidth ?? 0
   buildBands()
   window.addEventListener('resize', onResize)

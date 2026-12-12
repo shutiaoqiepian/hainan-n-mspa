@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { Member } from '@/data/members'
 import type { Photo } from '@/data/photos'
-import { worksOf } from '@/data/photos'
+import { photosOfLive } from '@/services/liveContent'
 
 /**
  * 一张成员卡（旧版 memberCard）：缩略图走 images/thumbs/，
@@ -18,7 +18,8 @@ interface StripItem {
   state: 'thumb' | 'full' | 'gone'
 }
 
-const works = worksOf(props.member.name)
+/** M3-2：作品是活数据 —— 接口回来后这位成员的作品墙会跟着更新 */
+const works = computed(() => photosOfLive(props.member.name))
 
 /**
  * 首字母头像：不是占位图，是这个成员的标识（有作品的人也一起有）。
@@ -28,8 +29,13 @@ const works = worksOf(props.member.name)
  */
 const initial = props.member.name.trim().charAt(0).toUpperCase()
 const strip = ref<StripItem[]>(
-  works.slice(0, 4).map((photo) => ({ photo, state: 'thumb' as const }))
+  works.value.slice(0, 4).map((photo) => ({ photo, state: 'thumb' as const }))
 )
+
+/* 数据换了就重建这条缩略图带（图片加载失败的 state 只在本地，不写回数据） */
+watch(works, (list) => {
+  strip.value = list.slice(0, 4).map((photo) => ({ photo, state: 'thumb' as const }))
+})
 
 function onImgError(item: StripItem): void {
   if (item.state === 'thumb') {

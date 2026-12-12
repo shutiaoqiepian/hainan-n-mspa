@@ -3,8 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import MemberCard from '@/components/members/MemberCard.vue'
 import MemberEditModal from '@/components/members/MemberEditModal.vue'
 import NameCardModal from '@/components/members/NameCardModal.vue'
-import { MEMBERS, type Member } from '@/data/members'
-import { PHOTOS } from '@/data/photos'
+import type { Member } from '@/data/members'
+import { membersRef, photosRef, refreshContent } from '@/services/liveContent'
 
 /** 名片弹窗的当前成员；null 表示关闭（旧版 closeModals） */
 const cardMember = ref<Member | null>(null)
@@ -12,14 +12,14 @@ const cardMember = ref<Member | null>(null)
 const editOpen = ref(false)
 
 /** 分组：group 为 community 的进交流群网格，其余都进小组成员网格（同旧版） */
-const coreMembers = computed(() => MEMBERS.filter((m) => m.group !== 'community'))
-const communityMembers = computed(() => MEMBERS.filter((m) => m.group === 'community'))
+const coreMembers = computed(() => membersRef.value.filter((m) => m.group !== 'community'))
+const communityMembers = computed(() => membersRef.value.filter((m) => m.group === 'community'))
 
 /** 顶部概览：让「分配作者 → 成员卡长出作品」这件事在页面上可见。
  *  2026-12-05：删掉了「N 位成员有作品」。目前只有 1 位成员有作品，
  *  这句话等于在页头宣布「这站只有一个人在发图」，对新站是减分。 */
-const totalWorks = computed(() => PHOTOS.length)
-const pendingWorks = computed(() => PHOTOS.filter((p) => !p.a || p.a === '待署名').length)
+const totalWorks = computed(() => photosRef.value.length)
+const pendingWorks = computed(() => photosRef.value.filter((p) => !p.a || p.a === '待署名').length)
 
 function lockScroll(on: boolean): void {
   document.body.style.overflow = on ? 'hidden' : ''
@@ -46,6 +46,8 @@ function onKeydown(e: KeyboardEvent): void {
 }
 
 onMounted(() => {
+  /* M3-2：先显示打包时的快照，再去问接口要最新的成员/作品 */
+  void refreshContent()
   document.addEventListener('keydown', onKeydown)
 
   /* 从分享链接直接定位到某个人（旧版延迟 500ms 再滚动并高亮） */
