@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { Member } from '@/data/members'
 import type { Photo } from '@/data/photos'
 import { photosOfLive } from '@/services/liveContent'
+import { assetUrl } from '@/lib/assets'
 
 /**
  * 一张成员卡（旧版 memberCard）：缩略图走 images/thumbs/，
@@ -70,7 +71,7 @@ function onImgError(item: StripItem): void {
         <img
           v-if="item.state !== 'gone'"
           :src="
-            item.state === 'thumb' ? 'images/thumbs/' + item.photo.f : 'images/' + item.photo.f
+    assetUrl(item.state === 'thumb' ? 'images/thumbs/' + item.photo.f : 'images/' + item.photo.f)
           "
           loading="lazy"
           :alt="item.photo.t || '作品'"

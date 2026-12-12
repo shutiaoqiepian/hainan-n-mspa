@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ws } from '@/composables/useWhitespace'
+import { assetUrl } from '@/lib/assets'
 /** 关于我们（对应旧版 about.html 的 <main> 内容，纯静态排版） */
 
 
@@ -29,7 +30,7 @@ import { ws } from '@/composables/useWhitespace'
       </div>
       <div class="reveal" data-delay="120">
         <div class="glass" style="padding:40px 32px;text-align:center">
-          <img class="about-logo" src="images/mspa透明底.png" alt="18N-MSPA logo" style="aspect-ratio:1402/1402" />
+<img class="about-logo" :src="assetUrl('images/mspa透明底.png')" alt="18N-MSPA logo" style="aspect-ratio:1402/1402" />
           <p class="muted" style="margin:0;font-size:0.875rem;line-height:1.9">{{ ws(14) }}相机与椰树<br />是海南与影像最直接的相遇{{ ws(12) }}</p>
         </div>
         <div class="glass" style="padding:32px;margin-top:18px">

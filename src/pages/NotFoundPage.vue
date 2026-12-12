@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ws } from '@/composables/useWhitespace'
+import { assetUrl } from '@/lib/assets'
 /** 404（对应旧版 404.html 的 <main> 内容） */
 
 
@@ -8,7 +9,7 @@ import { ws } from '@/composables/useWhitespace'
 <template>
 <section class="hero" style="min-height:calc(100vh - 68px)">
   <div class="hero-media">
-    <img src="images/og-cover.jpg" alt="" />
+<img :src="assetUrl('images/og-cover.jpg')" alt="" />
   </div>
   <div class="wrap hero-body">
     <p class="eyebrow">404 · NOT FOUND</p>

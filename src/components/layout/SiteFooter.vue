@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { BRAND, COPYRIGHT, FOOTER_LINKS, FOOTER_LOCATION } from '@/data/site'
+import { assetUrl } from '@/lib/assets'
 
 /** 全站页脚：七个页面原来各写一份，只有版权行不同 */
 withDefaults(defineProps<{ copyright?: string }>(), { copyright: COPYRIGHT })
@@ -7,7 +8,7 @@ withDefaults(defineProps<{ copyright?: string }>(), { copyright: COPYRIGHT })
 /**
  * logo 自动兜底（旧版 initLogos）：依次尝试几个可能的文件名，都不存在才隐藏
  */
-const LOGO_TRIES = ['images/logo-176.webp', 'images/mspa透明底.png', 'images/nmspa.png', 'images/logo.png']
+const LOGO_TRIES = ['images/logo-176.webp', 'images/mspa透明底.png', 'images/nmspa.png', 'images/logo.png'].map(assetUrl)
 let logoIndex = 1
 
 function onLogoError(event: Event): void {

@@ -58,6 +58,7 @@ import type { Member } from '@/data/members'
 import { worksOf } from '@/data/photos'
 import { PHOTO_SIZES } from '@/data/photo-sizes'
 import { SITE_ORIGIN } from '@/data/site'
+import { assetUrl } from '@/lib/assets'
 
 /**
  * 名片版式：
@@ -682,7 +683,7 @@ export function loadCardImages(
     wx.onerror = () => {
       d1()
     }
-    wx.src = 'images/二维码.jpg'
+  wx.src = assetUrl('images/二维码.jpg')
   }
 
   /* logo 水印 */
@@ -696,7 +697,7 @@ export function loadCardImages(
     lg.onerror = () => {
       d3()
     }
-    lg.src = 'images/mspa透明底.png'
+  lg.src = assetUrl('images/mspa透明底.png')
   }
 
   /* 作品缩略图 */
@@ -710,7 +711,7 @@ export function loadCardImages(
     im.onerror = () => {
       d()
     }
-    im.src = 'images/thumbs/' + w.f
+  im.src = assetUrl('images/thumbs/' + w.f)
   })
 
   if (pending === 0) finish()

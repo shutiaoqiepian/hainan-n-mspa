@@ -9,6 +9,7 @@
  * 所有权限判断都在服务端（functions/api/admin/*），这里藏按钮只是顺手。
  */
 import { computed, onMounted, ref } from 'vue'
+import { assetUrl } from '@/lib/assets'
 
 interface AUser {
   id: string
@@ -352,7 +353,7 @@ onMounted(async () => {
 
           <div v-for="photo in visiblePhotos" :key="photo.id" class="adm-card adm-photo" :class="{ off: photo.published === 0 }">
             <div class="adm-thumb">
-              <img :src="'/images/' + photo.file_key" :alt="photo.title || photo.file_key" loading="lazy" />
+              <img :src="assetUrl(photo.file_key)" :alt="photo.title || photo.file_key" loading="lazy" />
             </div>
             <div class="adm-fields">
               <label class="adm-field">

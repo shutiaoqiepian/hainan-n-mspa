@@ -22,6 +22,7 @@
 import { SCORE_MAX } from '@/data/forecast/levels'
 import qrcode from '@/vendor/qrcode'
 import { roundRect } from './canvas'
+import { assetUrl } from '@/lib/assets'
 import type { Row } from '@/lib/forecast/types'
 
 const FONT = '"PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif'
@@ -762,7 +763,7 @@ export function loadForecastCardImages(done: () => void): void {
     finish()
   }
   img.onerror = finish
-  img.src = 'images/二维码.jpg'
+  img.src = assetUrl('images/二维码.jpg')
 }
 
 export function drawForecastCard(cv: HTMLCanvasElement, input: ForecastCardInput): void {

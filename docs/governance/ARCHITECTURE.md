@@ -107,6 +107,7 @@ src/services/apiClient.ts  ← 唯一出口，负责超时/重试/错误/基址�
 | `VITE_SITE_ORIGIN` | 站点域名，HTML 里的 canonical / og:url / sitemap 用它 | 已填线上域名 | 换域名只改这一行 |
 | `VITE_DATA_ORIGIN` | 数据文件独立地址 | 空 | 填 R2 / 独立仓库域名，数据更新不再触发整站构建 |
 | `VITE_API_BASE_URL` | 后台服务地址 | 空（同源） | 填 `https://api.xxx`，全站请求自动切换 |
+| `VITE_ASSET_ORIGIN` | 图片独立地址（CDN / 对象存储） | 空（图片随站点发布） | 填图床域名，全站图片自动换源（取图统一走 `src/lib/assets.ts` 的 `assetUrl()`） |
 
 ### 5.1 安全红线（写进代码注释，也写在这里）
 

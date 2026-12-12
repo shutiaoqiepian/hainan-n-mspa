@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import PhotoWall from '@/components/PhotoWall.vue'
 import { CATEGORIES, PHOTOS } from '@/data/photos'
+import { assetUrl } from '@/lib/assets'
 import { photosRef, refreshContent } from '@/services/liveContent'
 import { PHOTO_SIZES } from '@/data/photo-sizes'
 import { MEMBERS } from '@/data/members'
@@ -99,7 +100,7 @@ function makeFigure(p: BandPhoto): HTMLElement {
   img.draggable = false
   img.dataset.f = p.f
   img.dataset.stage = '0'
-  img.src = 'images/thumbs-400-webp/' + p.webp
+    img.src = assetUrl('images/thumbs-400-webp/' + p.webp)
   fig.appendChild(img)
   return fig
 }
@@ -112,12 +113,12 @@ function onBandImgError(event: Event): void {
   if (!img || img.tagName !== 'IMG' || !img.dataset.f) return
   if (img.dataset.stage === '0') {
     img.dataset.stage = '1'
-    img.src = 'images/thumbs/' + encodeURI(img.dataset.f)
+      img.src = assetUrl('images/thumbs/' + encodeURI(img.dataset.f))
     return
   }
   if (img.dataset.stage === '1') {
     img.dataset.stage = '2'
-    img.src = 'images/' + encodeURI(img.dataset.f)
+        img.src = assetUrl('images/' + encodeURI(img.dataset.f))
     return
   }
   const fig = img.parentElement

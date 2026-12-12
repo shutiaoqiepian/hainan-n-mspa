@@ -2,6 +2,8 @@
  * 全站文案与导航：所有页面的头部、页脚都从这里取，避免七个 HTML 各写一份。
  */
 
+import { assetUrl } from '@/lib/assets'
+
 export interface NavItem {
   /** 与 location.pathname 去掉 .html 后的值匹配；首页为空串 */
   key: string
@@ -37,7 +39,7 @@ export const BRAND = {
   /* 导航与页脚只显示到 88px 高，用 176px 的 WebP（4KB）就够；
      原图 1402px 的 mspa透明底.png 有 128KB，留给名片 canvas 用
      （canvas.ts 里自己加载，不读这里）。 */
-  logo: 'images/logo-176.webp',
+  logo: assetUrl('images/logo-176.webp'),
   logoAlt: '18N-MSPA 北纬18度椰青摄联'
 } as const
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ws } from '@/composables/useWhitespace'
+import { assetUrl } from '@/lib/assets'
 
 /** 加入我们（对应旧版 join.html 的 <main> 内容 + 页尾内联脚本） */
 
@@ -82,7 +83,7 @@ function onQrError(): void {
             <img
               v-if="!qrFailed"
               id="qr"
-              src="images/二维码.jpg"
+            :src="assetUrl('images/二维码.jpg')"
               alt="公众号二维码"
               style="width:190px;height:190px;object-fit:contain;border-radius:12px;background:#fff;padding:8px"
               @error="onQrError"

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import type { Photo } from '@/data/photos'
 import { PHOTO_SIZES } from '@/data/photo-sizes'
+import { assetUrl } from '@/lib/assets'
 
 /**
  * 作品墙里的一张（旧版 buildWall / initHomeWall 里的 figure 构造）
@@ -14,7 +15,7 @@ const props = withDefaults(
   { variant: 'gallery' }
 )
 
-const src = ref('images/thumbs/' + props.photo.f)
+const src = ref(assetUrl('images/thumbs/' + props.photo.f))
 const isLoaded = ref(false)
 const isMissing = ref(false)
 let triedFull = false
@@ -32,7 +33,7 @@ const size = computed(() => PHOTO_SIZES[props.photo.f] ?? null)
    文件名必须先 encodeURI：srcset 里空格是候选之间的分隔符，
    「D81_6688 拷贝.jpg」这种带空格的名字不编码会被整条解析失败。 */
 const fEnc = encodeURI(props.photo.f)
-const srcset = ref('images/thumbs-400/' + fEnc + ' 400w, images/thumbs/' + fEnc + ' 800w')
+const srcset = ref(assetUrl('images/thumbs-400/' + fEnc) + ' 400w, ' + assetUrl('images/thumbs/' + fEnc) + ' 800w')
 const SIZES = '(max-width: 1000px) 46vw, 32vw'
 
 /* WebP 版：同尺寸、同文件名，只换后缀（tools/make-webp.py 生成）。
@@ -42,7 +43,7 @@ const SIZES = '(max-width: 1000px) 46vw, 32vw'
    npm run check:webp 会提示缺哪张。 */
 const webpName = encodeURI(props.photo.f.replace(/\.(jpe?g|png)$/i, '.webp'))
 const webpSrcset =
-  'images/thumbs-400-webp/' + webpName + ' 400w, images/thumbs-webp/' + webpName + ' 800w'
+    assetUrl('images/thumbs-400-webp/' + webpName) + ' 400w, ' + assetUrl('images/thumbs-webp/' + webpName) + ' 800w'
 
 function onError(): void {
   /* 小图那档没生成（新加了照片但忘了跑脚本）：先退回只用 800px 那张 */
@@ -53,7 +54,7 @@ function onError(): void {
   }
   if (!triedFull) {
     triedFull = true
-    src.value = 'images/' + props.photo.f
+  src.value = assetUrl('images/' + props.photo.f)
     return
   }
   isMissing.value = true
@@ -91,7 +92,7 @@ function onKeydown(event: KeyboardEvent): void {
 
 <template>
   <figure
-    :data-src="isMissing ? undefined : 'images/' + photo.f"
+      :data-src="isMissing ? undefined : assetUrl('images/' + photo.f)"
     :data-key="isMissing ? undefined : photo.f"
     :tabindex="isMissing ? undefined : 0"
     :role="isMissing ? undefined : 'button'"

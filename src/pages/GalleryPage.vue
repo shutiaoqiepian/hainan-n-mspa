@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import PhotoWall from '@/components/PhotoWall.vue'
 import { openLightbox, useLightbox } from '@/composables/useLightbox'
+import { assetUrl } from '@/lib/assets'
 import { listCategories, type Photo } from '@/services/photoService'
 import { photosOfLive, photosRef, refreshContent } from '@/services/liveContent'
 
@@ -75,7 +76,7 @@ function captionOf(photo: Photo): string {
 }
 
 function toItem(photo: Photo) {
-  return { src: 'images/' + photo.f, caption: captionOf(photo), key: photo.f }
+  return { src: assetUrl('images/' + photo.f), caption: captionOf(photo), key: photo.f }
 }
 
 const { state: lightbox } = useLightbox()
@@ -94,7 +95,7 @@ onMounted(() => {
   const photo = pinned.value
   if (!photo) return
   /* 灯箱组件在本页之后挂载，这里只改状态；它挂载时会自己接管焦点 */
-  openLightbox('images/' + photo.f, captionOf(photo), photo.f, PHOTOS.value.map(toItem))
+  openLightbox(assetUrl('images/' + photo.f), captionOf(photo), photo.f, PHOTOS.value.map(toItem))
 })
 </script>
 
