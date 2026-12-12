@@ -133,97 +133,6 @@
   box-shadow: 0 10px 34px var(--accent-a-soft);
 }
 
-.fc-score {
-  --p: 0;
-  --c: var(--muted);
-  flex: 0 0 auto;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--fill-2) 0);
-}
-
-.fc-score span {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--surface-solid);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.fc-main {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.fc-name {
-  font-size: 1.03125rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.fc-name b {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 0.8125rem;
-  margin-right: 6px;
-}
-
-.fc-face {
-  font-style: normal;
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-left: 8px;
-  padding: 2px 8px;
-  border-radius: var(--r-sm);
-  background: var(--fill-2);
-}
-
-.fc-meta {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 5px;
-  letter-spacing: 0.03em;
-}
-
-/* 云层结构判断 */
-.fc-prof {
-  margin-top: 4px;
-  font-size: 0.78125rem;
-  color: var(--link);
-  letter-spacing: 0.03em;
-}
-
-.fc-faceoff {
-  margin-top: 6px;
-  font-size: 0.78125rem;
-  color: #e8a96b;
-  letter-spacing: 0.02em;
-}
-
-.fc-tag {  display: inline-block;
-  margin-top: 7px;
-  font-size: 0.75rem;
-  padding: 2px 9px;
-  border-radius: var(--r-sm);
-  background: var(--accent-a-soft);
-  color: var(--link);
-}
-
-.fc-level {
-  flex: 0 0 auto;
-  min-width: 66px;
-  text-align: right;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
 .fc-empty {
   padding: 52px 26px;
   text-align: center;
@@ -349,68 +258,6 @@
     padding: 9px 4px;
     margin: 0 -4px;
   }
-}
-
-/* ---------- 海口详细面板 ---------- */
-
-.fc-detail {
-  padding: 28px 30px;
-  margin-bottom: 22px;
-}
-
-/* ---------- 行内分享按钮 ---------- */
-
-.fc-share {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background: var(--fill-1);
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-family: inherit;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: all 0.2s ease;
-}
-
-.fc-share:hover {
-  background: var(--accent-a-soft);
-  color: var(--link);
-  border-color: var(--accent-a-line);
-}
-
-/* 反馈按钮 */
-.fc-fb {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background: var(--fill-1);
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-family: inherit;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: all 0.2s ease;
-}
-
-.fc-fb:hover {
-  background: var(--accent-b-soft);
-  color: var(--good);
-  border-color: var(--accent-b-line);
-}
-
-.fc-fb.is-done {
-  background: var(--accent-b-soft);
-  color: var(--good);
-  border-color: var(--accent-b-line);
 }
 
 .fc-fb-hint {
@@ -545,8 +392,6 @@
 }
 
 @media (max-width: 760px) {
-  .fc-fb { width: 30px; height: 30px; font-size: 0.8125rem; }
-  .fc-fb, .fc-share { order: 3; }
   .fb-panel { padding: 26px 20px 22px; }
   .fb-title { font-size: 1.125rem; }
   .fb-options button { font-size: 0.8125rem; padding: 8px 13px; }
@@ -588,15 +433,7 @@
 
 @media (max-width: 760px) {
   .fc-row { gap: 13px; padding: 14px 16px; }
-  .fc-score { width: 54px; height: 54px; }
-  .fc-score span { width: 44px; height: 44px; font-size: 0.90625rem; }
-  .fc-meta { font-size: 0.71875rem; }
-  .fc-level { min-width: auto; font-size: 0.8125rem; }
-  .fc-name { font-size: 0.9375rem; }
   .fc-note { padding: 24px 22px; }
-
-  .fc-detail { padding: 22px 18px; }
-  .fc-share { width: 30px; height: 30px; font-size: 0.8125rem; }
   .fc-toast { font-size: 0.8125rem; padding: 11px 20px; }
 }
 
@@ -607,70 +444,12 @@
 
 .fc-timebar { padding: 18px 22px; margin: 0 0 18px; border-radius: var(--r-lg); }
 
-.fct-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 26px;
-}
-
-.fct-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-
-.fct-label {
-  font-size: 0.71875rem;
-  letter-spacing: 0.16em;
-  color: var(--muted);
-}
-
-.fct-value {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: 0.02em;
-}
-
-.fct-note { font-size: 0.78125rem; color: var(--muted); line-height: 1.6; }
-.fct-note.is-past { color: var(--warn); }
-
-.fct-help {
-  margin-top: 14px;
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  font-size: 0.78125rem;
-  color: var(--muted);
-}
-
-.fct-help summary { cursor: pointer; color: var(--muted); }
-.fct-help ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.9; }
-.fct-help b { color: var(--text-2); }
-
-/* ============================================================
-   行 + 展开详情
-   ============================================================ */
-
-.fc-item { display: flex; flex-direction: column; gap: 8px; }
-
-.fc-detail-btn {
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background: var(--fill-1);
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
 .fc-detail-btn:hover,
 .fc-detail-btn.is-open {
   border-color: var(--accent-a-line);
   color: var(--text);
   background: var(--accent-a-soft);
 }
-
-.b-pillar { color: #d9c6ff; border-color: rgba(180, 150, 255, 0.28); }
 
 /* ============================================================
    预报详情面板
@@ -971,20 +750,6 @@ button.fcp-row {
   .fcp-head { grid-template-columns: 64px minmax(0, 1fr) 20px; }
   .fcp-head span:nth-child(3) { display: none; }
   .fcp-note { font-size: 0.78125rem; padding: 10px 12px; }
-}
-
-/* ---------- 模式打架：行内小提醒 + 详情里的对照 ---------- */
-
-.fc-conflict-flag {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 0.71875rem;
-  color: var(--warn);
-  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
-  background: color-mix(in srgb, var(--warn) 12%, transparent);
-  cursor: help;
 }
 
 /* ---------- 省份下拉（全国 34 个省，用下拉而不是一排按钮）---------- */
