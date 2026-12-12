@@ -157,5 +157,13 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
     site_content: await countOf(ctx, 'site_content'),
     users: await countOf(ctx, 'users')
   }
+  try {
+    const listed = await ctx.env.DB.prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+    ).all<{ name: string }>()
+    report.tables = listed.results.map((row) => row.name)
+  } catch (e) {
+    report.tablesError = e instanceof Error ? e.message : String(e)
+  }
   return json(report)
 }
