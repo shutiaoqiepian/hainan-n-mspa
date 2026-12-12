@@ -155,7 +155,6 @@
 
 /* 图片占位：加载前不要闪出一块突兀的纯白/纯黑 */
 .wall figure,
-.member-card,
 .photo {
   background-color: var(--fill-1);
 }

@@ -81,8 +81,7 @@ html[data-perf='on'] .card-modal .card-modal-close {
 
 /* 带照片背景的按钮：去掉模糊后要给足底色，否则字压在图上会糊 */
 html[data-perf='on'] .btn,
-html[data-perf='on'] .btn-ghost,
-html[data-perf='on'] .btn-on-photo {
+html[data-perf='on'] .btn-ghost {
   background: var(--fill-1) !important;
 }
 

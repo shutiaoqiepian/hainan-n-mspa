@@ -143,64 +143,7 @@
   background: radial-gradient(closest-side, rgba(6, 8, 10, 0.8), rgba(6, 8, 10, 0.62) 55%, rgba(6, 8, 10, 0.28) 74%, transparent 90%);
 }
 
-/* ---------- 首屏 logo 展示 ---------- */
-
-.hero-logo-wrap {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  /* 抵消 logo 图片自身上下的大片透明留白，让内容整体上移 */
-  margin: -66px 0 -86px;
-}
-
-/* 背后的柔光，让 logo 从照片里浮起来 */
-.hero-logo-wrap::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 380px;
-  height: 240px;
-  max-width: 86vw;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, var(--accent-glow), transparent 74%);
-  filter: blur(10px);
-  pointer-events: none;
-}
-
-.hero-logo {
-  position: relative;
-  display: block;
-  width: 300px;
-  max-width: 68vw;
-  height: auto;
-  animation: logoIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* 开场：从模糊到清晰 */
-@keyframes logoIn {
-  0% {
-    opacity: 0;
-    filter: blur(22px) brightness(1.8) drop-shadow(0 0 0 var(--accent-glow));
-    transform: scale(1.06);
-  }
-  55% {
-    opacity: 0.92;
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0) brightness(1) drop-shadow(0 2px 22px rgba(0, 0, 0, 0.55))
-            drop-shadow(0 0 26px var(--accent-glow));
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-logo {
-    animation: none;
-    filter: drop-shadow(0 2px 22px rgba(0, 0, 0, 0.55));
-  }
-}
+/* ---------- 首屏 logo 展示（已随首屏改版下线，2026-12 删除） ---------- */
 
 
 /* ============================================================

@@ -174,9 +174,6 @@
 }
 
 /* 等级尺：当前档位带一点呼吸光 */
-.dh-bar i {
-  transition: opacity 0.35s ease, filter 0.35s ease;
-}
 .dh-lvl {
   animation: lg-glow 4.5s ease-in-out infinite;
 }
