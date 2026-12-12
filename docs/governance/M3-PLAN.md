@@ -72,6 +72,29 @@
 
 **还没做**：后台增删改接口、后台界面、导入导出、图片上传（M3-2 / M3-3 / M3-4）。
 
+### 0.4 第二批（2026-12-13 02:35，已上线）
+
+| 新增 | 说明 | 线上实测 |
+|---|---|---|
+| `functions/_lib/guard.ts` | 管理接口通行证：签名有效 + **用户仍在 users 表里** + 角色够 | — |
+| `functions/api/admin/session.ts` | 我是谁（200/401） | 401 / 200 均正常 |
+| `functions/api/admin/photos(.ts / [id].ts)` | 作品：列表（含下架）/ 新增 / 改字段 / 下架 / owner 真删 | 改标题、下架、上架全通过，每次都写审计 |
+| `functions/api/admin/photographers(.ts / [id].ts)` | 摄影师：列表 / 新增 / 改 / owner 删 | 列表 19 位正常 |
+| `functions/api/admin/logout.ts` | 退出（清 Cookie） | — |
+| `functions/api/photographers.ts` | 公开只读名录（给前台将来换数据源用） | — |
+| `src/pages/AdminPage.vue` + `src/shells/admin.html` + `src/entries/admin.ts` | `/admin` 页面：登录 → 改作品（标题/分类/作者/排序/精选/上下架）→ 改摄影师 | 页面 200，登录后能读到 19 位摄影师、82 件作品 |
+
+**设计取舍（写清楚，免得以后误会）**：
+- 删除 = **下架**（`published=0`），数据不丢；真删只给 `owner`，且要显式 `?purge=1`。
+- `/admin` 的 **HTML 本身是公开的**（里面只有一个登录框），数据接口全部要登录 —— 与"页面也挡住"相比，
+  少了 Cloudflare Access 那层，这是没绑卡的已知差异。
+- **图片上传仍未开放**：图床（R2）要绑卡。现在的后台只能改「已有图片」的信息，不能传新图。
+
+> ⚠️ **踩坑记录**：PowerShell 的 `Invoke-WebRequest` 发 JSON 时会把中文变成 `?`（实测把
+> 「浦江夜色」写成 `????`，已用 Node 修正）。**带中文的写请求一律用 Node 的 fetch，别用 PowerShell。**
+
+**还没做**：M3-2（前台改读接口，这样后台改完刷新才看得到）、导入导出、图片上传（M3-4）。
+
 ---
 
 ## 1. 要开的东西（就三样）
