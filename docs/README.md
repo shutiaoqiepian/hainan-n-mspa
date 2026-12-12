@@ -171,6 +171,20 @@
 
 > 清理的一次性记录（执行前清单 + 执行后报告）在仓库外：`C:\dsh椰青\_归档\清理记录-20261212\`。
 
+---
+
+## I. 工程治理（`docs/governance/`）—— 2026-12-13 起
+
+> 主人的长期工程目标：**内容更新走管理操作，程序升级才走代码部署**。
+> 四个里程碑：① 代码治理 → ② 数据架构 → ③ 动态内容管理 → ④ 服务器化预备。
+> 每阶段独立提交；交付文档统一放本目录，**不新建根目录文档**。
+
+| 文档 | 规模 | 现在是什么状态 | 什么时候读 |
+|---|---|---|---|
+| [`governance/CODEBASE_AUDIT.md`](governance/CODEBASE_AUDIT.md) | ~420 行 | **已完成**（Milestone 1 只读审计，基线 `4468f1e1`） | 要删任何代码前**必读**：里面写了 A/B/C 分类、为什么 `shadow.ts` 看着像死代码却不能删、回归基线 233 项 |
+
+> 后续会在此登记：`CLEANUP_REPORT.md`（M2 实际删了什么）、`ARCHITECTURE.md`、`DATA_MODEL.md`、
+> `API_SPEC.md`、`DEPLOYMENT.md`、`MIGRATION_PLAN.md`、`CHANGELOG.md`。
 
 ---
 
