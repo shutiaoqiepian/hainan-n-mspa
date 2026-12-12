@@ -1,6 +1,7 @@
 # M3-PLAN.md · 动态内容管理方案（Milestone 3）
 
-> **状态**：**仅设计，未实现**。等主人确认范围与账号操作后再动工。
+> **状态**：**M3-1 已上线**（建表 + 灌数据 + 只读接口，页面仍读静态文件，用户看不到变化）。
+> 下一步 M3-2（前端切接口）/ M3-3（`/admin` 后台）。
 > **日期**：2026-12-13
 > **平台**：Cloudflare（主人已拍板「先按 Cloudflare 试」）
 > **前置**：Milestone 2 的数据访问层已就位（`src/services/`），换后端只改 service 内部
@@ -33,24 +34,43 @@
 
 > 两条替代都不影响 D1 与 Pages Functions，**M3 仍然可以完整交付**。
 
-### 0.2 已写好的代码（2026-12-13 02:10，本地验证通过、**尚未部署**）
+### 0.2 已写好的代码（2026-12-13 02:10，本地验证通过）
 
 | 文件 | 作用 | 验证 |
 |---|---|---|
-| `db/schema.sql` | 6 张表（摄影师/机位/作品/文案/用户/审计），标准 SQL、字符串主键 | 本地 SQLite 建表成功 |
+| `db/schema.sql` | 6 张表（摄影师/机位/作品/文案/用户/审计），标准 SQL、字符串主键 | 本地 SQLite 建表成功；线上 D1 执行成功 |
 | `db/seed.json` | 现有内容快照：**19 摄影师 / 224 机位 / 82 作品** | 导出脚本生成 |
 | `tools/db/export-content.mjs` | 从 TS/JSON 常量导出 seed | 跑通 |
 | `tools/db/local-check.py` | 本地灌库 + 完整性检查 | **全过**：外键零违例、尺寸零缺失、55 观测点 |
 | `tools/db/make-admin.mjs` | 生成管理员 INSERT（PBKDF2 哈希，密码不入库） | 跑通 |
 | `functions/_lib/env.ts` | D1 / Env 类型 + 统一 JSON 响应 | 类型检查 |
 | `functions/_lib/auth.ts` | PBKDF2 密码哈希 + HMAC 签名会话 | **12 项测试全过**（含篡改/过期/换密钥） |
-| `functions/api/health.ts` | 体检接口（确认 D1 绑定） | — |
-| `functions/api/photos.ts` | 只读作品接口（分类/作者/精选筛选） | — |
-| `functions/api/admin/login.ts` | 自建登录（限速、统一错误、HttpOnly Cookie） | — |
+| `functions/api/health.ts` | 体检接口（确认 D1 绑定） | 线上 `dbBound:true` |
+| `functions/api/photos.ts` | 只读作品接口（分类/作者/精选筛选） | 线上返回 82 件 |
+| `functions/api/admin/login.ts` | 自建登录（限速、统一错误、HttpOnly Cookie） | 线上登录成功、发 Cookie |
 
-**还没做**：后台增删改接口、后台界面、导入导出、图片上传、D1 绑定与部署。
-**卡点**：当前登录的 Cloudflare 账号里没有任何 Pages 项目（`No projects found`），
-网站建在另一个账号，需先确认归属才能绑定 D1 与部署。
+### 0.3 上线记录（2026-12-13 02:20，**已生效**）
+
+| 项 | 值 |
+|---|---|
+| Cloudflare 账号 | `Tjl15008098715@outlook.com`（Account ID `d3722bbd9c9a5a95c3ad56294b1a7749`） |
+| Pages 项目 | `hainan-n-mspa` → https://hainan-n-mspa.pages.dev |
+| **D1（正确的那个）** | `mspa-content`，ID `eb745a25-ba63-4335-b085-52d903ae2000` |
+| D1 绑定 | 项目 Settings → Functions → 绑定：类型 `D1 数据库` / 变量名 `DB` / 值 `mspa-content` |
+| 环境变量 | `SESSION_SECRET`（类型：密钥），用于登录 Cookie 签名 |
+| 线上实测 | `/api/health` → `dbBound:true`、`tables:7`（6 张业务表 + Cloudflare 自带的 `_cf_KV`） |
+| 线上数据 | 摄影师 19 / 机位 224 / 作品 82 / 管理员 1（与仓库静态数据逐条一致） |
+| 管理员账号 | `shutiaoqiepian@mspa.local`（角色 owner；密码只在交付时口述，不写进仓库） |
+
+> ⚠️ **一个孤儿库**：`Tnfb_2023@qq.com` 那个账号下还留着一个 `mspa-content`（ID `3ef48419-…`），
+> 是本项目早期**误在错误账号**里建的，**没有被任何项目使用，也没有数据**，删不删都不影响。
+> 同一账号里还有一个 `mspa-content`：**认准 `eb745a25-…` 这个才是线上在用的**。
+
+> **建表方式说明**：Cloudflare 控制台在这次操作中渲染异常（OAuth 授权页与 API Token 页都是空白），
+> D1 控制台没法粘贴 120 KB 初始化脚本。临时写了一个 `POST /api/setup`（令牌保护、只允许建表语句、
+> 幂等写入）由函数代跑初始化，**用完已删除**（提交 `5c106835`），线上现为 404。
+
+**还没做**：后台增删改接口、后台界面、导入导出、图片上传（M3-2 / M3-3 / M3-4）。
 
 ---
 
@@ -161,10 +181,11 @@
 
 | 选项 | 花钱 | 你要做什么 | 安全性 |
 |---|---|---|---|
-| **A. 自建登录**（推荐） | 0 元 | 无 | 单人/小队够用：密码哈希 + 签名 Cookie + 失败限速 + 服务端校验 |
+| **A. 自建登录**（✅ 已采用） | 0 元 | 无 | 单人/小队够用：密码哈希 + 签名 Cookie + 失败限速 + 服务端校验 |
 | B. 等以后绑卡再用 Cloudflare Access | 0 元（但要卡） | 提供一张卡 | 更省事，邮箱验证码登录 |
 
-选 A 我就能立刻开工；选 B 就先停在这一步，等你有卡。
+> **2026-12-13 02:20 定案**：走 **A**，`/api/admin/login` 已上线可用。将来若绑卡，可无痛换成 Access，
+> 因为服务端只认「有没有合法会话」，换的是门票、不是门。
 
 ---
 
