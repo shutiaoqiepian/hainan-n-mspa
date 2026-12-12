@@ -48,9 +48,9 @@ jobs:
     # 加上依赖安装和校验，留 50 分钟余量。试点轮只需几分钟。
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 

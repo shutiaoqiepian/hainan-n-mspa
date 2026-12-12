@@ -608,6 +608,8 @@ def quantize_section(cube, lats, lons, origin_lat, origin_lon, az, orog):
     for dist in SAMPLE_KM:
         lat, lon = destination(origin_lat, origin_lon, az, dist) if dist > 0 else (origin_lat, origin_lon)
         terrain, _ = bilinear(orog, lats, lons, lat, lon)
+        # 地形先取整一次：写出去的 terrainM 和判断 below 用的是同一个数
+        terrain_i = int(round(terrain))
         levels = []
         for lv in LEVELS_HPA:
             def q(var):
@@ -622,9 +624,18 @@ def quantize_section(cube, lats, lons, origin_lat, origin_lon, az, orog):
             v = q("VGRD")
             w = q("VVEL")
             cf = q("TCDC")
-            below = hgt <= terrain + 5.0       # 地形以下（或贴着地面）→ 必须遮罩，不能画成晴空
+            hgt_i = int(round(hgt)) if math.isfinite(hgt) else None
+            # 地形以下（或贴着地面）→ 必须遮罩，不能画成晴空。
+            # ★ 2026-12-12 修 bug：原来这里是 `below = hgt <= terrain + 5.0`（未取整浮点）
+            #   配 `int(round(hgt))`（取整后写出），而 verify_cross.py 又拿两个取整值
+            #   重判 `hgt <= terrainM + 5` —— 同一个判据两套算法，取整会让 <= 翻转。
+            #   实测当前缓存 12960 个层条目里有 1 个落在 hgt-terrain ∈ [4,6] 的危险带
+            #   （hn-hk-xihai 1000hPa diff=4），每轮大约踩到一次，碰上就校验失败
+            #   （2026-12-08 #112 等多次 CI 红就是这么来的）。
+            #   现在 below 直接用「要写出去的那两个整数」判，两处永远一致。
+            below = hgt_i is not None and hgt_i <= terrain_i + 5
             levels.append([
-                int(round(hgt)) if math.isfinite(hgt) else None,
+                hgt_i,
                 round(t - 273.15, 1) if math.isfinite(t) else None,
                 int(round(rh)) if math.isfinite(rh) else None,
                 int(round(clw * 1e6)) if math.isfinite(clw) else None,
@@ -649,7 +660,7 @@ def quantize_section(cube, lats, lons, origin_lat, origin_lon, az, orog):
         for row in levels:
             row.append(prate)
         samples.append(dict(d=dist, lat=round(lat, 4), lon=round(lon, 4),
-                            terrainM=int(round(terrain)), levels=levels))
+                            terrainM=terrain_i, levels=levels))
     return dict(az=az, samples=samples)
 
 
