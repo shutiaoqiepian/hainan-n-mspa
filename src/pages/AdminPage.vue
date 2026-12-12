@@ -55,9 +55,19 @@ const password = ref('')
 const loggingIn = ref(false)
 const loginError = ref('')
 
-const tab = ref<'photos' | 'photographers'>('photos')
+const tab = ref<'photos' | 'photographers' | 'review'>('photos')
 const photos = ref<AdminPhoto[]>([])
 const photographers = ref<AdminPhotographer[]>([])
+interface AdminSubmission {
+  id: string
+  name: string
+  member_group: string
+  titles: string
+  bio: string
+  status: string
+  submitted_at: string
+}
+const submissions = ref<AdminSubmission[]>([])
 const loading = ref(false)
 const query = ref('')
 const status = ref('')
@@ -217,12 +227,14 @@ async function loadAll(): Promise<void> {
   loading.value = true
   status.value = ''
   try {
-    const [photoRes, memberRes] = await Promise.all([
+    const [photoRes, memberRes, subRes] = await Promise.all([
       api<{ items: AdminPhoto[] }>('/admin/photos'),
-      api<{ items: AdminPhotographer[] }>('/admin/photographers')
+      api<{ items: AdminPhotographer[] }>('/admin/photographers'),
+      api<{ items: AdminSubmission[] }>('/admin/submissions?status=pending')
     ])
     photos.value = photoRes.items
     photographers.value = memberRes.items
+    submissions.value = subRes.items
     const next: Record<string, PhotoDraft> = {}
     for (const photo of photoRes.items) next[photo.id] = toDraft(photo)
     drafts.value = next
@@ -302,6 +314,33 @@ async function togglePublished(photo: AdminPhoto): Promise<void> {
 }
 
 const memberDrafts = ref<Record<string, { name: string; group: string; titles: string; bio: string }>>({})
+
+/* ---------- 审核成员提交 ---------- */
+async function review(id: string, action: 'approve' | 'reject'): Promise<void> {
+  let note = ''
+  if (action === 'reject') {
+    const input = window.prompt('驳回原因（会记在记录里，可留空）：', '')
+    if (input === null) return
+    note = input
+  }
+  savingId.value = id
+  status.value = ''
+  try {
+    const res = await api<{ status: string; photographerId?: string; updated?: boolean }>(
+      '/admin/submissions/' + encodeURIComponent(id),
+      { method: 'POST', body: JSON.stringify({ action, note }) }
+    )
+    status.value =
+      action === 'approve'
+        ? `已通过：${res.updated ? '更新了已有成员资料' : '新建了一位成员'}（${res.photographerId}）`
+        : '已驳回'
+    await loadAll()
+  } catch (e) {
+    status.value = e instanceof Error ? e.message : '操作失败'
+  } finally {
+    savingId.value = ''
+  }
+}
 /* ---------- 改密码 ---------- */
 const pwOpen = ref(false)
 const pwCurrent = ref('')
@@ -430,6 +469,9 @@ onMounted(async () => {
             <button class="adm-tab" :class="{ on: tab === 'photos' }" @click="tab = 'photos'">作品 {{ photos.length }}</button>
             <button class="adm-tab" :class="{ on: tab === 'photographers' }" @click="tab = 'photographers'">
               摄影师 {{ photographers.length }}
+            </button>
+            <button class="adm-tab" :class="{ on: tab === 'review' }" @click="tab = 'review'">
+              待审核 {{ submissions.length }}
             </button>
           </div>
           <div class="adm-user">
@@ -590,6 +632,37 @@ onMounted(async () => {
                 <button class="adm-btn primary" :disabled="savingId === m.id" @click="saveMember(m.id)">
                   {{ savingId === m.id ? '保存中…' : '保存' }}
                 </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <template v-if="tab === 'review' && !loading">
+          <p v-if="!submissions.length" class="adm-note">暂时没有待审核的提交。</p>
+          <div v-for="s in submissions" :key="s.id" class="adm-card">
+            <div class="adm-fields">
+              <div class="adm-field">
+                <span>名字</span>
+                <b>{{ s.name }}</b>
+              </div>
+              <div class="adm-field">
+                <span>分组</span>
+                <b>{{ s.member_group === 'core' ? '小组成员' : '交流群成员' }}</b>
+              </div>
+              <div class="adm-field wide">
+                <span>头衔</span>
+                <b>{{ parseTitles(s.titles) || '（无）' }}</b>
+              </div>
+              <div class="adm-field wide">
+                <span>简介</span>
+                <b>{{ s.bio || '（无）' }}</b>
+              </div>
+            </div>
+            <div class="adm-actions">
+              <span class="adm-file">{{ s.id }} · {{ s.submitted_at.slice(0, 16).replace('T', ' ') }}</span>
+              <div class="adm-btns">
+                <button class="adm-btn primary" :disabled="savingId === s.id" @click="review(s.id, 'approve')">通过</button>
+                <button class="adm-btn" :disabled="savingId === s.id" @click="review(s.id, 'reject')">驳回</button>
               </div>
             </div>
           </div>

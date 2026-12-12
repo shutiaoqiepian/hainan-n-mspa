@@ -490,6 +490,13 @@
   color: var(--link);
 }
 
+/* 页头右侧两个按钮（自助填写 + 管理员入口）并排 */
+.member-head-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .me-panel {
   max-width: 520px;
   /* 760px 装不下「名单 + 名字 + 分组 + 头衔 + 按钮」，勾完人还得往下滚才看得到生成按钮 */

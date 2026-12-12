@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import MemberCard from '@/components/members/MemberCard.vue'
 import NameCardModal from '@/components/members/NameCardModal.vue'
+import MemberSubmitModal from '@/components/members/MemberSubmitModal.vue'
 import type { Member } from '@/data/members'
 import { membersRef, photosRef, refreshContent } from '@/services/liveContent'
 
@@ -13,6 +14,8 @@ const cardMember = ref<Member | null>(null)
  * 这个检查对普通访客就是一次 401，什么也不显示；登录过的人才看得到入口。
  */
 const isAdmin = ref(false)
+/** 成员自助填写资料（2026-12-13：替代原来的「生成代码」弹窗，走后台审核） */
+const submitOpen = ref(false)
 
 /** 分组：group 为 community 的进交流群网格，其余都进小组成员网格（同旧版） */
 const coreMembers = computed(() => membersRef.value.filter((m) => m.group !== 'community'))
@@ -77,7 +80,10 @@ onBeforeUnmount(() => {
       <p class="eyebrow">Members</p>
       <div class="page-head-row">
         <h1 class="silver">成员</h1>
-        <a v-if="isAdmin" class="me-trigger" href="/admin">去后台改成员资料</a>
+        <div class="member-head-actions">
+          <button type="button" class="me-trigger" @click="submitOpen = true">填写 / 更新我的资料</button>
+          <a v-if="isAdmin" class="me-trigger" href="/admin">去后台审核</a>
+        </div>
       </div>
       <p>小组成员与交流群成员。排名不分先后，每一位都在按下快门。</p>
       <div class="member-stats reveal">
@@ -142,8 +148,9 @@ onBeforeUnmount(() => {
     </div>
   </section>
 
+  <!-- 成员自助填写资料（提交后进后台审核队列） -->
+  <MemberSubmitModal :open="submitOpen" @close="submitOpen = false" />
+
   <!-- 名片预览 -->
   <NameCardModal :member="cardMember" @close="closeModals" />
-
-  <!-- 成员资料：修改已有 / 添加新成员 -->
 </template>

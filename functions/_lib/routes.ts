@@ -26,6 +26,7 @@ export const API_ROUTES: ApiRoute[] = [
   { path: '/api/health', methods: ['GET'], module: 'functions/api/health.ts', auth: 'none', note: '体检：Functions 是否在跑、D1 是否绑定' },
   { path: '/api/photos', methods: ['GET'], module: 'functions/api/photos.ts', auth: 'none', note: '公开作品列表（只给已上架）' },
   { path: '/api/photographers', methods: ['GET'], module: 'functions/api/photographers.ts', auth: 'none', note: '公开摄影师名录' },
+  { path: '/api/member-submissions', methods: ['POST'], module: 'functions/api/member-submissions.ts', auth: 'none', note: '成员自助提交资料（进审核队列，蜜罐+限速）' },
   { path: '/api/admin/login', methods: ['POST'], module: 'functions/api/admin/login.ts', auth: 'none', note: '登录，发签名 Cookie' },
   { path: '/api/admin/logout', methods: ['POST'], module: 'functions/api/admin/logout.ts', auth: 'none', note: '退出，清 Cookie' },
   { path: '/api/admin/session', methods: ['GET'], module: 'functions/api/admin/session.ts', auth: 'admin', note: '当前登录的是谁' },
@@ -36,4 +37,8 @@ export const API_ROUTES: ApiRoute[] = [
   { path: '/api/admin/export', methods: ['GET'], module: 'functions/api/admin/export.ts', auth: 'admin', note: '导出全部内容（不含密码）' },
   { path: '/api/admin/import', methods: ['POST'], module: 'functions/api/admin/import.ts', auth: 'admin', note: '导入（默认预演；replace 需 owner + confirm）' },
   { path: '/api/admin/password', methods: ['POST'], module: 'functions/api/admin/password.ts', auth: 'admin', note: '改自己的密码（要验当前密码）' }
+  ,
+  { path: '/api/admin/submissions', methods: ['GET'], module: 'functions/api/admin/submissions.ts', auth: 'admin', note: '成员提交的审核队列' },
+  { path: '/api/admin/submissions/:id', methods: ['POST'], module: 'functions/api/admin/submissions/[id].ts', auth: 'admin', note: '通过 / 驳回一条成员提交' },
+  { path: '/api/admin/migrate', methods: ['GET', 'POST'], module: 'functions/api/admin/migrate.ts', auth: 'owner', note: '执行内置数据库迁移（SQL 写死在代码里）' }
 ]
