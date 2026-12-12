@@ -280,11 +280,11 @@
     linear-gradient(90deg,
       var(--bg) 0,
       var(--bg) var(--v0, 0px),
-      color-mix(in srgb, var(--bg) 96%, transparent) var(--v1, 0px),
-      color-mix(in srgb, var(--bg) 90%, transparent) var(--v2, 0px),
-      color-mix(in srgb, var(--bg) 68%, transparent) var(--v3, 0px),
-      color-mix(in srgb, var(--bg) 30%, transparent) var(--v4, 0px),
-      transparent var(--v5, 0px)),
+      color-mix(in srgb, var(--bg) var(--va1, 96%), transparent) var(--v1, 0px),
+      color-mix(in srgb, var(--bg) var(--va2, 90%), transparent) var(--v2, 0px),
+      color-mix(in srgb, var(--bg) var(--va3, 68%), transparent) var(--v3, 0px),
+      color-mix(in srgb, var(--bg) var(--va4, 30%), transparent) var(--v4, 0px),
+      var(--hb-fade, transparent) var(--v5, 0px)),
     linear-gradient(180deg, transparent calc(100% - 60px), var(--bg) 100%);
 }
 
@@ -306,12 +306,45 @@
      45% 是文字右缘。匀速淡出的话，白主题下标题尾部实测只有 1.8:1（要 4.5:1），
      所以 45% 处仍留 68%，真正的打开放在 45%→52% 这一段。 */
   .hero.hero--bands {
-    --v0: 30%;
-    --v1: 36%;
-    --v2: 40%;
-    --v3: 45%;
-    --v4: 48%;
-    --v5: 52%;
+    /* 图带从 34% 开始，纯色一直挡到 36%（多 2% 是给旋转后的斜边留余量），
+       否则那条斜切的「照片左边缘」会在浅色主题上露成一条直线。 */
+    --v0: 36%;
+    --v1: 40%;
+    --v2: 43%;
+    --v3: 46%;
+    --v4: 49%;
+    --v5: 53%;
+  }
+
+  /* 浅色主题的照片在纸白上更「跳」，同一位置要比深色主题多留一点底色，
+     否则标题尾部会压到半透明的照片上。 */
+  [data-theme="light"] .hero.hero--bands {
+    /* 纸白主题上，7% 的照片就足以把标题后面弄成一块「洗淡的脏白」。
+       所以纯色一直挡到 45.5%（标题右缘 45%），从 46% 之后才开始放照片。
+       深色/灰色主题保留 30% 左右的照片透出，当做层次感。 */
+    --v0: 45.5%;
+    --v1: 47.5%;
+    --v2: 49%;
+    --v3: 51%;
+    --v4: 53%;
+    --v5: 57%;
+    --va1: 99%;
+    --va2: 96%;
+    --va3: 88%;
+    --va4: 40%;
+  }
+
+  [data-theme="gray"] .hero.hero--bands {
+    --v0: 37%;
+    --v1: 41%;
+    --v2: 44%;
+    --v3: 47%;
+    --v4: 50%;
+    --v5: 54%;
+    --va1: 98%;
+    --va2: 96%;
+    --va3: 90%;
+    --va4: 42%;
   }
 
   /* 标题：第二行 10 个字要塞进 45% 那条栏。字距 -.01em 后每字占 .99em，
@@ -404,6 +437,12 @@
   filter: none;
 }
 
+/* 纸白主题：--silver-image 的收尾色 #6b747c 压在 #f3f4f5 上约 4.4:1，
+   大标题能过，但首屏主标题值得更稳一点。只改首页首屏这一处，不动全站 token。 */
+[data-theme="light"] .hero.hero--bands h1.silver {
+  background-image: linear-gradient(180deg, #111418 0%, #303840 58%, #59626a 100%);
+}
+
 /* 窄屏也保住「银色渐变」这件招牌：responsive.css 在手机上把 .hero h1.silver
    改成纯白 + 深色投影（那是给照片底写的）。纯色底上，白主题会变成白底白字。 */
 .hero.hero--bands h1.silver {
@@ -412,4 +451,215 @@
   background-clip: text;
   color: transparent;
   text-shadow: none;
+}
+
+/* ============================================================
+   2026-12-13 · 首页 2.0：电影感首屏
+   ------------------------------------------------------------
+   只做四件事，全部挂在 .hero--bands 里，404 页不受影响：
+     1) 用首页作用域的背景光代替「纯色一块」——极低透明度的冷光，
+        缓慢呼吸 18s，只改 opacity/transform，不做实时滤镜；
+     2) 入口分镜：眉题 250ms → 标题 450ms → 正文 650ms → 按钮 850ms，
+        图带 150ms 起淡入。每个元素只播一次，reduced-motion 直接落终态；
+     3) 三条图带做 0.88 / 1 / 0.84 的亮度层次 + 发丝内框，
+        视觉上像三层不同距离的底片，而不是一张平面拼贴；
+     4) 鼠标视差只写独立变量 --hb-px / --hb-py，由 .hb-band 消费，
+        不碰 .hb-stack 的旋转，也不碰 .hb-track 的循环动画。
+   ============================================================ */
+
+.hero.hero--bands {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  /* 背景光：黑主题是冷青，灰/白主题会自动退成很淡的中性色（tokens 里 accent 会换） */
+  background:
+    radial-gradient(1100px 760px at 72% 4%, color-mix(in srgb, var(--accent-a) 9%, transparent), transparent 62%),
+    radial-gradient(900px 640px at 6% 94%, color-mix(in srgb, var(--accent-b) 6%, transparent), transparent 66%),
+    var(--bg);
+  /* 渐变到透明时用「同色 0%」而不是 transparent 关键字：
+     后者在浅色主题会带一层灰边（透明黑），和纸白对不上。 */
+  --hb-fade: color-mix(in srgb, var(--bg) 0%, transparent);
+}
+
+.hero.hero--bands::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 54% at 74% 18%, color-mix(in srgb, var(--accent-a) 12%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 14% 84%, color-mix(in srgb, var(--accent-b) 8%, transparent), transparent 72%);
+  opacity: 0.45;
+  animation: heroBreath 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroBreath {
+  from { opacity: 0.32; transform: scale(1); }
+  to   { opacity: 0.62; transform: scale(1.035); }
+}
+
+/* ---------- 入场分镜 ---------- */
+
+.hero.hero--bands .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both 0.25s;
+}
+
+.hero.hero--bands .eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  flex: none;
+  background: var(--line-strong);
+}
+
+.hero.hero--bands h1 {
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.45s;
+}
+
+.hero.hero--bands p.lead {
+  letter-spacing: 0.01em;
+  animation: heroIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both 0.65s;
+}
+
+.hero.hero--bands .hero-actions {
+  animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both 0.85s;
+}
+
+.hero.hero--bands .hero-bands {
+  animation: heroBandsIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) both 0.15s;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes heroBandsIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(1.012); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 图带：层次 / 发丝内框 / 视差 ---------- */
+
+.hero.hero--bands .hb-band {
+  /* 只消费独立变量；旋转在 .hb-stack、循环在 .hb-track，三者互不覆盖 */
+  transform: translate3d(
+    calc(var(--hb-px, 0px) * var(--hb-k, 1)),
+    calc(var(--hb-py, 0px) * var(--hb-k, 1)),
+    0
+  );
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* 近处位移多、远处位移少：三层底片的空间关系 */
+.hero.hero--bands .hb-band:nth-child(1) { --hb-k: 0.55; opacity: 0.88; }
+.hero.hero--bands .hb-band:nth-child(2) { --hb-k: 1;    opacity: 1; }
+.hero.hero--bands .hb-band:nth-child(3) { --hb-k: 0.78; opacity: 0.84; }
+
+/* 拖动鼠标时不要 0.62s 的追赶缓动，松手后才有平滑归位 */
+.hero.hero--bands.is-pointer .hb-band { transition: none; }
+
+.hero.hero--bands .hb-fig {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+/* ---------- 边缘融合 ---------- */
+
+.hero.hero--bands .hero-edge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--bg) 0, var(--hb-fade) clamp(56px, 9vh, 112px)),
+    linear-gradient(0deg, var(--bg) 0, var(--hb-fade) clamp(56px, 9vh, 112px)),
+    linear-gradient(270deg, var(--bg) 0, var(--hb-fade) min(9vw, 132px));
+}
+
+/* ---------- 首屏滚动提示 ---------- */
+
+.hero.hero--bands .hero-meta {
+  position: absolute;
+  left: var(--hb-gutter);
+  bottom: 30px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.34em;
+  animation: heroMetaIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 1.15s;
+}
+
+.hero.hero--bands .hero-meta-line {
+  position: relative;
+  width: 44px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.hero.hero--bands .hero-meta-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-a);
+  opacity: 0.75;
+}
+
+.hero.hero--bands .hero-meta-label { line-height: 1; }
+
+@keyframes heroMetaIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 首屏 2.0 的响应式收尾 ---------- */
+
+@media (min-width: 1001px) {
+  /* 图带从 34% 起：文字右缘 45%，中间留 11% 的渐变过渡，
+     比例更接近「左 4 / 右 6」的杂志跨页。 */
+  .hero.hero--bands .hero-bands { left: 34%; }
+}
+
+@media (max-width: 1000px) {
+  .hero.hero--bands { min-height: 0; }
+  .hero.hero--bands .hero-meta { display: none; }
+  .hero.hero--bands .hero-edge { display: none; }
+  .hero.hero--bands .hero-bands { animation-name: none; }
+  .hero.hero--bands h1 { font-weight: 600; }
+}
+
+/* 360/375 这类窄屏：眉题前面那根 36px 短线会把整行挤到第二行，
+   读起来像断句。手机上把线收短、字距收一点，保住「一根线 + 一行字」。 */
+@media (max-width: 430px) {
+  .hero.hero--bands .eyebrow { gap: 10px; letter-spacing: 0.28em; }
+  .hero.hero--bands .eyebrow::before { width: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero--bands::before,
+  .hero.hero--bands .eyebrow,
+  .hero.hero--bands h1,
+  .hero.hero--bands p.lead,
+  .hero.hero--bands .hero-actions,
+  .hero.hero--bands .hero-bands,
+  .hero.hero--bands .hero-meta {
+    animation: none;
+  }
+  .hero.hero--bands .hb-band {
+    transform: none;
+    transition: none;
+  }
 }

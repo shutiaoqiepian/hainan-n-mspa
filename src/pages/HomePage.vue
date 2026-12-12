@@ -84,6 +84,7 @@ const picks = computed(() => photosRef.value.filter((p) => p.c !== '').slice(0, 
 /* ---------- 首屏图带：构建 ---------- */
 
 const stackEl = ref<HTMLElement | null>(null)
+const heroEl = ref<HTMLElement | null>(null)
 
 /** 一张图。宽高比决定裁切比例：横图裁 3:2、竖图裁 3:4（保留的画幅最差 0.694）。 */
 function makeFigure(p: BandPhoto): HTMLElement {
@@ -223,25 +224,87 @@ function onResize(): void {
   }, 220)
 }
 
+/* ---------- 首屏鼠标视差（桌面端、极轻微） ----------
+   只写 --hb-px / --hb-py 两个独立变量，图带的旋转（.hb-stack）和
+   循环动画（.hb-track）都不动 —— 真正吃位移的是 .hb-band 自己的 transform。
+   触屏 / reduced-motion / 性能模式一律不启用。 */
+let parallaxRaf = 0
+let parallaxX = 0
+let parallaxY = 0
+let parallaxReady = false
+
+function paintParallax(): void {
+  parallaxRaf = 0
+  const stack = stackEl.value
+  if (!stack) return
+  stack.style.setProperty('--hb-px', parallaxX.toFixed(2) + 'px')
+  stack.style.setProperty('--hb-py', parallaxY.toFixed(2) + 'px')
+}
+
+function scheduleParallax(): void {
+  if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(paintParallax)
+}
+
+function onHeroPointerMove(event: PointerEvent): void {
+  if (!parallaxReady || !heroEl.value) return
+  if (document.documentElement.getAttribute('data-perf') === 'on') return
+  const rect = heroEl.value.getBoundingClientRect()
+  if (!rect.width || !rect.height) return
+  const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1))
+  const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1))
+  /* 4~10px 的幅度：三条带子系数不同（CSS 里 --hb-k），近处多、远处少。 */
+  parallaxX = -nx * 8
+  parallaxY = -ny * 5
+  heroEl.value.classList.add('is-pointer')
+  scheduleParallax()
+}
+
+function onHeroPointerLeave(): void {
+  if (!parallaxReady) return
+  parallaxX = 0
+  parallaxY = 0
+  heroEl.value?.classList.remove('is-pointer')
+  scheduleParallax()
+}
+
+function initParallax(): void {
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+  parallaxReady = fine.matches && !calm.matches
+  if (!parallaxReady) {
+    parallaxX = 0
+    parallaxY = 0
+    paintParallax()
+  }
+}
+
 onMounted(() => {
   /* M3-2：先显示打包时的快照，再去问接口要最新作品 */
   void refreshContent()
   lastWidth = stackEl.value?.parentElement?.clientWidth ?? 0
   buildBands()
+  initParallax()
   window.addEventListener('resize', onResize)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
   window.clearTimeout(resizeTimer)
+  if (parallaxRaf) window.cancelAnimationFrame(parallaxRaf)
 })
 </script>
 
 <template>
+  <div class="home-page">
   <!-- ===== 首屏 ===== -->
   <!-- hero--bands 是这一版首屏的修饰类。基础 .hero / .hero-body 还留给 404 页，
        两边的样式互不影响（见 hero.css 里 .hero.hero--bands 那一段）。 -->
-  <section class="hero hero--bands">
+  <section
+    ref="heroEl"
+    class="hero hero--bands"
+    @pointermove="onHeroPointerMove"
+    @pointerleave="onHeroPointerLeave"
+  >
     <!-- 图带：三层里的最底层 z-index:0。aria-hidden —— 纯装饰，
          读屏软件不念，也不可点（pointer-events:none）。 -->
     <div class="hero-bands" aria-hidden="true">
@@ -250,6 +313,8 @@ onBeforeUnmount(() => {
 
     <!-- 渐变盖板 z-index:1：把左半边的照片按主题底色挡死，再斜着淡出 -->
     <div class="hero-veil" aria-hidden="true"></div>
+    <!-- 上/下/右三边的软融合：不让照片墙在首屏边缘切出硬矩形 -->
+    <div class="hero-edge" aria-hidden="true"></div>
 
     <div class="wrap hero-body">
       <div class="hero-copy">
@@ -265,6 +330,12 @@ onBeforeUnmount(() => {
           <a class="btn btn-ghost" href="join.html">加入我们</a>
         </div>
       </div>
+    </div>
+
+    <!-- 展览开场式的滚动提示：纯装饰，读屏不念 -->
+    <div class="hero-meta" aria-hidden="true">
+      <span class="hero-meta-line"></span>
+      <span class="hero-meta-label">SCROLL</span>
     </div>
   </section>
 
@@ -333,12 +404,14 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- ===== 精选作品 ===== -->
-  <section class="section" style="padding-top:0">
+  <section class="section home-section--works" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Selected Works</p>
-        <h2 class="silver">部分成员作品</h2>
-        <p>更多作品在作品集里。</p>
+      <div class="section-head home-works-head reveal">
+        <div>
+          <p class="eyebrow">Selected Works</p>
+          <h2 class="silver">部分成员作品</h2>
+        </div>
+        <p class="home-works-note">更多作品在作品集里。</p>
       </div>
 
       <div id="home-wall" class="wall">
@@ -355,10 +428,10 @@ onBeforeUnmount(() => {
        原来这里只有一块「霞光预报」和一块「加入我们」，都是全宽玻璃卡片；
        成员/社群只在导航里，首页完全没有入口。改成两张等高的入口卡并排，
        左边预报、右边成员，下面再接「加入我们」的 CTA 条。 -->
-  <section class="section" style="padding-top:0">
+  <section class="section home-section--links" style="padding-top:0">
     <div class="wrap">
       <div class="home-entries">
-        <article class="home-entry glass reveal">
+        <article class="home-entry home-entry--forecast glass reveal">
           <p class="eyebrow">Sunset Forecast</p>
           <h2 class="silver">这两天，哪里值得跑一趟</h2>
           <p class="home-entry-p">
@@ -368,7 +441,7 @@ onBeforeUnmount(() => {
           <a class="btn btn-primary home-entry-btn" href="forecast.html">查看霞光预报</a>
         </article>
 
-        <article class="home-entry glass reveal" data-delay="90">
+        <article class="home-entry home-entry--members glass reveal" data-delay="90">
           <p class="eyebrow">Members &amp; Community</p>
           <h2 class="silver">谁在拍这座岛</h2>
           <p class="home-entry-p">
@@ -389,4 +462,5 @@ onBeforeUnmount(() => {
       </div>
     </div>
   </section>
+  </div>
 </template>
