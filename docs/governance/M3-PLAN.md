@@ -142,6 +142,19 @@
 > 删掉的那个弹窗是「生成代码让管理员手工粘进 `members.ts`」的过渡方案。现在有后台了，
 > 留着它只会让人以为「改完就生效」，实际不会 —— 这种「看起来能用其实没用」的东西必须删。
 
+### 0.8 成员自助提交 + 后台审核（2026-12-13 03:40，已上线）
+
+| 部分 | 做法 | 实测 |
+|---|---|---|
+| 数据库 | 迁移 `0002-member-submissions`：新表 `member_submissions`（状态 pending/approved/rejected）+ `schema_migrations` | `POST /api/admin/migrate` 执行 4 条语句，成功 |
+| 公开提交 | `POST /api/member-submissions`：蜜罐 `website` + 每 IP 每小时 3 条 + 字段长度上限（名字 1–20、头衔 ≤6 条、简介 ≤200） | 201，进 pending |
+| 审核 | `GET /api/admin/submissions?status=pending`、`POST /api/admin/submissions/:id`（approve / reject） | 通过后新建 `m-0001`，成员数 19→20；清理后回到 19 |
+| 前台 | 成员页「填写 / 更新我的资料」弹窗（名字 / 分组 / 头衔逐条 / 简介） | 构建通过 |
+| 后台 | 「待审核 N」标签页，逐条显示并可通过 / 驳回（驳回可写原因） | 同上 |
+
+> **通过时的合并规则**：同名摄影师存在 → 更新他的分组/头衔/简介；不存在 → 新建一位。
+> 所以这个入口同时能完成"新人加入"和"老人改头衔"两件事。
+
 ---
 
 ## 1. 要开的东西（就三样）
