@@ -1,0 +1,1761 @@
+{
+ "version": 1,
+ "date": "2026-12-14",
+ "cycle": "2026-12-13T00:00:00Z",
+ "generatedAt": "2026-12-14T03:34:25Z",
+ "note": "每层 qMax = 所有采样点 × 所有方位上的最大凝结水（CLWMR+ICMR，mg/kg）；cloudTopKm = 有云层（≥1 mg/kg）中最高一层的海拔。缺测=null，不当 0。用于与卫星云顶高度（tools/obs/sample-cth.mjs）逐日比对。",
+ "spots": [
+  {
+   "spot": "hk-xihai",
+   "name": "海口西海岸观海台",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 94,
+       "qMaxMgKg": 2
+      },
+      {
+       "hPa": 925,
+       "hgtM": 776,
+       "qMaxMgKg": 283
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1505,
+       "qMaxMgKg": 374
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3143,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4405,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5858,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7574,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9668,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12413,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 95,
+       "qMaxMgKg": 6
+      },
+      {
+       "hPa": 925,
+       "hgtM": 777,
+       "qMaxMgKg": 209
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1507,
+       "qMaxMgKg": 357
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3144,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4407,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5861,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7578,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9672,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12417,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 97,
+       "qMaxMgKg": 1
+      },
+      {
+       "hPa": 925,
+       "hgtM": 779,
+       "qMaxMgKg": 183
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1509,
+       "qMaxMgKg": 379
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3147,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4410,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5865,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7581,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9675,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12421,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 102,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 784,
+       "qMaxMgKg": 143
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1514,
+       "qMaxMgKg": 548
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3152,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4415,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5869,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7585,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9679,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12426,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    }
+   ]
+  },
+  {
+   "spot": "cm-yingbin",
+   "name": "澄迈盈滨半岛",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 93,
+       "qMaxMgKg": 1
+      },
+      {
+       "hPa": 925,
+       "hgtM": 776,
+       "qMaxMgKg": 204
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1505,
+       "qMaxMgKg": 421
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3143,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4405,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5858,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7574,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9669,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12413,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 94,
+       "qMaxMgKg": 3
+      },
+      {
+       "hPa": 925,
+       "hgtM": 776,
+       "qMaxMgKg": 216
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1506,
+       "qMaxMgKg": 435
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3144,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4407,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5861,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7578,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9673,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12418,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 96,
+       "qMaxMgKg": 1
+      },
+      {
+       "hPa": 925,
+       "hgtM": 779,
+       "qMaxMgKg": 198
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1509,
+       "qMaxMgKg": 343
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3147,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4410,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5865,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7582,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9676,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12422,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 102,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 784,
+       "qMaxMgKg": 64
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1513,
+       "qMaxMgKg": 405
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3152,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4415,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5869,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7586,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9680,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12427,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    }
+   ]
+  },
+  {
+   "spot": "lg-jiao",
+   "name": "临高角",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 93,
+       "qMaxMgKg": 6
+      },
+      {
+       "hPa": 925,
+       "hgtM": 774,
+       "qMaxMgKg": 248
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1504,
+       "qMaxMgKg": 187
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3142,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4405,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5858,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7573,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9667,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12412,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 93,
+       "qMaxMgKg": 5
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 175
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1505,
+       "qMaxMgKg": 109
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3144,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4407,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5861,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7577,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9671,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12415,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 96,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 778,
+       "qMaxMgKg": 64
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1508,
+       "qMaxMgKg": 217
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3147,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4410,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5864,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7580,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9674,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12421,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 101,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 782,
+       "qMaxMgKg": 59
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1512,
+       "qMaxMgKg": 305
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3151,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4414,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5868,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7584,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9678,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12425,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    }
+   ]
+  },
+  {
+   "spot": "cj-qizhiwan",
+   "name": "昌江棋子湾",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 91,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 773,
+       "qMaxMgKg": 255
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1503,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3144,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4407,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5860,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7576,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9673,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12418,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 91,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 773,
+       "qMaxMgKg": 106
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1504,
+       "qMaxMgKg": 4
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3145,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4408,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5863,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7580,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9677,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12423,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 93,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 74
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1506,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3148,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4412,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5866,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7584,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9681,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12428,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 97,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 779,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1511,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3153,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4416,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5870,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7588,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9685,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12433,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": null
+    }
+   ]
+  },
+  {
+   "spot": "df-yulinzhou",
+   "name": "东方鱼鳞洲",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 91,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 773,
+       "qMaxMgKg": 203
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1504,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3145,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4408,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5862,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7579,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9677,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12423,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 90,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 773,
+       "qMaxMgKg": 210
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1504,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3146,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4409,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5864,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7583,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9681,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12427,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 92,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 36
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1507,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3149,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4413,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5868,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7587,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9685,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12433,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 97,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 779,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1511,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3153,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4417,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5872,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7591,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9689,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12438,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": null
+    }
+   ]
+  },
+  {
+   "spot": "ld-longmuwan",
+   "name": "乐东龙沐湾",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 90,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 773,
+       "qMaxMgKg": 210
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1505,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3147,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4411,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5865,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7585,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9685,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12434,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 90,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 773,
+       "qMaxMgKg": 208
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1505,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3148,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4412,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5867,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7588,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9689,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12438,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 92,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 80
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1508,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3151,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4415,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5870,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7592,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9694,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12443,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 97,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 780,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1513,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3155,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4419,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5874,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7596,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9698,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12449,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": null
+    }
+   ]
+  },
+  {
+   "spot": "sy-tianya",
+   "name": "三亚天涯海角",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 91,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 178
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1507,
+       "qMaxMgKg": 1
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3149,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4413,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5867,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7588,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9691,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12440,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 91,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 217
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1507,
+       "qMaxMgKg": 2
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3150,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4414,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5868,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7591,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9695,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12444,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 94,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 778,
+       "qMaxMgKg": 17
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1510,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3152,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4417,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5872,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7595,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9700,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12449,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 99,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 782,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1514,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3156,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4420,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5876,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7600,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9704,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12455,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": null
+    }
+   ]
+  },
+  {
+   "spot": "wzs-main",
+   "name": "五指山主峰",
+   "cycle": "2026-12-13T00:00:00Z",
+   "times": [
+    {
+     "t": 0,
+     "utc": "2026-12-13T08:00:00Z",
+     "leadHours": 8,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 90,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 774,
+       "qMaxMgKg": 264
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1507,
+       "qMaxMgKg": 13
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3147,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4410,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5865,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7584,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9684,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12432,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 1,
+     "utc": "2026-12-13T09:00:00Z",
+     "leadHours": 9,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 90,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 775,
+       "qMaxMgKg": 192
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1508,
+       "qMaxMgKg": 1
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3148,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4412,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5867,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7587,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9688,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12436,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    },
+    {
+     "t": 2,
+     "utc": "2026-12-13T10:00:00Z",
+     "leadHours": 10,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 92,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 778,
+       "qMaxMgKg": 16
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1511,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3151,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4415,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5870,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7591,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9692,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12441,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 0.8
+    },
+    {
+     "t": 3,
+     "utc": "2026-12-13T11:00:00Z",
+     "leadHours": 11,
+     "levels": [
+      {
+       "hPa": 1000,
+       "hgtM": 97,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 925,
+       "hgtM": 783,
+       "qMaxMgKg": 3
+      },
+      {
+       "hPa": 850,
+       "hgtM": 1515,
+       "qMaxMgKg": 7
+      },
+      {
+       "hPa": 700,
+       "hgtM": 3155,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 600,
+       "hgtM": 4419,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 500,
+       "hgtM": 5874,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 400,
+       "hgtM": 7595,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 300,
+       "hgtM": 9696,
+       "qMaxMgKg": 0
+      },
+      {
+       "hPa": 200,
+       "hgtM": 12446,
+       "qMaxMgKg": 0
+      }
+     ],
+     "cloudTopKm": 1.5
+    }
+   ]
+  }
+ ]
+}
