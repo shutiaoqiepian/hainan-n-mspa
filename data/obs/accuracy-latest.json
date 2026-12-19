@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-18T17:45:58.290Z",
- "metarRows": 26571,
- "stations": 32,
- "snapshots": 1700,
+ "generatedAt": "2026-12-19T16:48:59.087Z",
+ "metarRows": 27097,
+ "stations": 33,
+ "snapshots": 1734,
  "obsSpots": 55,
  "days": [
   "2026-10-24",
@@ -53,22 +53,23 @@
   "2026-12-15",
   "2026-12-16",
   "2026-12-17",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-19"
  ],
  "grades": {
   "A": {
-   "samples": 1045,
-   "judged": 1045,
+   "samples": 1067,
+   "judged": 1067,
    "falseAlarm": 27,
-   "ok": 755,
-   "review": 263,
-   "falseAlarmRate": 2.6
+   "ok": 776,
+   "review": 264,
+   "falseAlarmRate": 2.5
   },
   "B": {
-   "samples": 257,
-   "judged": 257,
+   "samples": 262,
+   "judged": 262,
    "falseAlarm": 5,
-   "ok": 209,
+   "ok": 214,
    "review": 43,
    "falseAlarmRate": 1.9
   }
@@ -14393,6 +14394,303 @@
    "truth": "无云",
    "spot": "郑州机场观测点",
    "score": 6,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZBAA",
+   "obs": "17:00",
+   "truth": "无云",
+   "spot": "北京机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "B",
+   "station": "ZYCC",
+   "obs": "16:00",
+   "truth": "无云",
+   "spot": "长春净月潭",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZGHA",
+   "obs": "18:00",
+   "truth": "低云封挡 BKN 1100ft",
+   "spot": "长沙机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZUUU",
+   "obs": "18:00",
+   "truth": "无云",
+   "spot": "成都机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZUCK",
+   "obs": "18:00",
+   "truth": "低云封挡 OVC 700ft",
+   "spot": "重庆机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "B",
+   "station": "ZYTL",
+   "obs": "16:30",
+   "truth": "无云",
+   "spot": "大连星海广场",
+   "score": 47,
+   "level": "微烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSFZ",
+   "obs": "17:00",
+   "truth": "低云封挡 OVC 700ft",
+   "spot": "福州机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZGGG",
+   "obs": "18:00",
+   "truth": "低云封挡 OVC 1000ft",
+   "spot": "广州机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZUGY",
+   "obs": "18:00",
+   "truth": "低云封挡 OVC 1100ft",
+   "spot": "贵阳机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZJHK",
+   "obs": "18:00",
+   "truth": "低云封挡 OVC 500ft",
+   "spot": "海口机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSHC",
+   "obs": "17:00",
+   "truth": "低云封挡 OVC 400ft",
+   "spot": "杭州机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "B",
+   "station": "ZYHB",
+   "obs": "16:00",
+   "truth": "无云",
+   "spot": "哈尔滨冰雪大世界",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSOF",
+   "obs": "17:00",
+   "truth": "无云",
+   "spot": "合肥机场观测点",
+   "score": 2,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZGOW",
+   "obs": "18:00",
+   "truth": "有中高云 OVC 2000ft",
+   "spot": "揭阳机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "⚠ 待复核"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZLLL",
+   "obs": "18:00",
+   "truth": "无云",
+   "spot": "兰州机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSNJ",
+   "obs": "17:00",
+   "truth": "低云封挡 OVC 400ft",
+   "spot": "南京机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSQD",
+   "obs": "17:00",
+   "truth": "无云",
+   "spot": "青岛机场观测点",
+   "score": 12,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZJSY",
+   "obs": "18:00",
+   "truth": "低云封挡 BKN 1300ft",
+   "spot": "三亚机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSSS",
+   "obs": "17:00",
+   "truth": "低云封挡 BKN 1200ft",
+   "spot": "上海机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "B",
+   "station": "ZSPD",
+   "obs": "17:00",
+   "truth": "低云封挡 BKN 1300ft",
+   "spot": "陆家嘴",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZGSZ",
+   "obs": "18:00",
+   "truth": "低云封挡 OVC 800ft",
+   "spot": "深圳机场观测点",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "B",
+   "station": "ZGSZ",
+   "obs": "17:30",
+   "truth": "低云封挡 OVC 800ft",
+   "spot": "大澳",
+   "score": 0,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZBTJ",
+   "obs": "17:00",
+   "truth": "无云",
+   "spot": "天津机场观测点",
+   "score": 29,
+   "level": "微烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZHHH",
+   "obs": "18:00",
+   "truth": "无云",
+   "spot": "武汉机场观测点",
+   "score": 1,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZLXY",
+   "obs": "18:00",
+   "truth": "无云",
+   "spot": "西安机场观测点",
+   "score": 23,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZSAM",
+   "obs": "17:00",
+   "truth": "低云封挡 OVC 1500ft",
+   "spot": "厦门机场观测点",
+   "score": 1,
+   "level": "不烧",
+   "verdict": "✅ 合理"
+  },
+  {
+   "day": "2026-12-19",
+   "grade": "A",
+   "station": "ZHCC",
+   "obs": "17:00",
+   "truth": "无云",
+   "spot": "郑州机场观测点",
+   "score": 14,
    "level": "不烧",
    "verdict": "✅ 合理"
   }
