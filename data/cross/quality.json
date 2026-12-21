@@ -1,24 +1,24 @@
 {
- "generatedAt": "2026-12-20T20:16:18Z",
- "cycle": "2026-12-20T12:00:00Z",
+ "generatedAt": "2026-12-21T01:31:24Z",
+ "cycle": "2026-12-20T18:00:00Z",
  "downloads": [
   {
-   "fh": 20,
+   "fh": 14,
    "how": "filter",
    "fields": 82
   },
   {
-   "fh": 21,
+   "fh": 15,
    "how": "filter",
    "fields": 82
   },
   {
-   "fh": 22,
+   "fh": 16,
    "how": "filter",
    "fields": 82
   },
   {
-   "fh": 23,
+   "fh": 17,
    "how": "filter",
    "fields": 82
   }
@@ -27,163 +27,163 @@
   {
    "spot": "hk-xihai",
    "t": 0,
-   "lwpGm2": 66.1,
+   "lwpGm2": 0.0,
    "iwpGm2": 0.0
   },
   {
    "spot": "hk-xihai",
    "t": 1,
-   "lwpGm2": 64.0,
+   "lwpGm2": 0.0,
    "iwpGm2": 0.0
   },
   {
    "spot": "hk-xihai",
    "t": 2,
-   "lwpGm2": 56.9,
+   "lwpGm2": 4.1,
    "iwpGm2": 0.0
   },
   {
    "spot": "hk-xihai",
    "t": 3,
-   "lwpGm2": 84.3,
+   "lwpGm2": 9.8,
    "iwpGm2": 0.0
   },
   {
    "spot": "cm-yingbin",
    "t": 0,
-   "lwpGm2": 52.2,
+   "lwpGm2": 0.1,
    "iwpGm2": 0.0
   },
   {
    "spot": "cm-yingbin",
    "t": 1,
-   "lwpGm2": 44.6,
+   "lwpGm2": 0.0,
    "iwpGm2": 0.0
   },
   {
    "spot": "cm-yingbin",
    "t": 2,
-   "lwpGm2": 25.9,
+   "lwpGm2": 0.0,
    "iwpGm2": 0.0
   },
   {
    "spot": "cm-yingbin",
    "t": 3,
-   "lwpGm2": 47.5,
+   "lwpGm2": 1.5,
    "iwpGm2": 0.0
   },
   {
    "spot": "lg-jiao",
    "t": 0,
+   "lwpGm2": 1.5,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "lg-jiao",
+   "t": 1,
+   "lwpGm2": 1.4,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "lg-jiao",
+   "t": 2,
+   "lwpGm2": 4.0,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "lg-jiao",
+   "t": 3,
    "lwpGm2": 0.4,
    "iwpGm2": 0.0
   },
   {
-   "spot": "lg-jiao",
+   "spot": "cj-qizhiwan",
+   "t": 0,
+   "lwpGm2": 64.0,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "cj-qizhiwan",
    "t": 1,
+   "lwpGm2": 23.2,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "cj-qizhiwan",
+   "t": 2,
+   "lwpGm2": 22.2,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "cj-qizhiwan",
+   "t": 3,
+   "lwpGm2": 55.3,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "df-yulinzhou",
+   "t": 0,
+   "lwpGm2": 45.0,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "df-yulinzhou",
+   "t": 1,
+   "lwpGm2": 15.9,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "df-yulinzhou",
+   "t": 2,
+   "lwpGm2": 15.9,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "df-yulinzhou",
+   "t": 3,
+   "lwpGm2": 64.7,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "ld-longmuwan",
+   "t": 0,
+   "lwpGm2": 74.9,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "ld-longmuwan",
+   "t": 1,
+   "lwpGm2": 88.7,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "ld-longmuwan",
+   "t": 2,
+   "lwpGm2": 70.6,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "ld-longmuwan",
+   "t": 3,
+   "lwpGm2": 20.2,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "sy-tianya",
+   "t": 0,
+   "lwpGm2": 5.5,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "sy-tianya",
+   "t": 1,
+   "lwpGm2": 2.9,
+   "iwpGm2": 0.0
+  },
+  {
+   "spot": "sy-tianya",
+   "t": 2,
    "lwpGm2": 0.0,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "lg-jiao",
-   "t": 2,
-   "lwpGm2": 0.0,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "lg-jiao",
-   "t": 3,
-   "lwpGm2": 0.9,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "cj-qizhiwan",
-   "t": 0,
-   "lwpGm2": 55.4,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "cj-qizhiwan",
-   "t": 1,
-   "lwpGm2": 54.7,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "cj-qizhiwan",
-   "t": 2,
-   "lwpGm2": 25.6,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "cj-qizhiwan",
-   "t": 3,
-   "lwpGm2": 37.7,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "df-yulinzhou",
-   "t": 0,
-   "lwpGm2": 78.1,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "df-yulinzhou",
-   "t": 1,
-   "lwpGm2": 47.2,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "df-yulinzhou",
-   "t": 2,
-   "lwpGm2": 16.7,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "df-yulinzhou",
-   "t": 3,
-   "lwpGm2": 35.9,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "ld-longmuwan",
-   "t": 0,
-   "lwpGm2": 67.0,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "ld-longmuwan",
-   "t": 1,
-   "lwpGm2": 32.6,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "ld-longmuwan",
-   "t": 2,
-   "lwpGm2": 13.4,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "ld-longmuwan",
-   "t": 3,
-   "lwpGm2": 1.0,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "sy-tianya",
-   "t": 0,
-   "lwpGm2": 15.3,
-   "iwpGm2": 0.4
-  },
-  {
-   "spot": "sy-tianya",
-   "t": 1,
-   "lwpGm2": 15.6,
-   "iwpGm2": 0.0
-  },
-  {
-   "spot": "sy-tianya",
-   "t": 2,
-   "lwpGm2": 3.3,
    "iwpGm2": 0.0
   },
   {
@@ -195,25 +195,25 @@
   {
    "spot": "wzs-main",
    "t": 0,
-   "lwpGm2": 21.1,
+   "lwpGm2": 2.5,
    "iwpGm2": 0.0
   },
   {
    "spot": "wzs-main",
    "t": 1,
-   "lwpGm2": 20.1,
+   "lwpGm2": 3.1,
    "iwpGm2": 0.0
   },
   {
    "spot": "wzs-main",
    "t": 2,
-   "lwpGm2": 10.6,
+   "lwpGm2": 2.2,
    "iwpGm2": 0.0
   },
   {
    "spot": "wzs-main",
    "t": 3,
-   "lwpGm2": 2.8,
+   "lwpGm2": 0.1,
    "iwpGm2": 0.0
   }
  ],
@@ -223,90 +223,90 @@
   "table": [
    {
     "thKgKg": 1e-06,
-    "hit": 1192,
+    "hit": 1194,
     "missed": 0,
-    "falseAlarm": 597,
-    "correctNegative": 12287,
+    "falseAlarm": 566,
+    "correctNegative": 12316,
     "pod": 1.0,
-    "far": 0.04634,
-    "agreement": 0.9576
+    "far": 0.04394,
+    "agreement": 0.9598
    },
    {
     "thKgKg": 2e-06,
-    "hit": 1192,
+    "hit": 1194,
     "missed": 0,
-    "falseAlarm": 511,
-    "correctNegative": 12373,
+    "falseAlarm": 487,
+    "correctNegative": 12395,
     "pod": 1.0,
-    "far": 0.03966,
-    "agreement": 0.9637
+    "far": 0.0378,
+    "agreement": 0.9654
    },
    {
     "thKgKg": 5e-06,
-    "hit": 1192,
+    "hit": 1194,
     "missed": 0,
-    "falseAlarm": 404,
-    "correctNegative": 12480,
+    "falseAlarm": 391,
+    "correctNegative": 12491,
     "pod": 1.0,
-    "far": 0.03136,
-    "agreement": 0.9713
+    "far": 0.03035,
+    "agreement": 0.9722
    },
    {
     "thKgKg": 1e-05,
-    "hit": 1192,
+    "hit": 1194,
     "missed": 0,
-    "falseAlarm": 323,
-    "correctNegative": 12561,
+    "falseAlarm": 308,
+    "correctNegative": 12574,
     "pod": 1.0,
-    "far": 0.02507,
-    "agreement": 0.9771
+    "far": 0.02391,
+    "agreement": 0.9781
    },
    {
     "thKgKg": 2e-05,
-    "hit": 1185,
-    "missed": 7,
-    "falseAlarm": 204,
-    "correctNegative": 12680,
-    "pod": 0.9941,
-    "far": 0.01583,
-    "agreement": 0.985
+    "hit": 1191,
+    "missed": 3,
+    "falseAlarm": 197,
+    "correctNegative": 12685,
+    "pod": 0.9975,
+    "far": 0.01529,
+    "agreement": 0.9858
    },
    {
     "thKgKg": 5e-05,
-    "hit": 1123,
-    "missed": 69,
-    "falseAlarm": 58,
-    "correctNegative": 12826,
-    "pod": 0.9421,
-    "far": 0.0045,
-    "agreement": 0.991
+    "hit": 1155,
+    "missed": 39,
+    "falseAlarm": 59,
+    "correctNegative": 12823,
+    "pod": 0.9673,
+    "far": 0.00458,
+    "agreement": 0.993
    },
    {
     "thKgKg": 0.0001,
-    "hit": 883,
-    "missed": 309,
-    "falseAlarm": 3,
-    "correctNegative": 12881,
-    "pod": 0.7408,
-    "far": 0.00023,
-    "agreement": 0.9778
+    "hit": 964,
+    "missed": 230,
+    "falseAlarm": 2,
+    "correctNegative": 12880,
+    "pod": 0.8074,
+    "far": 0.00016,
+    "agreement": 0.9835
    },
    {
     "thKgKg": 0.0002,
-    "hit": 299,
-    "missed": 893,
+    "hit": 317,
+    "missed": 877,
     "falseAlarm": 0,
-    "correctNegative": 12884,
-    "pod": 0.2508,
+    "correctNegative": 12882,
+    "pod": 0.2655,
     "far": 0.0,
-    "agreement": 0.9366
+    "agreement": 0.9377
    }
   ],
   "phases": {
    "cirrus": {
     "samples": 1564,
     "modelCloudPts": 0,
-    "qtPositivePts": 149,
+    "qtPositivePts": 132,
     "qtGe1e5Pts": 0,
     "qtMeanAtCloud": null,
     "tRangeC": [
@@ -326,7 +326,7 @@
     ]
    },
    "mixed": {
-    "samples": 1548,
+    "samples": 1552,
     "modelCloudPts": 0,
     "qtPositivePts": 0,
     "qtGe1e5Pts": 0,
@@ -337,11 +337,11 @@
     ]
    },
    "warm": {
-    "samples": 7836,
-    "modelCloudPts": 1192,
-    "qtPositivePts": 1968,
-    "qtGe1e5Pts": 1515,
-    "qtMeanAtCloud": 0.00015716213087248326,
+    "samples": 7832,
+    "modelCloudPts": 1194,
+    "qtPositivePts": 1922,
+    "qtGe1e5Pts": 1502,
+    "qtMeanAtCloud": 0.00016342194304857626,
     "tRangeC": [
      0,
      100
@@ -354,7 +354,7 @@
    0.0001
   ],
   "samples": 14076,
-  "modelCloudPoints": 1192,
+  "modelCloudPoints": 1194,
   "note": "格点总数含 TCDC≤10% 的晴空点；海南该时次云主要在高空冰云"
  }
 }
