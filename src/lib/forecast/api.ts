@@ -767,14 +767,16 @@ function buildSpotDetail(o: {
       if (!otherCache) {
         /* 「其它时段」不能借日落时刻的上下文：白天冰晶词条要求太阳高度 15–32°，
            而本页 iso 是日落时刻（el≈0），照原样判一条都命中不了。
-           这里各取一个代表小时重建上下文：白天取最接近 30° 的，夜间取最接近 -15° 的。
-           极端高纬冬季可能整日没有 el≥10° 的小时，那就返回空，不硬凑。 */
+           这里取代表小时重建上下文：白天两个（最接近 30° 的晕族时次 + 当天太阳最高的时次），
+           夜间取最接近 -15° 的。极端高纬冬季可能整日没有 el≥10° 的小时，那就返回空，不硬凑。 */
         const tm = hourTimes(o.w)
-        const ctxFor = (lo: number, hi: number, target: number): PhenoContext | null => {
+        const eventDate = o.iso.slice(0, 10)
+        const ctxFor = (lo: number, hi: number, target: number, sameDay = false): PhenoContext | null => {
           let best = -1
           let bestD = Infinity
           let bestSun: SunPos | null = null
           for (let k = 0; k < tm.length; k++) {
+            if (sameDay && tm[k].slice(0, 10) !== eventDate) continue
             const ms = Date.parse(tm[k] + ':00+08:00')
             if (isNaN(ms)) continue
             const sp = sunPosition(ms, o.spot.lat, o.spot.lon)
@@ -784,6 +786,10 @@ function buildSpotDetail(o: {
           }
           if (best < 0 || !bestSun) return null
           const mk = best === o.idx ? o.m : measureAt(o.w, o.air, best, o.mids)
+          /* 2027-01-01：这里以前把 phenoCtx() 的 layers / crep / pillar / clarity / rainbow
+             原样带过来，那些是**日落时刻**的值。其它时次的白天晕族、夜间月华会拿日落的云属
+             （layers）去判当天 10–15 时的云，属误判。该时次没有剖面数据，layers 置空，
+             让 highGenus 退回「高云量 ≥30% 记作卷云」的代理；派生分也按该时次重算。 */
           return {
             ...phenoCtx(),
             high: mk.high ?? 0,
@@ -794,13 +800,25 @@ function buildSpotDetail(o: {
             rh: mk.rh,
             vis: mk.vis,
             sunEl: bestSun.el,
-            cloudBaseLow: lclMeters(mk.t2m, mk.td2m)
+            cloudBaseLow: lclMeters(mk.t2m, mk.td2m),
+            layers: [],
+            clarity: clarityOf(mk),
+            crep: crepuscularOf(mk, bestSun),
+            pillar: pillarOf(mk, bestSun, []),
+            rainbow: 0
           }
         }
+        /* 2027-01-01：白天词条按太阳高度分两个代表时刻：
+           · 晕族（环天顶弧 15–32°、幻日 5–30°、46° 晕 10–55°）取最接近 30° 的整点；
+           · 环地平弧要 el ≥ 58°，只有当天太阳最高的整点才可能满足，单独再取一个
+             （限事件当天日期：hourly 跨 3 天，不限会把明天的正午算成「今天其它时段」）。
+           两个上下文一起交给 matchOtherTimes，同一词条取较强的一次命中。 */
         const dayCtx = ctxFor(10, 55, 30)
+        const dayPeakCtx = ctxFor(10, 90, 90, true)
         const nightCtx = ctxFor(-45, -6, -15)
+        const dayCtxs = [dayCtx, dayPeakCtx].filter((x): x is PhenoContext => x != null)
         otherCache = [
-          ...(dayCtx ? matchOtherTimes(dayCtx, 'day') : []),
+          ...matchOtherTimes(dayCtxs, 'day'),
           ...(nightCtx ? matchOtherTimes(nightCtx, 'night') : [])
         ]
       }

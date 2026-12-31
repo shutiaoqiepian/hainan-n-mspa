@@ -272,10 +272,19 @@ export function crepuscularOf(
   else sunF = 0.08
 
   /* 缝隙：中云、高云、低云各算一次，取最大（光条可以从任何一层漏下来）。
+     2027-01-01 修正「云多挡完还报云隙光」：高云有缝、但中云 95% 盖在下面时，
+     光条到不了地面（实测 低10/中95/高45 旧公式仍给 62 分，Top 5 冒出舞台光/反云隙光）。
+     所以从某层漏下的光要乘以下层（中/低云）的透光率（1 − 覆盖率）：
+       低云有缝：× 0.75，再 × 中云透光率（中云盖满时低云缝里只有灰幕、没有亮光条）
+       中云有缝：× 低云透光率
+       高云有缝：× 中云透光率 × 低云透光率
+     （高云薄、透明度高，不算遮挡层。）
      另外要有“云”这件事本身：全晴 5% 云量谈不上云缝，最多算孤立积云的偶然光柱。 */
-  const gapMid = edgeDensity(m.mid)
-  const gapHigh = edgeDensity(m.high)
-  const gapLow = edgeDensity(m.low) * 0.75
+  const lowOpen = 1 - clamp(m.low ?? 0, 0, 100) / 100
+  const midOpen = 1 - clamp(m.mid ?? 0, 0, 100) / 100
+  const gapMid = edgeDensity(m.mid) * lowOpen
+  const gapHigh = edgeDensity(m.high) * midOpen * lowOpen
+  const gapLow = edgeDensity(m.low) * 0.75 * midOpen
   const gap = Math.max(gapMid, gapHigh, gapLow)
   const mostCover = Math.max(m.high ?? 0, m.mid ?? 0, m.low ?? 0)
   const presence = clamp(mostCover / 30, 0, 1)
@@ -315,7 +324,7 @@ export function crepuscularOf(
      · 太阳高度 -8°~+5°：光柱高度随太阳高度变化，最低时最长
      · 必须是真的冰晶云：500 hPa ≤ -18℃、300 hPa ≤ -35℃
      · 高空云要薄：云量 10–60% 最好（太厚挡光，太薄不够亮）
-     · 低云要少：< 25%，否则把太阳和光柱一起挡掉
+     · 低云要少：< 25%，否则把太阳和光柱一起挡掉；中云 ≤30% 最好，厚中云同样挡光（2027-01-01 补）
      · 空气别太脏：AOD < 0.5，否则对比度被糊掉 */
 export function pillarOf(m: Measure, sun: SunPos | null, layers?: CloudLayer[]): number {
   if (!sun) return 0
@@ -349,6 +358,12 @@ export function pillarOf(m: Measure, sun: SunPos | null, layers?: CloudLayer[]):
   const low = m.low ?? 0
   const lowF = low <= 15 ? 1 : low <= 30 ? 0.8 : low <= 55 ? 0.5 : 0.22
 
+  /* 2027-01-01：中云（As / Ns / Ac 等）厚时同样会把太阳到冰晶云的光路挡掉。
+     旧公式只看高云、低云，低10/中95 仍给 36 分（≥35 误报日柱）。
+     中云 ≤30% 才当无遮挡，越厚扣得越狠（95%+ 时 ×0.1）。 */
+  const mid = m.mid ?? 0
+  const midF = mid <= 30 ? 1 : mid <= 50 ? 0.85 : mid <= 70 ? 0.55 : mid <= 85 ? 0.25 : 0.1
+
   /* 光柱要“亮结构 + 暗背景”，空气越干净对比越强，AOD >0.5 开始明显吃亏 */
   const aod = m.aod ?? 0.25
   const aodF = aod <= 0.3 ? 1 : aod <= 0.5 ? 0.8 : aod <= 0.8 ? 0.5 : 0.25
@@ -359,7 +374,7 @@ export function pillarOf(m: Measure, sun: SunPos | null, layers?: CloudLayer[]):
   /* 光柱是罕见现象：几何条件齐了也只给“有机会”级别，
      再乘 0.6 压一档 —— 所以**实际满值是 60**，不是 88。
      词条判据（phenomena.ts 的 pillar）必须按 60 标定，写 ≥70 会永不可达。 */
-  const v = 100 * sunF * iceF * highF * lowF * aodF * popF * visF
+  const v = 100 * sunF * iceF * highF * lowF * midF * aodF * popF * visF
   return Math.round(clamp(v * 0.6, 0, 88))
 }
 
@@ -379,7 +394,11 @@ export function rainbowOf(m: Measure, sun: SunPos | null, cape: number | null, r
 
   const convF = cape != null && cape >= 1200 ? 1 : cape != null && cape >= 600 ? 0.8 : 0.6
 
-  const openF = 1 - clamp((((m.low || 0) + (m.mid || 0)) - 70) / 60, 0, 1) * 0.7
+  /* 2027-01-01：旧 openF 从低云+中云 70% 才开始扣、最多扣 70%，导致
+     低云 92% + 中云 10% 仍得 43 分（≥35 误报彩虹）、全阴也有 20 分。
+     彩虹要太阳照进雨幕：中低云合计 50% 起线性折减，≥95% 视为全挡（只留 10%）。 */
+  const lowMid = (m.low || 0) + (m.mid || 0)
+  const openF = 1 - clamp((lowMid - 50) / 45, 0, 1) * 0.9
 
   return Math.round(clamp(100 * sunF * rainF * convF * openF, 0, 100))
 }

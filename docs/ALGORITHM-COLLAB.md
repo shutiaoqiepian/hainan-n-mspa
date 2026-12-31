@@ -205,6 +205,7 @@ levels.ts  ← 全站显示层（DecisionHero / SpotTable / SpotRow / 名片 / �
 | 影子分数 `shadow.ts` | `node tools/test-shadow.mjs`（14） | 全过；**`shadow ≤ base` 在 980 点网格上恒成立** |
 | 文案 / 解读 | `node tools/test/text-lint.mjs` | 全过（7680 霞光 + 324 区间 + 6913 雾参数组合；以脚本实时输出为准，禁用词、概率口径、雾分母与结论自洽） |
 | 雾模块 / METAR / 雾词条 | `node tools/test-fog.mjs`<br>`node tools/backtest-fog.mjs`<br>`node tools/db/test-routes.mjs` | 46 项单测全过；回测召回/FPR 不漂移（雾卡与词条断言全过）；新接口已登记路由 |
+| 天象词条 / 云隙光·日柱·彩虹派生分 | `node tools/test-phenomena.mjs`（163） | 全过：厚云（低+中云合计超限）下需阳光的词条不命中、正常天气仍可命中、`when` 阈值与代码一致、烧空/环地平弧可触发 |
 | 预报机位 / 缓存格式 | `node tools/test-cache-format.mjs`<br>`node tools/verify-cache-diff.mjs` | 格式自洽、读写逐字节一致 |
 | 大气剖面 | `python tools/xsec/verify_cross.py`<br>`node tools/xsec/test-light.mjs`（52）<br>`node tools/test-rain.mjs`（19） | 全过 |
 | 剖面页说明面板 | `node tools/test-guide.mjs`（68） | 全过 |

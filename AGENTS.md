@@ -158,6 +158,14 @@ node tools/test-formula-version.mjs                 # 36 项：评分公式版�
 node tools/test/text-lint.mjs                       # 预测页文案穷举自检（7680 + 324 组合 + 6913 组雾参数）
 ```
 
+改了**天象词条**（`phenomena.ts`）或它依赖的派生分（`scoring.ts` 的 `crepuscularOf` / `pillarOf` / `rainbowOf`）额外跑：
+
+```bash
+node tools/test-phenomena.mjs                       # 163 项：厚云下需阳光的词条不命中、正常天气仍可命中、when 阈值与代码一致、烧空/环地平弧不再死词条
+```
+> 2027-01-01 起因「云多挡完还报日晕 / 回光返照 / 舞台光」补了低云+中云遮挡闸门；阈值、前后对照、烧空/环地平弧死词条修复与边界见
+> `docs/handoff/topics/天象词条云遮挡修正-2027-01-01.md`。
+
 改了**雾模块 / METAR / 雾相关词条**（`fog.ts`、`fogdata.ts`、`fogsitemeta.ts`、`metar.ts`、`FogCard.vue`、`phenomena.ts` 雾词条）额外跑：
 
 ```bash

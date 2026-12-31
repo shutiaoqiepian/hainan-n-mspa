@@ -87,6 +87,23 @@ function ecmwfDewSpread(c: PhenoContext): number | null {
   return Math.round((c.t2m - c.td2m) * 10) / 10
 }
 
+/* ---------- 云遮挡闸门（2027-01-01 加入） ----------
+   高云（卷云 / 卷层云）薄、能透光，也是冰晶晕与晚霞的发生层；
+   真正把太阳和天空挡死的是低云与中云。这里用「低云量 + 中云量」近似光路被挡程度
+   （两者都是格点面平均，判不出云缝位置，所以只做保守闸门，宁漏不误）：
+     · 直射光学（日/月晕族、幻日、环天顶弧、46° 晕、幻日环、环地平弧）：≤ OPEN_DIRECT
+     · 霞光 / 天光类（回光返照、朝霞、粉紫霞、玫瑰金、黄金时刻、蓝调）：≤ OPEN_GLOW
+     · 发生层本身在低/中云的（虹彩云、月华）不能把生成层自己算进合计，单独写各层上限
+   这些是经验闸门，不是气象学阈值；改了阈值必须同步改对应词条的 when 文案。 */
+const OPEN_DIRECT = 60
+const OPEN_GLOW = 85
+function lowMidCover(c: PhenoContext): number {
+  return (c.low ?? 0) + (c.mid ?? 0)
+}
+function skyOpen(c: PhenoContext, limit: number): boolean {
+  return lowMidCover(c) <= limit
+}
+
 function highGenus(c: PhenoContext): string {
   const hi = c.layers.filter((l) => l.height >= 6000 && l.code !== '--')
   if (hi.length) return hi[hi.length - 1].genus
@@ -141,13 +158,13 @@ export const PHENOMENA: Phenomenon[] = [
     name: '金边云',
     alias: '银边 / 勾边云',
     group: '霞',
-    when: '太阳高度 1°–25°，且中云 ≥25% 或剖面有积云、层积云',
+    when: '太阳高度 1°–25°、低云 ≤50%、中云 ≤80%，且中云 ≥25% 或剖面有积云、层积云',
     platform: '小红书',
     local: '常见',
     match: (c) => {
       const el = c.sunEl ?? -9
       const blocky = c.mid >= 25 || has(c.layers, 'Cu', 20) || has(c.layers, 'Sc', 30)
-      return blocky && el >= 1 && el <= 25 ? 2 : 0
+      return blocky && c.low <= 50 && c.mid <= 80 && el >= 1 && el <= 25 ? 2 : 0
     }
   },
   {
@@ -156,12 +173,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '粉紫霞',
     alias: '粉色晚霞 / 紫气东来 / 粉紫渐变',
     group: '霞',
-    when: '有能被照亮的高云薄层（25–80%）、AOD <0.22、综合分 ≥55',
+    when: '有能被照亮的高云薄层（25–80%）、AOD <0.22、综合分 ≥55、低云+中云 ≤85%',
     platform: '小红书 / 抖音',
     local: '常见',
     match: (c) => {
       const thinHigh = c.layers.some((l) => l.height >= 6000 && l.lit && l.cover >= 25 && l.cover <= 80)
-      return thinHigh && c.aod < 0.22 && c.score >= 55 ? 2 : 0
+      return thinHigh && c.aod < 0.22 && c.score >= 55 && skyOpen(c, OPEN_GLOW) ? 2 : 0
     }
   },
   {
@@ -192,13 +209,13 @@ export const PHENOMENA: Phenomenon[] = [
     name: '回光返照',
     alias: '日落后二次爆发 / 余晖',
     group: '霞',
-    when: '仅日落：太阳高度 −8°～0°、高云 ≥30%，高云可能被余光再次照亮',
+    when: '仅日落：太阳高度 −8°～0°、高云 ≥30%、低云 ≤45%、低云+中云 ≤85%，高云可能被余光再次照亮',
     shoot: '太阳落下后多留意一阵',
     platform: '追霞群 / 小红书',
     local: '常见',
     match: (c) => {
       const el = c.sunEl ?? 9
-      return c.kind === 'sunset' && el <= 0 && el >= -8 && c.high >= 30 ? 2 : 0
+      return c.kind === 'sunset' && el <= 0 && el >= -8 && c.high >= 30 && c.low <= 45 && skyOpen(c, OPEN_GLOW) ? 2 : 0
     }
   },
   {
@@ -231,18 +248,18 @@ export const PHENOMENA: Phenomenon[] = [
     name: '烧空（放空）',
     alias: '翻车 / 白来 / 空跑 / 天没烧',
     group: '平台口语',
-    when: '综合分 ≤28、三层云量之和 ≥35%、太阳高度 ≤−1°',
+    when: '综合分 ≤28、三层云量之和 ≥35%、太阳高度 ≤0°',
     platform: '追霞群',
     local: '常见',
     /* 判据：分数低 + 有过云（不是全晴）+ 太阳已沉（不是大白天）。
        全晴天不该叫"放空"—— 那是压根没报过。 */
-    /* ⚠ 2026-12-31 实测挂起：调用方传入的 sunEl 是精确日出/日落时刻高度
-       （抽样 32 个机位在 −0.59°～−0.83° 之间），el ≤ −1 在当前上下文下不会满足，
-       本卡实际从未触发。放宽到 el ≤ 0 属于改判定口径，按 AGENTS.md §7 留给主人决定。 */
+    /* 2027-01-01 主人拍板修正：旧判据 el ≤ −1 永不成立 —— 调用方传入的是精确日出/日落
+       时刻的太阳高度，224 个机位实测为 −0.97°～−0.49°（中位 −0.74°），没有一例 ≤ −1。
+       放宽到 el ≤ 0：太阳中心已落到地平线以下，正是「太阳已沉」的本意。when 已同步。 */
     match: (c) => {
       const el = c.sunEl ?? 9
       const cloudy = c.high + c.mid + c.low >= 35
-      return c.score <= 28 && cloudy && el <= -1 ? 1 : 0
+      return c.score <= 28 && cloudy && el <= 0 ? 1 : 0
     }
   },
   {
@@ -251,14 +268,14 @@ export const PHENOMENA: Phenomenon[] = [
     name: '朝霞（日出霞）',
     alias: '早霞 / 朝烧 / 早上那场',
     group: '霞',
-    when: '仅日出：太阳高度 −8°～2°、高云 ≥30%、低云 ≤45%',
+    when: '仅日出：太阳高度 −8°～2°、高云 ≥30%、低云 ≤45%、低云+中云 ≤85%',
     platform: '追霞群 / 小红书',
     local: '常见',
     /* 刻意和落日词条分开：朝霞没有"回光返照"的余韵，
        而是太阳浮出地平线前那 20 分钟最艳。 */
     match: (c) => {
       const el = c.sunEl ?? 9
-      return c.kind === 'sunrise' && el <= 2 && el >= -8 && c.high >= 30 && c.low <= 45 ? 2 : 0
+      return c.kind === 'sunrise' && el <= 2 && el >= -8 && c.high >= 30 && c.low <= 45 && skyOpen(c, OPEN_GLOW) ? 2 : 0
     }
   },
 
@@ -269,7 +286,7 @@ export const PHENOMENA: Phenomenon[] = [
     name: '云隙光 / 丁达尔光',
     alias: '耶稣光 / 曙条 / 曙暮光条 / 天光',
     group: '光束',
-    when: '云隙光机会分 ≥45（强提示 ≥70）；综合太阳低角度、云缝密度（云量 50% 附近缝隙分高）、低云遮挡、AOD 与朝向计算',
+    when: '云隙光机会分 ≥45（强提示 ≥70）；综合太阳低角度、云缝密度（云量 50% 附近缝隙分高）、中低云遮挡、AOD 与朝向计算',
     shoot: '朝太阳方向逆光观察',
     platform: '小红书 / B站 / 抖音',
     local: '常见',
@@ -312,7 +329,7 @@ export const PHENOMENA: Phenomenon[] = [
     name: '太阳光柱（日柱）',
     alias: '光柱 / 日柱 / 光之柱',
     group: '冰晶光学',
-    when: '光柱机会分 ≥35（强提示 ≥55）；综合太阳低角度、高空冰晶温度、高低云量、AOD 与降水能见度计算',
+    when: '光柱机会分 ≥35（强提示 ≥55）；综合太阳低角度、高空冰晶温度、高/中/低云量、AOD 与降水能见度计算',
     platform: 'B站 / 气象摄影',
     local: '少见',
     /* 阈值与 pillarLabel 对齐：pillarOf 的实际上限是 60（100×0.6），
@@ -338,13 +355,13 @@ export const PHENOMENA: Phenomenon[] = [
     name: '日晕（22° 晕）',
     alias: '晕 / 太阳套圈',
     group: '冰晶光学',
-    when: '剖面有卷层云或卷云、高云量 30–85%，出现在白天组（代表时刻太阳高度 10°–55°）',
+    when: '剖面有卷层云或卷云、高云量 30–85%、低云+中云 ≤60%，出现在白天组（代表时刻太阳高度 10°–55°）',
     shoot: '超广角更容易看全圆环',
     platform: '小红书 / 气象爱好者',
     local: '少见',
     match: (c) => {
       const g = highGenus(c)
-      return (g === '卷层云' || g === '卷云') && c.high >= 30 && c.high <= 85 ? 1 : 0
+      return (g === '卷层云' || g === '卷云') && c.high >= 30 && c.high <= 85 && skyOpen(c, OPEN_DIRECT) ? 1 : 0
     }
   },
   {
@@ -353,12 +370,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '幻日',
     alias: '两个太阳 / 假太阳',
     group: '冰晶光学',
-    when: '卷层云或卷云、高云 ≥40%、太阳高度 5°–30%；太阳左右可能出现亮斑',
+    when: '卷层云或卷云、高云 ≥40%、低云+中云 ≤60%、太阳高度 5°–30%；太阳左右可能出现亮斑',
     platform: '气象爱好者 / B站',
     local: '罕见',
     match: (c) => {
       const el = c.sunEl ?? 0
-      return (highGenus(c) === '卷层云' || highGenus(c) === '卷云') && c.high >= 40 && el >= 5 && el <= 30 ? 1 : 0
+      return (highGenus(c) === '卷层云' || highGenus(c) === '卷云') && c.high >= 40 && skyOpen(c, OPEN_DIRECT) && el >= 5 && el <= 30 ? 1 : 0
     }
   },
   {
@@ -389,7 +406,7 @@ export const PHENOMENA: Phenomenon[] = [
     name: '七彩祥云（虹彩云）',
     alias: '虹彩云 / 彩虹云 / 彩云 / 七彩羽毛',
     group: '冰晶光学',
-    when: '机位朝向正对太阳一侧（face ≥0.85）、太阳高度 −4°～45°、薄高积云/卷积云 15–60%、降水概率 ≤45%、AOD ≤0.4',
+    when: '机位朝向正对太阳一侧（face ≥0.85）、太阳高度 −4°～45°、薄高积云/卷积云 15–60%、低云 ≤35%、中云 ≤70%、降水概率 ≤45%、AOD ≤0.4',
     shoot: '别直视太阳，看屏幕取景',
     platform: '小红书 / 抖音 / 微博',
     local: '罕见',
@@ -416,9 +433,10 @@ export const PHENOMENA: Phenomenon[] = [
         (l) => (l.code === 'Ac' || l.code === 'Cc') && l.cover >= 15 && l.cover <= 60
       )
       if (!thin.length) return 0
-      /* 晴、无雨、通透 */
+      /* 晴、无雨、通透；低云与中云不能把太阳挡掉（生成层是 Ac/Cc，所以不把中云合计进光路闸门） */
       if (c.pop > 45) return 0
       if (c.aod > 0.4) return 0
+      if (c.low > 35 || c.mid > 70) return 0
       /* 高空薄云（≈冷云/冰晶）→ 更绚烂，升「很有戏」 */
       return thin.some((l) => l.height >= 4500) ? 2 : 1
     }
@@ -559,16 +577,17 @@ export const PHENOMENA: Phenomenon[] = [
     name: '地影与维纳斯带',
     alias: '维纳斯带 / 金星带 / 地球的影子',
     group: '大气',
-    when: '低云 ≤25%、太阳高度 −8°～−0.5°；地影在背对太阳的地平线方向（未判机位朝向）',
+    when: '低云 ≤25%、中云 ≤50%、太阳高度 −8°～−0.5°；地影在背对太阳的地平线方向（未判机位朝向）',
     shoot: '背对太阳方向看',
     platform: 'B站 / 摄影教程',
     local: '常见',
     match: (c) => {
       /* 地影是地球本身挡住阳光投在大气里的暗带，**太阳必须已经落到地平线下**
          才会形成。旧判据上限写 +2°（太阳还在地平线上），那时候地影尚未成形、
-         粉带也被直射光冲淡，物理上讲不通。改到 -0.5° 以下，-8° 以下天光就压过它了。 */
+         粉带也被直射光冲淡，物理上讲不通。改到 -0.5° 以下，-8° 以下天光就压过它了。
+         云遮挡：低云挡住地平线、中云盖住反日点方向都看不到，故加低云/中云上限。 */
       const el = c.sunEl ?? 9
-      return c.low <= 25 && el >= -8 && el <= -0.5 ? 1 : 0
+      return c.low <= 25 && c.mid <= 50 && el >= -8 && el <= -0.5 ? 1 : 0
     }
   },
   {
@@ -577,7 +596,7 @@ export const PHENOMENA: Phenomenon[] = [
     name: '彩虹',
     alias: '虹 / 主虹',
     group: '大气',
-    when: '彩虹机会分 ≥35（窗口 ≥60）；机会分按白天最接近太阳高度 25° 的时次、3°–42° 窗口与附近降水评估',
+    when: '彩虹机会分 ≥35（窗口 ≥60）；机会分按白天最接近太阳高度 25° 的时次、3°–42° 窗口、附近降水与中低云遮挡（低云+中云 50% 起折减、≥95% 视为全挡）评估',
     shoot: '背对太阳方向找',
     platform: '小红书 / 抖音',
     local: '少见',
@@ -610,12 +629,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '黄金时刻',
     alias: '金光时刻 / 摄影黄金时段',
     group: '大气',
-    when: '太阳高度 −1°～8°，光线偏暖、光比较柔和',
+    when: '太阳高度 −1°～8°、低云+中云 ≤85%，光线偏暖、光比较柔和',
     platform: '全平台通用',
     local: '每天',
     match: (c) => {
       const el = c.sunEl ?? -9
-      return el >= -1 && el <= 8 ? 1 : 0
+      return el >= -1 && el <= 8 && skyOpen(c, OPEN_GLOW) ? 1 : 0
     }
   },
   {
@@ -624,15 +643,16 @@ export const PHENOMENA: Phenomenon[] = [
     name: '蓝调时刻',
     alias: '蓝调 / 蓝色时刻 / 冷调天',
     group: '大气',
-    when: '太阳高度 −8°～−4°（民用暮光阶段），天空呈深蓝色',
+    when: '太阳高度 −8°～−4°（民用暮光阶段）、低云+中云 ≤85%，天空呈深蓝色',
     platform: '全平台通用',
     local: '每天',
     match: (c) => {
       const el = c.sunEl ?? 9
       /* 下限收到 -8°（民用暮光结束）而不是 -12°：-12° 已是航海暮光末尾，
          天基本黑了，只剩最后一点深蓝，和「日落后 15–35 分钟」的文案也不符。
-         -4°～-8° 正好对应日落后约 15–35 分钟。 */
-      return el <= -4 && el >= -8 ? 1 : 0
+         -4°～-8° 正好对应日落后约 15–35 分钟。
+         云遮挡：低云+中云盖满时天空是灰的，看不到深蓝，加天空通透闸门。 */
+      return el <= -4 && el >= -8 && skyOpen(c, OPEN_GLOW) ? 1 : 0
     }
   },
   {
@@ -641,10 +661,10 @@ export const PHENOMENA: Phenomenon[] = [
     name: '绿闪',
     alias: '绿光 / 翡翠闪光',
     group: '大气',
-    when: '低云 ≤8%、能见度 ≥25 km、太阳高度 ±1° 内；对大气折射要求苛刻，极难预测',
+    when: '低云 ≤8%、中云 ≤30%、高云 ≤50%、能见度 ≥25 km、太阳高度 ±1° 内；对大气折射要求苛刻，极难预测',
     platform: 'B站 / 天文爱好者',
     local: '几乎不可能',
-    match: (c) => (c.low <= 8 && (c.vis ?? 0) >= 25 && Math.abs(c.sunEl ?? 9) <= 1 ? 1 : 0)
+    match: (c) => (c.low <= 8 && c.mid <= 30 && c.high <= 50 && (c.vis ?? 0) >= 25 && Math.abs(c.sunEl ?? 9) <= 1 ? 1 : 0)
   },
   {
 
@@ -674,12 +694,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '玫瑰金时刻',
     alias: '香槟金 / 玫瑰色天光',
     group: '霞',
-    when: '太阳高度 −2°～8°、AOD 0.10–0.28、高云 ≥25%',
+    when: '太阳高度 −2°～8°、AOD 0.10–0.28、高云 ≥25%、低云+中云 ≤85%',
     platform: '小红书',
     local: '常见',
     match: (c) => {
       const el = c.sunEl ?? -9
-      return el >= -2 && el <= 8 && c.aod >= 0.1 && c.aod <= 0.28 && c.high >= 25 ? 2 : 0
+      return el >= -2 && el <= 8 && c.aod >= 0.1 && c.aod <= 0.28 && c.high >= 25 && skyOpen(c, OPEN_GLOW) ? 2 : 0
     }
   },
   {
@@ -688,12 +708,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '金色光路',
     alias: '太阳的倒影 / 金光大道 / 波光',
     group: '霞',
-    when: '太阳高度 −1°～6°、低云 ≤25%；金色反光带还需要前方有水面',
+    when: '太阳高度 −1°～6°、低云 ≤25%、中云 ≤50%；金色反光带还需要前方有水面',
     platform: '小红书 / 抖音',
     local: '常见',
     match: (c) => {
       const el = c.sunEl ?? 9
-      return el >= -1 && el <= 6 && c.low <= 25 ? 1 : 0
+      return el >= -1 && el <= 6 && c.low <= 25 && c.mid <= 50 ? 1 : 0
     }
   },
   {
@@ -729,14 +749,14 @@ export const PHENOMENA: Phenomenon[] = [
     name: '月晕 / 幻月',
     alias: '月亮套圈 / 幻月 / 22° 月晕',
     group: '冰晶光学',
-    when: '夜间组时段有卷层云或卷云、高云 ≥30%、降水概率 ≤20%（未判月亮位置与月相）',
+    when: '夜间组时段有卷层云或卷云、高云 ≥30%、低云+中云 ≤60%、降水概率 ≤20%（未判月亮位置与月相）',
     platform: 'B站 / 天文爱好者',
     local: '少见',
     /* 22° 月晕与日晕同源（卷层云冰晶折射），判据也照日晕那一套。
        ⚠️ 没有月相数据，「月亮在不在天上」判不了 —— 只判云与降水。 */
     match: (c) => {
       const g = highGenus(c)
-      return (g === '卷层云' || g === '卷云') && c.high >= 30 && c.pop <= 20 ? 1 : 0
+      return (g === '卷层云' || g === '卷云') && c.high >= 30 && c.pop <= 20 && skyOpen(c, OPEN_DIRECT) ? 1 : 0
     }
   },
   {
@@ -747,13 +767,14 @@ export const PHENOMENA: Phenomenon[] = [
     /* 与宝光、虹彩云同族：都是**水滴（或小冰晶）衍射**，不是冰晶折射。
        所以归「大气」，不归「冰晶光学」。 */
     group: '大气',
-    when: '薄高积云/卷积云 20–70% 或中云 30–70%，且降水概率 ≤25%（未判月亮位置与月相）',
+    when: '薄高积云/卷积云 20–70% 或中云 30–70%、中云总量 ≤70%、低云 ≤35%、高云 ≤50%，且降水概率 ≤25%（未判月亮位置与月相）',
     platform: 'B站 / 天文爱好者',
     local: '少见',
     /* 华看的是「薄中云」而不是「卷层云」：半径只有几度，云滴要小而均匀。
        layers 里没有 Ac/Cc 时退回中云量判断（与 highGenus 的退路同一思路）。
-       ⚠️ 同样缺月相数据，判不了月亮在不在。 */
+       ⚠️ 同样缺月相数据，判不了月亮在不在；中/高/低云盖满都会把月亮或薄云层挡住，故三层都设上限。 */
     match: (c) => {
+      if (c.low > 35 || c.mid > 70 || c.high > 50) return 0
       const thin = c.layers.some((l) => (l.code === 'Ac' || l.code === 'Cc') && l.cover >= 20 && l.cover <= 70)
       if (thin) return c.pop <= 25 ? 1 : 0
       return c.mid >= 30 && c.mid <= 70 && c.pop <= 25 ? 1 : 0
@@ -765,12 +786,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '环天顶弧',
     alias: '倒挂彩虹 / 天空的微笑',
     group: '冰晶光学',
-    when: '太阳高度 15°–32%，且高空有卷层云或卷云',
+    when: '太阳高度 15°–32°、低云+中云 ≤60%、高云 ≥30%，且高空有卷层云或卷云',
     platform: '气象爱好者 / B站',
     local: '少见',
     match: (c) => {
       const el = c.sunEl ?? 0
-      return el >= 15 && el <= 32 && (highGenus(c) === '卷层云' || highGenus(c) === '卷云') ? 1 : 0
+      return el >= 15 && el <= 32 && c.high >= 30 && skyOpen(c, OPEN_DIRECT) && (highGenus(c) === '卷层云' || highGenus(c) === '卷云') ? 1 : 0
     }
   },
   {
@@ -779,7 +800,7 @@ export const PHENOMENA: Phenomenon[] = [
     name: '46° 晕（大晕）',
     alias: '大晕 / 外圈晕 / 双晕',
     group: '冰晶光学',
-    when: '高空有卷层云或卷云，且高云量 50–80%；冰晶薄而规整时更易出现',
+    when: '高空有卷层云或卷云、高云量 50–80%、低云+中云 ≤60%；冰晶薄而规整时更易出现',
     platform: '气象爱好者',
     local: '罕见',
     /* 46° 晕比 22° 晕苛刻得多：冰晶必须是规整的六棱柱且取向纯净，
@@ -789,7 +810,7 @@ export const PHENOMENA: Phenomenon[] = [
        去掉之后，低太阳角时也能正确提示（那时看到的是上方弧段）。 */
     match: (c) => {
       const g = highGenus(c)
-      return (g === '卷层云' || g === '卷云') && c.high >= 50 && c.high <= 80 ? 1 : 0
+      return (g === '卷层云' || g === '卷云') && c.high >= 50 && c.high <= 80 && skyOpen(c, OPEN_DIRECT) ? 1 : 0
     }
   },
   {
@@ -798,12 +819,12 @@ export const PHENOMENA: Phenomenon[] = [
     name: '幻日环',
     alias: '白光横带 / 水平光带',
     group: '冰晶光学',
-    when: '太阳高度 −2°～20%、高云 ≥35%，且高空有卷层云或卷云',
+    when: '太阳高度 −2°～20°、高云 ≥35%、低云+中云 ≤60%，且高空有卷层云或卷云',
     platform: '气象爱好者 / 摄影教程',
     local: '少见',
     match: (c) => {
       const el = c.sunEl ?? 99
-      return (highGenus(c) === '卷层云' || highGenus(c) === '卷云') && c.high >= 35 && el >= -2 && el <= 20 ? 1 : 0
+      return (highGenus(c) === '卷层云' || highGenus(c) === '卷云') && c.high >= 35 && skyOpen(c, OPEN_DIRECT) && el >= -2 && el <= 20 ? 1 : 0
     }
   },
   {
@@ -812,17 +833,19 @@ export const PHENOMENA: Phenomenon[] = [
     name: '环地平弧',
     alias: '火焰彩虹 / 火彩虹 / 彩虹云',
     group: '冰晶光学',
-    when: '太阳高度 ≥58%、有卷云且高云量 ≥20%',
+    when: '太阳高度 ≥58°、低云+中云 ≤60%、高云 ≥30%（卷云）',
     platform: '小红书 / 气象爱好者',
     local: '几乎不可能',
-    /* 海南纬度 18–20°，太阳高度最高约 88°，理论上够；
+    /* 海南纬度 18–20°，太阳高度最高约 86.6°，理论上够；
        但需要 58° 以上 + 特定的片状冰晶，实操中极罕见，所以给"有机会"不打满分。 */
-    /* ⚠ 2026-12-31 实测挂起：本卡 SCOPES 归 day，只在 matchOtherTimes 的
-       dayCtx 中评估；而 dayCtx = ctxFor(10, 55, 30) 只找太阳高度 10°–55° 的整点，
-       与 el ≥ 58 无交集，本卡当前同样从不触发。是否把 dayCtx 上限放宽到 ≥58° 留主人定。 */
+    /* 2027-01-01 主人拍板修正：本卡 SCOPES 归 day，曾在 ctxFor(10, 55, 30) 的单一
+       dayCtx（太阳高度 10°–55°）里评估，与 el ≥ 58 无交集、永不触发。
+       现在 api.ts 的「其它时段」对白天传**两个**代表上下文：近 30° 的晕族时段 +
+       当天太阳最高（el ≥ 10° 中取最高，限同一日期）的时段，本卡在后者命中。
+       海口实测全年太阳最高时 el ≥ 58° 的日期为 2 月中下旬–10 月下旬（2027 年 2-18 至 10-23）。 */
     match: (c) => {
       const el = c.sunEl ?? 0
-      return el >= 58 && highGenus(c) === '卷云' && c.high >= 20 ? 1 : 0
+      return el >= 58 && skyOpen(c, OPEN_DIRECT) && highGenus(c) === '卷云' && c.high >= 30 ? 1 : 0
     }
   },
   {
@@ -946,7 +969,7 @@ export const PHENOMENA: Phenomenon[] = [
     name: '双彩虹',
     alias: '霓 / 副虹',
     group: '大气',
-    when: '彩虹机会分 ≥70（与彩虹同一白天评估时次；副虹比主虹淡）',
+    when: '彩虹机会分 ≥70（与彩虹同一白天评估时次；副虹比主虹淡；中低云遮挡已在机会分里折算）',
     platform: '小红书',
     local: '少见',
     match: (c) => (c.rainbow >= 70 ? 1 : 0)
@@ -1055,11 +1078,14 @@ export const PHENOMENA: Phenomenon[] = [
     name: '天光',
     alias: '天开眼 / 一束天光',
     group: '光束',
-    when: '云隙光机会分 ≥60、低云 ≥35%、太阳高度 >−1°（云层是否裂开属动态形态，未直接判）',
+    when: '云隙光机会分 ≥45、低云 ≥35%、太阳高度 >−1°（云层是否裂开属动态形态，未直接判）',
     platform: '抖音 / 小红书',
     local: '少见',
-    /* 云缝里下来的直射光，同样要求太阳在地平线以上 */
-    match: (c) => (c.crep >= 60 && c.low >= 35 && (c.sunEl ?? -9) > -1 ? 1 : 0)
+    /* 云缝里下来的直射光，同样要求太阳在地平线以上。
+       2027-01-01：云隙光公式补了「下层云遮挡」（高/中层的缝要被下层透光率折算）后，
+       低云 ≥35% 时机会分最高只有 51（网格实测），旧的 ≥60 会变成永不可达；
+       下调到 45（与 crepuscular 的「有机会」档一致），并同步改 when。 */
+    match: (c) => (c.crep >= 45 && c.low >= 35 && (c.sunEl ?? -9) > -1 ? 1 : 0)
   },
   {
 
@@ -1162,7 +1188,7 @@ const HOURS: Record<string, string> = {
      判据用的是太阳高度，钟点随纬度与季节变。漠河夏季 5°–30° 出现在早晚、
      冬季几乎不出现；三亚全年都在正午前后。写死「9–11 时」等于把海南口径
      当成全国口径发出去。 */
-  circumhorizon: '太阳高于 58° 时（海口 4–8 月正午前后）',
+  circumhorizon: '太阳高于 58° 时（海口约 2 月中下旬–10 月下旬正午前后）',
   halo46: '白天太阳高度 10°–55° 时',
   circumzenithal: '太阳高度 15°–32° 时（海口约 9–11、14–16 时）',
   sundog: '太阳高度 5°–30° 时（海口约 9–11、14–16 时）',
@@ -1187,7 +1213,7 @@ const HOURS: Record<string, string> = {
   doublerainbow: '白天时段（同彩虹评估时次）',
   goldenhour: '太阳高度约 −1°～8° 时',
   venusbelt: '太阳高度 −8°～−0.5° 时',
-  noshow: '太阳低于地平线 1° 以后'
+  noshow: '太阳落到地平线以下后（太阳高度 ≤0°）'
 }
 
 /** 按当前时段分流：少数在日出/日落窗口都适用的词条，钟点写法在 dawn 下单独给日出侧 */
@@ -1277,20 +1303,28 @@ export function matchPhenomena(c: PhenoContext, now: TimeScope = 'lowSun'): Phot
 /** 指定时段（day / night）当天有机会的天象，给「其它时段」那一行用。
     ⚠️ 调用方必须传入**该时段代表时刻**的上下文：白天冰晶词条要求太阳高度
        15–32°，拿日落时刻（el≈0）去判会全数落空；夜间词条同理。
+    day 可传多个上下文（2027-01-01 起 api.ts 传近 30° 的晕族时段 + 当天太阳最高的时段，
+    后者是环地平弧 el ≥ 58° 唯一可能满足的时次）；同一词条取各上下文中较强的命中再排序。
 
     2026-11-28 之前这里只过一次粗门（高云≥25 / 低云≥35）、不跑判据，
     于是天气再变也永远输出同样两条（白天「环天顶弧 + 日晕」、夜间「银河 + 月晕」），
     幻日、46° 晕、环地平弧、夜光云、极光一辈子排不上。
     现在直接过判据，命中才提示 —— 宁可这条提示空着，也不空许诺。 */
-export function matchOtherTimes(c: PhenoContext, slot: TimeScope = 'day'): Phototip[] {
+export function matchOtherTimes(c: PhenoContext | PhenoContext[], slot: TimeScope = 'day'): Phototip[] {
   if (slot !== 'day' && slot !== 'night') return []
-  const picked = PHENOMENA
+  const ctxs = Array.isArray(c) ? c : [c]
+  if (!ctxs.length) return []
+  const all = PHENOMENA
     .filter((p) => scopeOf(p) === slot)
-    .map((p) => ({ p, v: p.match(c), r: RARITY[p.local ?? '常见'] ?? 2 }))
+    .map((p) => ({ p, v: Math.max(...ctxs.map((cc) => p.match(cc))), r: RARITY[p.local ?? '常见'] ?? 2 }))
     .filter((x) => x.v > 0)
     /* 命中强度优先，同强度按「越常见越靠前」—— 这是「今天去看什么」的提示，
        不是稀缺度排行榜，把「几乎不可能」的极光排在幻日前面对用户没用。 */
     .sort((a, b) => b.v - a.v || a.r - b.r || (a.p.key < b.p.key ? -1 : 1))
-    .slice(0, 2)
+  /* 2027-01-01：白天组命中 ≥3 条时取「最常见的一条（首位）+ 最值得等的一条（末位＝最稀有）」。
+     原因：环地平弧稀缺度 5（几乎不可能），在太阳 ≥58° 的夏季正午，日晕、环天顶弧、幻日、
+     46° 晕也常同时满足，纯按常见优先取前 2 时它永远排不进来，修了高度窗口也看不见。
+     夜间组维持原「常见优先取前 2」。 */
+  const picked = slot === 'day' && all.length > 2 ? [all[0], all[all.length - 1]] : all.slice(0, 2)
   return picked.map((x) => toTip(x.p, slot, slot))
 }
