@@ -6,9 +6,10 @@
 
 **线上地址**：https://hainan-n-mspa.pages.dev
 
-技术栈：**Vue 3 + TypeScript + Vite**（多页应用），构建产物仍是纯静态文件，没有后端、没有数据库。
-每个页面都有自己的 HTML 入口，URL 与旧版完全一致（`index.html` / `about.html` / `gallery.html` /
-`forecast.html` / `members.html` / `join.html` / `login.html` / `404.html` / `cross.html`）。
+技术栈：**Vue 3 + TypeScript + Vite**（多页应用）。前台页面是纯静态文件；站点另有 Cloudflare Pages Functions + D1 数据库
+（后台 `/admin`、公开只读接口 `/api/*`，2026-12-13 起，详见 `docs/governance/CHANGELOG.md`）。
+每个页面都有自己的 HTML 入口：`index.html` / `about.html` / `gallery.html` /
+`forecast.html` / `members.html` / `join.html` / `login.html` / `404.html` / `cross.html` / `admin.html`（后台，第 10 个）。
 
 其中 `cross.html` 是 **2026-11-01 新增的大气水平—垂直剖面**：
 从 NOAA GFS 0.25° 取真实三维云水/云冰，画「沿镜头方向切开 320 km 的空气断面」，
@@ -18,7 +19,7 @@
 ## 开发文档
 
 - **文档总索引**：[`docs/README.md`](docs/README.md) —— 先看这里，按主题定位该读哪份
-- **当前交接文档**：[`docs/handoff/交接文档.md`](docs/handoff/交接文档.md) —— 目录职责、四条不能违反的硬规矩、回归比对工具、部署链路与踩坑记录
+- **当前交接文档**：[`docs/handoff/交接文档.md`](docs/handoff/交接文档.md) —— 目录职责、部署链路与踩坑记录；按 0.1 导航查章节（**改界面看第 43/44/46 章，雾功能看第 47 章**）；第 3/4 章是迁移期历史规则，已标注
 - **AI / 开发者入口**：[`AGENTS.md`](AGENTS.md) —— 开工前必做、硬约束、改完必跑
 - 阶段记录与专项调研在 [`docs/handoff/`](docs/handoff/) 下（`stages/`、`topics/`、`archive/`）；新交接文档一律放这里
 
@@ -61,13 +62,13 @@ Cloudflare Pages 的构建配置需要是：
 
 ```
 .
-├── index.html / about.html / gallery.html / forecast.html / members.html / join.html / login.html / 404.html / cross.html
-│                              # 九个入口：<head> 里保留全部 SEO / og 元信息，<body> 只有 #app 挂载点
+├── index.html / about.html / gallery.html / forecast.html / members.html / join.html / login.html / 404.html / cross.html / admin.html
+│                              # 十个入口：<head> 里保留全部 SEO / og 元信息，<body> 只有 #app 挂载点
 ├── src/
 │   ├── shells/                # ★ HTML 源文件（改 head/SEO 改这里；根目录那份是自动生成的中间产物）
 │   ├── entries/               # 每个 HTML 一个入口，调用 createPage(页面组件)
 │   ├── app/                   # AppShell（导航+main+页脚+轻提示）与 createPage
-│   ├── pages/                 # 九个页面组件（含 CrossSectionPage）
+│   ├── pages/                 # 十个页面组件（含 CrossSectionPage、AdminPage）
 │   ├── components/            # layout / media / members / forecast / xsec …
 │   ├── composables/           # useReveal、useToast、useLightbox、useCopyText、useWhitespace
 │   ├── data/                  # 站点文案、作品清单、成员名录、机位/模式/等级/天象词库
@@ -94,33 +95,21 @@ Cloudflare Pages 的构建配置需要是：
   评分是高云 × 低云 × 中云 × AOD × 降水 的乘法结构，再按太阳方位角与模式分歧修正；
   数据来自 [Open-Meteo](https://open-meteo.com/)（免费、无需 Key）
 
-## 零回归约定
+## 改版约定（历史背景 + 仍有效的三条）
 
-改成组件化之后，**页面观感与交互必须与旧版完全一致**。为此有四条硬规矩：
+2026-10 从手写 HTML 迁到 Vue 时要求「页面观感与旧版完全一致」，当时定了四条规则，并写了
+`tools/compare-legacy.mjs` 对旧基线 `01d5019` 逐页比对。**此后站点已多轮改版**
+（2026-12-05 视觉体系收敛、12-06 名片、12-13 首页 2.0），不再要求与旧站逐像素一致；
+`compare-legacy.mjs` 只是历史工具（仅含 7 个旧页，差异会大量报出），**不是现在的验收门槛**。
 
-1. **模板里的 class 名与 DOM 结构照抄旧 HTML** —— 样式表是按旧 HTML 写的，class 一变样式就丢
-2. **`src/styles/index.css` 里的 @import 顺序不能改** —— 那正是旧 `style.css` 的行序，
-   层叠优先级依赖它（「移动端修补」在页面样式之后、「成员页」样式在最后）
-3. **模板里的图片路径写字面量**（`src="images/x.jpg"`）—— 一旦被当模块引入就会生成带哈希的副本，
-   与 `/images/*` 的缓存头、首屏 preload 都会对不上
-4. **文本节点的空白不要动** —— `vite.config.ts` 设了 `compilerOptions.whitespace: 'preserve'`；
-   Vue 默认的 `condense` 会压掉旧 HTML 里的换行缩进，实测像素差 3463
+仍然有效的三条：
 
-回归比对脚本（改完跑一下，逐页比对改造前后的 DOM 结构、文本、整页截图逐像素）：
+1. **`src/styles/index.css` 的 `@import` 顺序不要随意改** —— `material.css` 必须排在 `liquid`/`theme-modes` 之后、`performance.css` 之前（见交接文档第 43 章）
+2. **模板里的图片路径写字面量**（`src="images/x.jpg"`）—— 一旦被当模块引入就会生成带哈希的副本，与 `/images/*` 缓存头、首屏 preload 对不上
+3. **`vite.config.ts` 的 `compilerOptions.whitespace: 'preserve'` 保留** —— 旧 HTML 的换行缩进会原样保留，`useWhitespace` 依赖它
 
-```bash
-npm run build
-node tools/compare-legacy.mjs            # 全部 7 页
-node tools/compare-legacy.mjs gallery    # 只比某页
-MASK_DIGITS=1 node tools/compare-legacy.mjs forecast   # 忽略随时间变化的数字
-LEGACY_REF=<commit> node tools/compare-legacy.mjs      # 换一个基线提交
-```
-
-- 基线固定为迁移前的提交 `01d5019`（不是 HEAD，否则重构提交上去后就成了跟自己比）
-- 旧站起在 4100、`dist/` 起在 4200，用本机 Chrome 无头模式比对，有任何差异都会非零退出
-- 截图走 CDP：先在页面里滚到底把懒加载的图全部触发、等所有 `<img>` 解码完再整页截图。
-  作品集有 82 张图，用 CLI 的 `--screenshot` 只拍视口会出现几十万像素的假差异
-- 依赖本机的 `google-chrome` 与 ImageMagick 的 `compare`
+现在改 UI 的验收：`vue-tsc` 零错误 + `npm run build` 通过 + 桌面 1440 / 手机 360 实测无横向溢出、文字对比度达标
+（细则见 `docs/ALGORITHM-COLLAB.md` 第五节与交接文档第 43、46 章）。
 
 ## 预报数据缓存
 
@@ -131,8 +120,7 @@ LEGACY_REF=<commit> node tools/compare-legacy.mjs      # 换一个基线提交
 
 ## 成员页
 
-成员数据在 `src/data/members.ts`：`group` 区分 `core`（小组成员）与 `community`（交流群成员），
-`titles` 是头衔。作品通过 `src/data/photos.ts` 的 `a` 字段（作者名）自动关联到成员卡。
+成员数据静态源在 `src/data/members.ts`（`group` 区分 `core` 小组成员与 `community` 交流群成员、`titles` 是头衔、作品通过 `a` 字段关联）；**线上成员与作品内容存在 D1 数据库、由 `/admin` 后台维护**，前台经 `src/services/liveContent.ts` 优先读接口、失败才回退静态快照。日常改成员请用后台，不要手改 TS 再部署。
 
 每个成员可以生成一张 1080×1350 的名片（名字 + 头衔 + 作品 + 个人主页二维码 + 公众号二维码），
 由 `src/vendor/qrcode.ts`（Kazuhiko Arase, MIT）在浏览器本地生成，不需要后端。
@@ -151,6 +139,10 @@ LEGACY_REF=<commit> node tools/compare-legacy.mjs      # 换一个基线提交
 `src/data/photos.ts` 仍然可以直接编辑：`c` 想填时只能填 `海岸风光` / `城市夜色` /
 `民俗人文` / `星空银河` / `航天发射` / `航拍视角`；`a` 决定作品出现在哪张成员卡上，
 改完成员页自动更新。
+
+> 注意：**线上作品与成员内容已迁到 D1 数据库**（`/admin` 后台维护，2026-12-13 起）；
+> `photos.ts` / `members.ts` 现在是「静态快照 + 离线兜底」，手改 TS 只影响回退内容，不改线上数据库。
+> 日常加图/改人请按 `使用说明.md` 第十一节走后台。
 
 ## 添加预报机位
 

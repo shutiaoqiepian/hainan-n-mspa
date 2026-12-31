@@ -38,7 +38,7 @@
 |---|---|---|---|
 | Open-Meteo Marine API | https://marine-api.open-meteo.com/v1/marine | 海表温度 SST（**只有海面点有值**，内陆全 null）→ `fog.ts` / `sst.ts` | **B** |
 | NOAA GFS 0.25° pgrb2 | https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/ | 三维云水 CLWMR / 云冰 ICMR（**唯一免费源**）→ `tools/xsec/build_cross.py` | **B** |
-| AWC METAR API | https://aviationweather.gov/api/data/metar | 机场实测（校验真值，不参与评分、不展示）→ `tools/fetch-metar.mjs` | **B** |
+| AWC METAR API | https://aviationweather.gov/api/data/metar | 机场实测：校验真值 + **雾卡「就近机场实况与趋势」展示**（经 `/api/metar` 代理，不参与评分；旧规「不展示」已于 2027-01-01 废止）→ `tools/fetch-metar.mjs` | **B** |
 | Copernicus CDS（ERA5） | https://cds.climate.copernicus.eu/ | 仅 dry-run；等账号做阈值对照（台账 `xsec-era5-validate`） | **B** |
 | NASA GIBS WMTS | https://gibs.earthdata.nasa.gov/wmts/epsg3857/best | 卫星云顶高度（免注册瓦片）→ `tools/obs/sample-cth.mjs` | **B** |
 | AWS elevation-tiles-prod（SRTM 30 m） | https://s3.amazonaws.com/elevation-tiles-prod/skadi/ | 真实 DEM 地形 → `tools/xsec/build_context.py`（主源，无限速） | **B** |
@@ -58,7 +58,7 @@
 | scoring.ts 阈值来源笔记（实现侧） | `research/scoring-thresholds.md` | 每个系数为什么取这个值、哪些"没做也别假装做了" |
 | 免费气象数据源调研（五源实测） | `docs/handoff/stages/阶段三-免费气象数据源调研.md` | 接新数据源前必读；含「谁唯一免费给三维云水」的结论 |
 | 参考资料原文整理与可行性审查 | `docs/handoff/stages/阶段六-00参考资料原文整理与可行性审查.md` | 光线几何引擎的资料底稿 |
-| 平流雾调研（海南） | `docs/handoff/topics/平流雾调研-海南.md` | `fog.ts` 五条判据、为什么硬门槛不参与百分比、SST 来源 |
+| 平流雾调研（海南） | `docs/handoff/topics/平流雾调研-海南.md` | 机制与 SST 来源背景（其「五判据 + 冷面硬门槛」方案已被 2027-01-01 三路并联取代，现行见交接文档第 47 章） |
 | 卫星云顶高度可行性 | `docs/handoff/stages/阶段七-03-卫星云顶高度-可行性落地.md` | GIBS 链路 + 官方调色板 |
 
 ---
@@ -78,7 +78,7 @@
 | 六档分界线 | **92 / 82 / 66 / 48 / 24 / 0** | `data/forecast/levels.ts` | 沿用 SunsetBot/莉景/Windy 分级被二次传播的数值，**各家阈值不同**。微烧线 2026-11-08 由 30 下调到 24，其余五档未动 | ⚠️ 约定值，非标定 |
 | 区间形容词半径 | **±5** | `levels.ts` → `RANGE_DELTA` | 取半个档宽（最窄档 82→92 隔 10 分），保证不跨两条分界 | ⚠️ 约定值 |
 | 分数压缩指数 | **1.8** | `scoring.ts` → `pow(raw, 1.8)` | 由文献 #1（TCC 0.47）与「宁可漏报」共同定 | ⚠️ 半经验；**可改但必须版本化**（`ScoreOpts.formula`），「调小指数会变差」的实测见 `ALGORITHM-COLLAB.md` §1.1 |
-| 雾判据阈值 | T−Td ≤1.5 K / RH ≥93% / 风 2–8 m/s / 低云 ≥30% | `fog.ts` | 预测文档 §6.2 + 本次补充 | ❌ 无雾观测（台账 `fog-feedback-label`） |
+| 雾判据阈值 | 三路并联（辐射雾：露点差 ≤1.2°C、RH ≥93%、低云 ≥15%、风 ≤5 m/s、中云 ≤25%；平流海雾：露点−SST ≥ −0.3 K、风 1.5–7.5 m/s、向岸风、中云 ≤35%；山谷云海：机位 ≥200 m、下方湿层 ≥95%、2 m 干爽、风 ≤6 m/s） | `fog.ts` | 29 机场 4,654 桶 METAR FG 离线回测（召回 92.9% / FPR 6.15%）；**山谷云海未做山地实测回测** | ⚠️ 有回测、非概率标定（台账 `fog-feedback-label`） |
 | GFS 云判据阈值 | 10 mg/kg 等 | `clouds.ts` | 只在 1 天、冰云样本上标定过 | ❌ 季节/暖云适用性未知（台账 `tcdc-multiseason`） |
 
 > **纪律**：这一节的任何数字被改动，提交信息必须写清「依据什么」「影响多少条」
@@ -122,7 +122,7 @@
 ### 7.1 任何 AI 接手时（最低限度，约 20 分钟）
 
 ```
-必读：本文件（114 行）全文  ← 你正在读的这份
+必读：本文件（206 行）全文  ← 你正在读的这份
 必读：research/scoring-thresholds.md（68 行）← 每个系数为什么取这个值
 选读：交接文档 §18（算法四项改进）、§38（中云画布）、§39（等级与区间）
 ```
@@ -166,9 +166,9 @@
 ### 7.6 要做「雾 / 平流雾」
 
 ```
-必读：docs/handoff/topics/平流雾调研-海南.md（306 行）全文
-必读：本文件第一节 + 第四节雾判据那一行（全部无观测标定）
-注意：硬门槛「冷面条件 Td > SST」不满足时显示「不满足」，不是百分比
+必读：docs/handoff/交接文档.md 第 47 章（现行三路并联规则、回测、废止旧规清单）
+必读：本文件第四节雾判据那一行（有回测、非概率标定；山谷路未做山地实测回测）
+背景：docs/handoff/topics/平流雾调研-海南.md（2026-11-05 历史调研，旧「冷面硬门槛」方案已废止）
 ```
 
 ### 7.7 要做「大气剖面 / 光照几何」
@@ -202,5 +202,5 @@
 | 4 | 想解决"分数太挤"，该动压缩指数还是上游画布？为什么？ | `docs/ALGORITHM-COLLAB.md` §1.3（**上游**，因为 65.5% 样本 raw=0，改指数无效） |
 | 5 | 天空霞（clear-sky glow）当前有几条 A 级依据？ | 第四节（答案是：**0 条**，全部 C/D 级，必须自证） |
 
-**答错任何一条 → 回去重读，别动代码。**
+改评分主分前建议能答出这 5 条；答不出先回去读对应章节（不是审批关卡，只是别凭印象改）。
 

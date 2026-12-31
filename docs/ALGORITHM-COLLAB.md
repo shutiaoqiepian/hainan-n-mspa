@@ -21,7 +21,7 @@
 | 2 | **宁可漏报，不可误报** | 任何让全站分数**系统性上浮**的改动，必须满足：平均上浮 **< 1 分** 且 **降低 0 条** | 曾因此否掉「峰值窗口当主分数」（+2.37 均值、30 机位翻转）和 GPT 版 `fAod`（−3.60）。**这条是"优化"的验收标准，不是禁令** |
 | 3 | **只增不减** | 中云抬升这类「补漏报」的改动，数学上必须 `h' ≥ h` 恒成立 | 否则会把本该高的分压低，等于用新 bug 换旧 bug |
 | 4 | **旧口径必须可复算** | `scoreOfAt(m, { formula: 'v1' })` 必须与 2026-11-07 之前的 `scoreOf(m)` **逐位一致**。不传 `formula` 时保持**向后兼容**（默认仍为旧口径，直到页面显式切新版） | 老数据要能复算；`shadow.ts` 必须用同一口径做基线，否则重演「拿裸分当基线」的坑 |
-| 5 | **不许把经验值说成准确率** | C/D 级依据（见 `research/README.md` 第四节）在界面上只能写「当前取值」「已计入评分」，**不能写「准确率」「概率」「实测验证」** | 项目没有观测标定，写"概率"是造假 |
+| 5 | **不许把经验值说成准确率** | C/D 级依据（见 `research/README.md` 第四节）在界面上只能写「当前取值」「环境符合度」「已计入评分」，**不能写「准确率」「概率」**（「实测验证」仅可用于真有实测对照的指标说明） | 环境符合度除法不是校准概率，写"概率"是造假 |
 
 ### 1.1 已测过的一个方向：把 1.8 调小（2026-11-07 实测，结论=否）
 
@@ -91,6 +91,30 @@
 > **一句话**：**调压缩曲线是错的杠杆，因为它救不了 0 分样本。**
 > 真要提升，去上游找——这恰好就是 WorkBuddy 在做的"天空霞"方向。
 
+### 1.4 主分之外的模块与「死判据」修复规则（2027-01-01 新增授权）
+
+> 主人原话：「**全都做，把它做好，过去写的文档很多不可以动的规定实则影响网站优化迭代**」「**不要进行负优化**」。
+
+本节针对**不参与 `scoreOf()` 主分**的子系统：雾卡（`fog.ts` / `fogdata.ts` / `metar.ts`）、海温参考（`sst.ts`）、
+辅助天象词条的 `match` 判据、展示层文案与反馈表单。它们不是霞光主分公式，**不要求套用主分「版本化 v2」流程，也不许拿「旧规不许动」阻止修 bug**。
+
+**明确废止的旧规定**（历史章节里的存档文字保留不删，但不再约束现状）：
+1. 「METAR 只能作校验真值，**不展示给用户**」→ 允许在雾卡展示就近机场实况与气象部门趋势，条件是**注明机场名称、距机位公里数、非现场观测**，且绝不喂给 `scoreOf()`。
+2. 「雾卡硬门槛「冷面条件 Td > SST」不满足时**必须显示不满足、不能给百分比**」→ 已废止（2026-12-31 海口超级平流雾实测 SST 21°C、露点差 −4.5°C 仍起浓雾，露点低于海温不是海雾形成的必要条件；摄影界「平流雾」含辐射/平流/山谷多成因）。现行雾卡为三路并联，无 `gate` 字段。
+3. 「词条 `match` / 阈值**一律不许动**」→ 改为下述「有证据即可修、防负优化四件套」。
+
+**允许自主修复的三类问题**（属 `AGENTS.md` §8.2 范围，不用逐项请示）：
+- **单位 / 字段口径错误**：如 `prof` 的 `wind_speed_10m` 单位是 km/h 却当 m/s 用（放大 3.6 倍）——修复时必须先核对 `hourly_units`，并确认该字段不影响 `scoreOf()`。
+- **死分支 / 永不触发的判据**：如 `lightdust` / `fogbow` 依赖 GFS 粗网格 `visibility`（浓雾 200 m 时 GFS 仍报 24 km，回测 0/56 命中）——改用 ECMWF 露点差等可靠信号，并用历史真值验证不再是死分支。
+- **高误报或过窄口径**：如旧 `cloudsea` 在无雾小时误触发 8.55% 还因 `v=2` 挤掉 78–87 分火烧云词条。
+
+**防负优化四件套（改判据/阈值必须全部满足，缺一不可）**：
+1. **离线回测 FPR 受控**：在 `.cache/fog-backtest/samples.json`（29 机场 4,654 小时桶，56 个 METAR `FG` 正样本、4,598 无 `FG` 对照）上直接跑生产代码复算，假触发率（FPR）不超过 `tools/backtest-fog.mjs` 内置上限（雾卡 A 路 3.50% / 辐射路 6.15%；`cloudsea` ≤3.0%、`fogbow` ≤1.5%，放宽阈值导致超标会被脚本硬断言拦下）。山谷云海支路面向 ≥200 m 山地机位、机场样本覆盖不到，必须如实标「未做山地实测回测」，不拿机场数字贴金。
+2. **文案与代码自洽**：词条 `when` 写的数字必须等于代码阈值；雾卡 `pct` 必须严格等于 `hit / total`（`total` 只数 `ok`/`no`），且文案只能叫「符合度」，禁用「概率 / 一定 / 预报 / 将出现」等词（跑 `text-lint.mjs`）。
+3. **不挤占 Top 5 主菜**：高频环境类词条（如 `lightdust` 薄雾环境）`match` 返回 `1` 且 `local` 保持「常见」，只填 Top 5 空位或挤掉同档填充词；禁止把宽判据刷成 `v=2` 把 78–87 分火烧云挤出前 5（`test-fog.mjs` 有专项断言）。低云区间错开（薄霭 15–45%、云海 ≥45%）避免互相重叠。
+4. **主分零回归**：`scoreOf` / `scoreOfAt` 输入与输出不得因雾模块改动而改变（修 `m.wind10` 单位前先确认 `scoreOf` 不读 `wind10`/`vis`/`t2m`/`td2m`），并跑 `test-formula-version.mjs` / 全量构建。
+
+**仍然碰不得的好纪律（保留）**：历史快照 `data/obs/` 只增不改且必须可复算；`scoreOf()` 改动必须版本化；缺测不当 0 或「没有」（气压层剔地下外插层）；`dist/` 不入库；未经主人明确要求不 `git commit` / `git push` / `git reset --hard`；不动别人的未提交改动、不 `git add -A`。
 
 ---
 
@@ -103,7 +127,7 @@
 
 | 算法 | 文件 | 行数 | 对外函数 | 可调参数 | 依据 | 红线 |
 |---|---|---|---|---|---|---|
-| **霞光评分** | `src/lib/forecast/scoring.ts` | 546 | `scoreOf(m)`、`scoreOfAt(m, opts)` | 无法直接调；只能通过 `ScoreOpts` 注入信号 | 文献 #1（TCC 0.47 → 1.8 次方）、#2（高云 0 不硬归零）、#3（AOD） | ★★★ 结构不可改 |
+| **霞光评分** | `src/lib/forecast/scoring.ts` | 590 | `scoreOf(m)`、`scoreOfAt(m, opts)` | 无法直接调；只能通过 `ScoreOpts` 注入信号 | 文献 #1（TCC 0.47 → 1.8 次方）、#2（高云 0 不硬归零）、#3（AOD） | ★★★ 结构可改但必须按红线 1 版本化（旧规「结构不可改」与红线 1 冲突，已更正） |
 | 高云画布 `fHigh` | 同上 | — | 内部 | 8/55/78 三档平台 | 文献 #2 | ★★ 改档位会影响全站 |
 | 低云遮挡 `fLow` | 同上 | — | 内部 | — | 实测 | ★★ |
 | AOD `fAod` | 同上 | — | 内部 | 0.1/0.2/0.3/0.5/0.8 对照 | 文献 #3/#4 | ★★ |
@@ -123,11 +147,12 @@
 
 | 算法 | 文件 | 行数 | 对外函数 | 依据 | 备注 |
 |---|---|---|---|---|---|
-| **雾潜势** | `fog.ts` | 276 | `computeFog()` | C 级（海南气象台机制）+ 文献 §6.2 | 硬门槛「冷面条件」不满足时**必须显示"不满足"，不能显示百分比** |
-| 海温 SST | `sst.ts` | 102 | `loadSst()`、`sstAt()` | B 级（Open-Meteo Marine） | 只有海面点有值，内陆 null |
+| **雾潜势**（平流雾/海雾/低空云海） | `fog.ts` | 1100 | `computeFog(inp: FogComputeInput): FogResult` | 回测标定（29 机场 4,654 桶 METAR FG 对照，见 `tools/backtest-fog.mjs`）+ 辐射/平流/山谷三机制 | **三路并联，无海温一票否决、无 `gate`**；百分比为「环境符合度 n/m」非概率；雨后不作加分路径；山谷路面向 ≥200 m 山地机位、未做山地实测回测须如实注明。改阈值跑 `test-fog.mjs` + `backtest-fog.mjs` |
+| 海温 SST | `sst.ts` | 104 | `loadSst()`、`sstAt()` | B 级（Open-Meteo Marine） | 仅供平流海雾支路参考（露点−SST ≥ −0.3 K），不再一票否决；粗网格会在陆地格点返回 SST，故用 DEM `seaDirs` 判定真临海与向岸风 |
+| **雾数据/机位/机场实况** | `fogdata.ts` / `fogsitemeta.ts` / `metar.ts` | 236 / 29 / 405 | `loadFogOnlineSeries()` / `fogSiteMeta()` / `summarizeAirport()` | 在线 ECMWF+ICON 单模式请求（km/h 按 `hourly_units` 换算 m/s）；本地 `row.fogLocal` 兜底；AVWX METAR 经 `/api/metar` 代理 | 风速必须核对 `hourly_units`；METAR 只进雾卡参考展示（注明机场与距离、不进 `scoreOf`）；趋势段 `BECMG/TEMPO` 不得污染当前实况；跨午夜标「次日」 |
 | 太阳位置 | `sun.ts` | 63 | `sunPosition()`、`sunElevation()`、`faceMatch()` | A 级（NOAA solcalc） | 与 `xsec/sun.ts` 是两套（⚠️ 别再抄第三份） |
 | **影子分数** | `shadow.ts` | 204 | `continuityFactor()`、`terrainFactor()`、`precipFactor()`、`scoreShadow()` | 实验性 | **只评估用，绝不显示在页面**；必须 `shadow ≤ base` |
-| 文案解读 | `interpret.ts` | 361 | `interpret()`、`interpretOneLine()`、`conflictsOf()` | 规则拼接 | 改阈值必须同步改文案；跑 `test/text-lint.mjs` |
+| 文案解读 | `interpret.ts` | 345 | `interpret()`、`interpretOneLine()`、`conflictsOf()` | 规则拼接 | 改阈值必须同步改文案；跑 `test/text-lint.mjs` |
 | **等级与区间** | `src/data/forecast/levels.ts` | 107 | `LEVELS`、`gradeRangeOf()`、`SCORE_MAX=100`、`RANGE_DELTA=5` | ⚠️ 约定值 | **等级表只准写这一份**，禁止在 tools/ 里抄数组 |
 | 光照几何 | `src/lib/xsec/light.ts` | 275 | `boundaryHeightKm()`、`litAt()`、`terminatorKm()`、`airmass()` | A 级（球面几何 + Beer-Lambert） | 剖面用，不参与评分 |
 
@@ -152,20 +177,20 @@ levels.ts  ← 全站显示层（DecisionHero / SpotTable / SpotRow / 名片 / �
 
 ---
 
-## 四、标准流程（7 步，缺一步就别提交）
+## 四、标准流程（改**主分 / 评分核心**时走这 7 步，缺一步就别提交）
 
 ```
 1. 查依据   → research/README.md（这个参数是 A 级还是 D 级？）
 2. 查台账   → node tools/todo.mjs --all（这条是不是"故意等"的？）
-3. 认领     → 在台账里标记 / 在提交信息里写 id，防止两个 AI 同时改同一处
+3. 记一笔   → 在提交信息或交接文档里写 id，防止两个会话同时改同一处
 4. 存基线   → node tools/grade-dist.mjs --save=/tmp/base.json（改之前）
 5. 改代码
 6. 跑矩阵   → 见第五节
 7. 记录     → 见第八节模板
 ```
 
-> **第 2 步特别重要**：台账里有 12 条是「⏳ 等待」——那是**故意等数据**，不是忘了做。
-> 不查就动手，大概率是在推翻一个刻意的选择。
+> - 只改**主分之外**的模块（雾卡 / 词条 `match` / 展示文案 / 后台 / 样式）时**不用走这 7 步**，按 §1.4 的「有证据即可修 + 防负优化四件套」和 `AGENTS.md` 第 5 章的按类测试来。
+> - **第 2 步特别重要**：台账里带「⏳」的是**故意等数据**，不是忘了做（条数以 `--all` 实际输出为准，别信文档里抄的数字）。任务相关时先看它的「触发」是否已满足（`--due`）；不相关就继续干自己的。
 
 ---
 
@@ -174,14 +199,15 @@ levels.ts  ← 全站显示层（DecisionHero / SpotTable / SpotRow / 名片 / �
 | 改动类型 | 必跑命令 | 通过标准 |
 |---|---|---|
 | **任何**代码改动 | `node node_modules/vue-tsc/bin/vue-tsc.js --noEmit`<br>`npm run build` | 0 错误、构建成功 |
-| 评分核心 / 等级阈值 / 上限 | `node tools/test-boundaries.mjs`（53）<br>`node tools/test-physics.mjs`（23）<br>`node tools/grade-dist.mjs --base=/tmp/base.json` | 全过；平均分变化 < ±1，等级翻转必须能解释 |
+| 评分核心 / 等级阈值 / 上限 | `node tools/test-boundaries.mjs`（54）<br>`node tools/test-physics.mjs`（23）<br>`node tools/grade-dist.mjs --base=/tmp/base.json` | 全过；平均分变化 < ±1，等级翻转必须能解释 |
 | 中云画布 `MID_CANVAS` | `node tools/test-midcloud.mjs`（47）<br>`node tools/ab-midcloud.mjs` | 全过；**平均上浮 < 1 分** 且 **降低 0 条** |
 | 云底照亮窗口 `baselit.ts` | `node tools/test-baselit.mjs`（40） | 全过；算不出时必须 `null`，不许给假时刻 |
 | 影子分数 `shadow.ts` | `node tools/test-shadow.mjs`（14） | 全过；**`shadow ≤ base` 在 980 点网格上恒成立** |
-| 文案 / 解读 | `node tools/test/text-lint.mjs` | 8004 组合全过（禁用词、概率口径） |
+| 文案 / 解读 | `node tools/test/text-lint.mjs` | 全过（7680 霞光 + 324 区间 + 6913 雾参数组合；以脚本实时输出为准，禁用词、概率口径、雾分母与结论自洽） |
+| 雾模块 / METAR / 雾词条 | `node tools/test-fog.mjs`<br>`node tools/backtest-fog.mjs`<br>`node tools/db/test-routes.mjs` | 46 项单测全过；回测召回/FPR 不漂移（雾卡与词条断言全过）；新接口已登记路由 |
 | 预报机位 / 缓存格式 | `node tools/test-cache-format.mjs`<br>`node tools/verify-cache-diff.mjs` | 格式自洽、读写逐字节一致 |
 | 大气剖面 | `python tools/xsec/verify_cross.py`<br>`node tools/xsec/test-light.mjs`（52）<br>`node tools/test-rain.mjs`（19） | 全过 |
-| 剖面页说明面板 | `node tools/test-guide.mjs`（71） | 全过 |
+| 剖面页说明面板 | `node tools/test-guide.mjs`（68） | 全过 |
 | **任何 UI 改动** | `npm run build`<br>桌面 1440 / 手机 360 各看一遍<br>`document.documentElement.scrollWidth - clientWidth === 0` | 无横向溢出、与旧站零回归 |
 
 **算法改动额外必做**：`node tools/diff-scores.mjs` 逐机位对比，
@@ -189,45 +215,34 @@ levels.ts  ← 全站显示层（DecisionHero / SpotTable / SpotRow / 名片 / �
 
 ---
 
-## 六、多 AI 并发协作规则（防冲突，血泪教训）
+## 六、Git 协作纪律（多 AI 并发时期定的，现在仍适用）
 
-> **先认清一个前提：这个仓库里可能同时有多个 AI 在场。**
-> 截至 2026-11-07 已确认至少两个：**DSH（DeepSeek Harness）的 agent** 与 **WorkBuddy**。
-> 它们共享同一块磁盘、同一份工作区（`C:\dsh椰青\18n-mspa`），彼此能看到对方的未提交文件。
-> 所以「另一个 AI 的未提交改动」是**常态**，不是异常。
-
-> 2026-11-07 真实发生：两个 AI 同时在同一个仓库工作，A 已经改了 7 个 `src/` 文件尚未提交，
-> B 若随手 `git add -A`，就会把 A 的半成品一起提交。**下面是避免这件事的规则。**
+> 2026-11-07 曾有两个 AI（DSH / WorkBuddy）同时在同一个仓库改代码，当时定了几条防冲突规则。
+> 现在通常只有一个会话在改，但**工作区经常带有未提交的历史改动**，下面几条仍要守：
 
 | # | 规则 | 为什么 |
 |---|---|---|
-| 1 | **开工前先 `git status`** | 看有没有别人未提交的改动。有 → 不要碰那些文件，也不要用 `git add -A` |
-| 2 | **只用 `git add <具体文件>`**，禁止 `git add -A` / `git add .` | 防止把别人的半成品、临时脚本、`.workbuddy/` 之类一起提交 |
-| 3 | **认领再动手** | 同一时刻一个文件只归一个 AI。认领写在台账或提交信息里 |
-| 4 | **不 force push** | 远端有 CI bot 自动提交（`chore: update forecast cache`），**每次 push 前先 fetch** |
-| 5 | **rebase 前确认工作区** | 有别人的未提交改动时，用 `git pull --rebase --autostash`，rebase 后立刻 `git status` 验证别人的改动还在 |
-| 6 | **不改别人的未提交文件** | 即使看到 bug，也先报告，不要直接改 |
-| 7 | **提交信息必须写清**：依据 + 影响面 + 回滚方式 | 见第八节 |
-| 8 | **临时脚本放 `tools/_tmp-*.mjs` 或不入库** | 别在 `tools/` 里留一次性扫描脚本（会被下一个 AI 当成正式工具） |
+| 1 | **开工前先 `git status`** | 看清有没有别人/上一轮未提交的改动；有 → 别碰那些文件，也不要用 `git add -A` |
+| 2 | **只用 `git add <具体文件>`**，不用 `git add -A` / `git add .` | 防止把未完成的历史改动、临时脚本、`.workbuddy/` 之类一起提交 |
+| 3 | **不 force push；push 前先 fetch** | 远端有 CI bot 自动提交（`chore: update forecast cache`） |
+| 4 | **不改别人的未提交改动**（看到 bug 先报告） | 避免把另一条工作线的半成品覆盖掉 |
+| 5 | **提交信息写清**：依据 + 影响面 + 回滚方式（见第八节） | 以后能查、能回滚 |
+| 6 | **临时脚本放 `tools/_tmp-*.mjs` 或不入库** | 别在 `tools/` 里留一次性扫描脚本（会被下一个 AI 当成正式工具） |
+| 7 | **未经主人明确要求不 `git commit` / `git push` / `git reset --hard`** | 提交与上线由主人决定 |
+
+旧规里的「认领文件」「rebase 前确认」「不碰另一个 AI 认领的 6 个文件」属于当时的具体协作，已不需要。
 
 ---
 
-## 七、当前可认领的改进任务（摘自 `tools/todo.mjs`）
+## 七、现在能动手的任务
 
-> 完整台账：`node tools/todo.mjs --all`。这里只列**现在就能动手**的（○），
-> 「⏳ 等待」的**不要做**——它们在等数据。
-
-| id | 任务 | 难度 | 依赖 | 产出 |
-|---|---|---|---|---|
-| `midcloud-calibrate` | 中云 α 与 RH 阈值标定 | 中 | 需先加回填标签 | 改 `MID_CANVAS` + 重跑 `ab-midcloud` |
-| `fog-feedback-label` | 回填表加「今天有没有起雾」 | 低 | 无（只是没人做） | 改 `FeedbackModal` + `feedback.ts` |
-| `phenomena-count` | 词库显示 60 实际 58 + 2 组重复 | 低 | 无 | 改 `phenomena.ts` |
-| `grade-ladder-visible` | 六档在页面上没有入口 | 低 | **需先问主人**（会占首屏高度） | 加紧凑图例 |
-| `satellite-ctt` | 卫星云顶高度已打通，等样本 | 中 | 快照攒够 | `tools/obs/compare-cth.mjs` |
-| `feedback-backend` | 回填表单 POST 405 | 中 | **需主人选方案**（腾讯问卷 / D1） | 改 `feedback.ts` |
-| `data-gap-watch` | 数据缺口每日自检 | 低 | 无 | 已修三层，需复查 |
-| `a-level-coverage` | A 级样本数够但高分样本少 | 低 | 每周复查 | 无需改代码 |
-| `metar-west-hainan` | 海南西岸无真值观测 | 高 | 需实地放设备 | 无法用代码解决 |
+> **不在文档里抄一份（会过时）**——直接跑 `node tools/todo.mjs --all`：
+> - `○ 可做`：现在就能做
+> - `🔔 到期`：触发条件已满足，可以回头处理
+> - `⏳ 等待`：**别提前做**，等条件满足
+> - `✅ 已完成`：别再重复做
+>
+> 每条都写了「触发 / 判定 / 原因 / 步骤 / 代码位置」。2026-11 时这里曾抄过一张表，后来多条已完成、又新增了多条，抄写版对不上——所以删了。
 
 ---
 
@@ -259,4 +274,4 @@ node node_modules/vue-tsc/bin/vue-tsc.js --noEmit   # 环境是否健康
 npm run build                       # 能不能构建
 ```
 
-四项都过，再开始改算法。
+这几条只花几分钟，帮你看清现状再动手；跑完直接开始任务，不需要为它们请示。

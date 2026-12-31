@@ -1,6 +1,7 @@
 ﻿# CHANGELOG.md · 本对话的全部改动（工程治理 M1–M4）
 
-> **范围**：从基线 `4468f1e1`（审计起点）到 `74e47048`，共 **34 个提交**（功能与文档提交；本文档自身的提交不计入）
+> **范围**：从基线 `4468f1e1`（审计起点）到 `74e47048`，共 **34 个提交**（功能与文档提交；本文档自身的提交不计入）。
+> 其后到 2026-12-13 另有 5 个提交：`9ac23a53` `5d70d8d1` `45059ce1` `f3ee784c`（首页 2.0 视觉升级）`64833727`（AGENTS §8）；再往后看 `git log`。
 > **时间**：2026-12-13
 > **怎么用**：想知道「这一轮到底改了什么、怎么回滚、还有哪些没做」就只看这一份；
 > 细节在各自的专项文档里（`CODEBASE_AUDIT.md` / `CLEANUP_REPORT.md` / `ARCHITECTURE.md` /
@@ -109,7 +110,7 @@
 
 ## 4. 新增的东西（文件级清单）
 
-### 4.1 后端（Cloudflare Pages Functions，17 条接口）
+### 4.1 后端（Cloudflare Pages Functions，18 条接口）
 
 | 文件 | 接口 | 权限 |
 |---|---|---|
@@ -195,7 +196,7 @@ node tools/test-boundaries.mjs        # 54 项
 node tools/test-physics.mjs           # 23 项
 node tools/test-formula-version.mjs   # 36 项
 node tools/test/text-lint.mjs         # 7680 组文案
-node tools/db/test-routes.mjs         # 路由表 17/17
+node tools/db/test-routes.mjs         # 路由表 ↔ 文件一一对应（以脚本输出为准）
 npm run server:test                   # Node 适配器 6 项
 
 # 2. 线上体检
