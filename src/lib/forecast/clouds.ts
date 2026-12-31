@@ -9,7 +9,7 @@
 
    识别思路（也是气象上判云属的老办法）：
      1. 一个气压层云量 ≥ 30% 或相对湿度 ≥ 80% → 这一层有云
-     2. 按位势高度分三档：低云 <2km、中云 2–6km、高云 >6km
+     2. 按位势高度粗略分三档（本站简化分档，非 WMO 完整定义）：低云 <2km、中云 2–6km、高云 ≥6km
      3. 在高/中/低档里，按「云量 + 湿度 + 温度 + 降水 + 对流」挑云属
    输出既是给「大气截面图」画柱状图的，也是给解读文案用的。
 
@@ -80,7 +80,7 @@ function highGenus(c: JudgeCtx): { code: string; genus: string; species: string;
     return {
       code: 'Ci', genus: '卷云', species: rh < 32 ? '毛卷云 / 钩卷云' : '絮状卷云',
       lit: true,
-      note: '丝缕状薄云，太阳落山后十几分钟仍会被照亮，颜色偏粉紫'
+      note: '丝缕状薄云，低角度阳光容易照亮，颜色可能偏粉紫或橙红'
     }
   }
   if (cover >= 75 || rh >= 72) {
@@ -96,8 +96,8 @@ function highGenus(c: JudgeCtx): { code: string; genus: string; species: string;
     code: 'Cc', genus: '卷积云', species: cover > 55 ? '鱼鳞状卷积云' : '卷积云',
     lit: true,
     note: cover > 55
-      ? '鱼鳞/排骨状排列，夕阳斜照时像撒了一把碎金'
-      : '成团的小云块，容易被夕阳点成亮橙色'
+      ? '鱼鳞/排骨状排列，低角度阳光斜照时容易出现金色高光'
+      : '成团的小云块，容易被低角度阳光染亮'
   }
 }
 
@@ -129,7 +129,7 @@ function midGenus(c: JudgeCtx): { code: string; genus: string; species: string; 
     code: 'Ac', genus: '高积云', species,
     lit: !c.blockedBelow,
     note: cover > 55
-      ? '成片的块状云，边缘会被夕阳镀上金边，是“金边云”的主力'
+      ? '成片的块状云，边缘容易被阳光镀上亮边，是“金边云”的常见来源'
       : '零散的块状云，能形成有趣的透光缝隙'
   }
 }
@@ -144,7 +144,7 @@ function lowGenus(c: JudgeCtx, totalCloudTop: number | null): { code: string; ge
     return {
       code: 'Cb', genus: '积雨云', species: '秃积雨云 / 砧状积雨云',
       lit: true,
-      note: '对流云顶能冲到 8 km 以上，日落时顶部会被染红，但云底多半压得很低'
+      note: '对流云顶能冲到 8 km 以上，日出日落时顶部可能被染红，但云底多半压得很低'
     }
   }
 
@@ -171,12 +171,14 @@ function lowGenus(c: JudgeCtx, totalCloudTop: number | null): { code: string; ge
     return {
       code: 'Cu', genus: '积云', species: capeV >= 1500 ? '浓积云' : '淡积云',
       lit: true,
-      note: '一朵朵立在半空，边缘会被夕阳描成金边，是最常见的“金边云”'
+      note: '一朵朵立在半空，边缘容易被阳光描亮，是常见的“金边云”来源'
     }
   }
 
   return {
-    code: 'Sc', genus: '碎积云', species: '碎积云',
+    /* 碎积云不是层积云：Sc 是层积云代码，碎积云用 Fc（Cu fra）区分，
+       否则下面 selfSeals 与词库 has('Sc') 会把碎积云当成层积云 */
+    code: 'Fc', genus: '碎积云', species: '碎积云',
     lit: true,
     note: '零散碎云，几乎不挡光，运气好能烧出“云烧穿”的效果'
   }
@@ -308,7 +310,7 @@ export function cloudProfile(
     sheets.push({
       base, top, cover, genera, lit,
       text: genTxt + ' · 云底约 ' + km(base) + ' · 云顶约 ' + km(top) +
-        ' · 云量 ' + cover + '%' + (lit ? ' · 能被夕阳照亮' : ' · 多半照不到')
+        ' · 云量 ' + cover + '%' + (lit ? ' · 能被低角度阳光照亮' : ' · 多半照不到')
     })
     cur = []
   }

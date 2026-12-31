@@ -39,18 +39,28 @@ const mk = (o) => ({
 const problems = []
 const push = (label, kind, detail) => problems.push({ label, kind, detail })
 
-function scan(label, res) {
+function scan(label, res, kind) {
   const all = [res.headline, res.advice, ...res.pros, ...res.cons].join(' ')
   if (/略毛/.test(all)) push(label, '口语', '含「略毛」')
   if (/海面|海边|靠海/.test(all)) push(label, '地形预设', '含「海面/海边/靠海」')
   if (/系数 \d\./.test(all)) push(label, '术语未解释', '含裸「系数 0.x」')
   if (/理想 40–80|40–80% 的理想/.test(all)) push(label, '区间不符', '高云理想区间应为 55–78%')
-  if (/地平线干净|基本不挡/.test(all) && /短板是低云|低云遮挡（/.test(res.headline)) {
+  if (/地平线干净|基本不挡|不挡地平线/.test(all) && /短板是低云|低云遮挡（/.test(res.headline)) {
     push(label, '自相矛盾', '低云被说干净，又说是主要短板')
   }
   if (/日出/.test(all) && /回光/.test(res.advice)) push(label, '物理错误', '日出建议里出现「回光」')
   if (res.advice.includes('重点赌云缝') && res.headline.includes('重点赌云缝')) {
     push(label, '重复', 'headline 与 advice 都含「重点赌云缝」')
+  }
+  /* 2026-12-31 文案专项补充护栏 */
+  if (/一年里排得上号|机位会很挤|一两分钟|就能出片/.test(all)) {
+    push(label, '无依据断言', '出现「一年排得上号 / 机位很挤 / 一两分钟 / 就能出片」')
+  }
+  if (/%%|0\.95 折|不在画面里|能看全太阳|雨后常出|多留 10 分钟/.test(all)) {
+    push(label, '措辞或符号硬伤', all)
+  }
+  if (kind === 'sunrise' && /夕阳|落日/.test(all)) {
+    push(label, '日出混入夕阳措辞', all)
   }
 }
 
@@ -62,7 +72,7 @@ for (const kind of ['sunrise', 'sunset'])
         for (const aod of [0.08, 0.25, 0.45, 0.9])
           for (const pop of [5, 45, 80]) {
             scan(`${kind}/score${score}/h${high}/l${low}/a${aod}/p${pop}`,
-              interpret(mk({ kind, score, m: { high, mid: 20, low, aod, pop, rh: 75, vis: 20, t2m: 26 } })))
+              interpret(mk({ kind, score, m: { high, mid: 20, low, aod, pop, rh: 75, vis: 20, t2m: 26 } })), kind)
             n++
           }
 
@@ -75,11 +85,10 @@ for (const high of [0, 5, 8, 20, 30, 40, 45, 55, 65, 78, 80, 85, 93, 100]) {
 }
 
 /* ============================================================
-   雾文案专项检查（2026-11-05 加）
+   雾文案专项检查（2026-11-05 加；2027-01-01 适配三路并联版）
    ------------------------------------------------------------
-   为什么单独一段：雾的百分比最容易被写成「成雾概率 80%」，
-   而我们**没有任何雾观测**，那个数字是编的。
-   把这条边界做成机器检查，而不是靠人记（交接文档 §36）。
+   为什么单独一段：雾的百分比是「环境符合度 n/m」，最容易被写成「成雾概率 80%」。
+   把这条边界、结论与路径点亮自洽、小数格式化做成机器检查，而不是靠人记（交接文档 §47）。
    ============================================================ */
 {
   const fr = await build({
@@ -95,50 +104,106 @@ for (const high of [0, 5, 8, 20, 30, 40, 45, 55, 65, 78, 80, 85, 93, 100]) {
   /* 至少要有其中一个，表明它还是「提示」口吻 */
   const NEED_ONE = ['潜势', '符合度', '可能', '参考', '不是']
 
-  /* 穷举：温度/露点/湿度/风/低云/海温 各档 + 两个清晨小时 */
+  /* 2027-01-01 多路径重构后的穷举：直接传 00–12 时逐小时序列，调生产 computeFog。
+     保留原四条铁律（禁用词 / 提示口吻 / 数据缺测明说 / 百分比自洽），
+     并新增三条防负优化护栏（不再返回 gate、不设雨后路径、没雾窗就不能给「潜势中等/较高」）。 */
+  const dayStart = Date.parse('2027-01-02T00:00:00+08:00')
+  const sunriseMs = Date.parse('2027-01-02T07:05:00+08:00')
+  const mkHours = (o) => Array.from({ length: 13 }, (_, h) => ({
+    ms: dayStart + h * 3600e3,
+    t2m: o.t, td2m: o.t - o.spread, rh2m: o.rh,
+    low: o.low, mid: o.mid, high: 20,
+    wind10: o.wind, windDir: o.wdir,
+    precipMm: o.rain ? 0.5 : 0, precipPrev6: o.rain ? 3.2 : 0,
+    rh1000: o.rh, t1000: o.t - 0.5, z1000: 120,
+    rh975: o.rh975, z975: 320,
+    rh925: o.rh925, t925: o.t - 1, z925: 780,
+    rh850: 70, t850: o.t - 5, z850: 1520,
+    iconD2m: o.iconSpread, iconLow: o.low, sst: o.sst
+  }))
+
   let fogN = 0
-  for (const t of [22, 24, 26]) {
-    for (const spread of [0.3, 1.2, 3.0]) {
-      const td = t - spread
-      for (const rh of [88, 94]) {
-        for (const wind of [1, 5, 12]) {
-          for (const low of [10, 40]) {
-            for (const sst of [null, 20.0, 28.7]) {
-              const res = computeFog({ t2m: t, td2m: td, rh, low, wind10: wind, sst, hour: 6 })
-              fogN++
-              const text = res.guide.join(' ')
-              for (const w of BANNED) {
-                if (text.includes(w)) {
-                  push(`T=${t} Td=${td} RH=${rh} 风=${wind} SST=${sst}`, '雾文案禁用词',
-                    `指导里出现了「${w}」—— 雾是潜势提示，不能说成预报/概率`)
-                }
-              }
-              if (!NEED_ONE.some((w) => text.includes(w))) {
-                push(`T=${t} Td=${td} RH=${rh}`, '雾文案缺提示口吻',
-                  '指导里既没写「潜势」也没写「符合度/可能/参考/不是」')
-              }
-              /* 数据状态非 ok 时，必须出现「数据不足/不完整/实验性/没有数据」之一 */
-              if (res.dataStatus !== 'ok') {
-                const okWords = ['数据不足', '不完整', '实验性', '没有数据', '没有海温', '缺测', '没有观测']
-                if (!okWords.some((w) => text.includes(w))) {
-                  push(`dataStatus=${res.dataStatus}`, '雾数据缺失未说明',
-                    '数据不齐时必须明说，不能让人以为是「确定没有雾」')
-                }
-              }
-              /* 必要条件不成立时，指南里必须点明「基本可以排除」 */
-              if (res.gate === 'no' && !text.includes('排除')) {
-                push(`SST=${sst} Td=${td}`, '雾硬门槛未明说',
-                  '冷面条件不满足时必须说清「这一类雾基本可以排除」')
-              }
-              /* 百分比必须能对上「满足几条 ÷ 可用几条」 */
-              const usable = res.basis.filter((b) => b.state === 'ok' || b.state === 'no')
-              if (res.total !== usable.length) {
-                push(`T=${t}`, '雾分母算错', `total=${res.total} 但可判定条数=${usable.length}`)
-              }
-              if (res.pct != null && res.total > 0) {
-                const expect = Math.round((res.hit / res.total) * 100)
-                if (res.pct !== expect) {
-                  push(`T=${t}`, '雾百分比算错', `pct=${res.pct} 应为 ${expect}`)
+  for (const t of [20, 26]) {
+    for (const spread of [0.2, 1.0, 1.8, 4.5]) {
+      for (const rh of [78, 91, 96]) {
+        for (const wind of [0.8, 2.5, 6.0, 11]) {
+          for (const low of [8, 35]) {
+            for (const mid of [8, 30]) {
+              for (const sst of [null, 20.5, 28.5]) {
+                for (const wdir of [10, 190]) {
+                  const o = {
+                    t, spread, rh, wind, low, mid, sst, wdir,
+                    rh975: rh, rh925: spread < 1.2 ? 92 : 76,
+                    iconSpread: spread <= 1.8 ? 1.1 : 3.0,
+                    rain: (spread + wdir) % 2 > 0.5
+                  }
+                  for (const site of [{ groundElev: 10, seaDirs: [0] }, { groundElev: 650, seaDirs: [] }, { groundElev: null, seaDirs: null }]) {
+                    const res = computeFog({
+                      hours: mkHours(o),
+                      groundElev: site.groundElev,
+                      lat: 20, lon: 110, sunriseMs,
+                      seaDirs: site.seaDirs,
+                      sourceLabel: '文案自检'
+                    })
+                    fogN++
+                    const label = `T=${t}/d=${spread}/w=${wind}/SST=${sst}/sea=${JSON.stringify(site.seaDirs)}/wd=${wdir}`
+                    const guideText = res.guide.join(' ')
+                    const allText = [
+                      guideText, res.verdictText, res.sourceNote,
+                      res.times.summary, res.times.goldenNote, res.times.extraNote || '',
+                      res.height.rangeText, res.height.relativeText, res.height.tipText,
+                      ...res.paths.map((p) => `${p.name} ${p.detail}`),
+                      ...res.basis.map((b) => `${b.label} ${b.value} ${b.need} ${b.why}`)
+                    ].join(' ')
+
+                    for (const w of BANNED) {
+                      if (allText.includes(w)) {
+                        push(label, '雾文案禁用词', `输出文案里出现了「${w}」—— 雾是潜势提示，不能说成预报/概率`)
+                      }
+                    }
+                    if (!NEED_ONE.some((w) => guideText.includes(w))) {
+                      push(label, '雾文案缺提示口吻', '指导里既没写「潜势」也没写「符合度/可能/参考/不是」')
+                    }
+                    if (res.dataStatus !== 'ok') {
+                      const okWords = ['数据不足', '不完整', '实验性', '没有数据', '没有海温', '缺测', '没有观测']
+                      if (!okWords.some((w) => guideText.includes(w))) {
+                        push(`dataStatus=${res.dataStatus}`, '雾数据缺失未说明',
+                          '数据不齐时必须明说，不能让人以为是「确定没有雾」')
+                      }
+                    }
+                    if ('gate' in res) {
+                      push(label, '过时字段残留', 'FogResult 不应再返回 gate（冷面一票否决已取消）')
+                    }
+                    if (res.paths.some((p) => p.key === 'postRain')) {
+                      push(label, '雨后路径复活', '按用户经验与回测证据，雨后不设加分路径')
+                    }
+                    if (!res.times.found && (res.verdict === 'strong' || res.verdict === 'likely')) {
+                      push(label, '结论与时间窗矛盾', '没有连成片的命中时间窗，却给了「潜势中等/较高」')
+                    }
+                    const anyPathOn = res.paths.some((p) => p.active)
+                    if (!anyPathOn && res.verdict !== 'none' && res.verdict !== 'missing') {
+                      push(label, '结论与路径点亮矛盾', `三条路径均未点亮，verdict 却是 ${res.verdict}（${res.verdictText}）`)
+                    }
+                    if (anyPathOn && res.verdict !== 'strong' && res.verdict !== 'likely') {
+                      push(label, '结论与路径点亮矛盾', `有路径点亮，verdict 却是 ${res.verdict}`)
+                    }
+                    if (/\d+\.\d{3,}/.test(allText)) {
+                      const bad = allText.match(/.{0,12}\d+\.\d{3,}.{0,12}/)?.[0]
+                      push(label, '雾文案未格式化小数', `输出里出现长浮点数：${bad}（展示前请用 r1()/Math.round()）`)
+                    }
+                    const usable = res.basis.filter((b) => b.state === 'ok' || b.state === 'no')
+                    if (res.total !== usable.length) {
+                      push(label, '雾分母算错', `total=${res.total} 但可判定条数=${usable.length}`)
+                    }
+                    const okCount = usable.filter((b) => b.state === 'ok').length
+                    if (res.hit !== okCount) {
+                      push(label, '雾分子算错', `hit=${res.hit} 但实际 ok 条数=${okCount}`)
+                    }
+                    const expectPct = res.total ? Math.round((res.hit / res.total) * 100) : null
+                    if (res.pct !== expectPct) {
+                      push(label, '雾百分比算错', `pct=${res.pct} 应为 ${expectPct}`)
+                    }
+                  }
                 }
               }
             }
@@ -147,10 +212,41 @@ for (const high of [0, 5, 8, 20, 30, 40, 45, 55, 65, 78, 80, 85, 93, 100]) {
       }
     }
   }
+  /* 再补「核心数据全缺测」分支 */
+  {
+    const res = computeFog({
+      hours: [], groundElev: 10, lat: 20, lon: 110, sunriseMs, seaDirs: [0]
+    })
+    fogN++
+    if (res.dataStatus !== 'missing' || res.pct !== null || res.verdict !== 'missing') {
+      push('空序列', '雾缺测兜底异常', JSON.stringify({ s: res.dataStatus, pct: res.pct }))
+    }
+  }
   console.log(`  雾判据扫描 ${fogN} 种组合`)
 }
 
 console.log(`扫描 ${n} 种参数组合`)
+
+/* 天象词库：出现时间必须跟当前时段（日出/日落）一致，拍摄提示不得长 */
+{
+  const pr = await build({
+    entryPoints: [path.join(ROOT, 'src/data/forecast/phenomena.ts')],
+    bundle: true, format: 'esm', write: false, platform: 'node',
+    alias: { '@': path.join(ROOT, 'src') }
+  })
+  const { PHENOMENA, hoursOf, scopeOf } = await import(
+    'data:text/javascript;base64,' + Buffer.from(pr.outputFiles[0].text).toString('base64'))
+  for (const p of PHENOMENA) {
+    if (p.shoot && p.shoot.length > 14) {
+      push(p.key, '拍摄提示过长', `shoot 超过 14 字：${p.shoot}`)
+    }
+    const s = scopeOf(p)
+    if (s === 'lowSun' || s === 'dawn') {
+      const wDawn = hoursOf(p, 'dawn')
+      if (/日落|夕阳/.test(wDawn)) push(p.key, '日出时段配日落时间', wDawn)
+    }
+  }
+}
 if (problems.length) {
   console.log(`❌ 发现 ${problems.length} 处问题：`)
   const byKind = {}

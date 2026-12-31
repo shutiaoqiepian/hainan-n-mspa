@@ -4,8 +4,8 @@ import type { Phototip, Row } from '@/lib/forecast/types'
 import { PHENOMENA } from '@/data/forecast/phenomena'
 import FogCard from './FogCard.vue'
 
-/** 当次能拍的天象：从词库里按当前天况挑出来的几条，做成小卡片。
-    默认收着标题，点开看「为什么 / 怎么拍」——比原来藏在「详情」里更容易发现。
+/** 当次匹配的天象：从词库里按当前天况挑出来的几条，做成小卡片。
+    默认收着标题，点开看「出现条件」，少数词条附一句简短拍摄提示。
     每张卡片带一个稀有度评级（每天 / 常见 / 少见 / 罕见 / 几乎不可能），
     和词库用的是同一套词、同一套配色，用户不用记两套说法。 */
 
@@ -47,7 +47,7 @@ const total = PHENOMENA.length
       <div class="tb">
         <p v-if="t.window"><b>出现时间：</b>{{ t.window }}</p>
         <p><b>为什么可能出现：</b>{{ t.why }}</p>
-        <p><b>怎么拍：</b>{{ t.shoot }}</p>
+        <p v-if="t.shoot"><b>拍摄提示：</b>{{ t.shoot }}</p>
       </div>
     </details>
     <div v-if="otherGroups.length" class="fc-tipother">

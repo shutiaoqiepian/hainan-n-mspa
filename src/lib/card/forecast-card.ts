@@ -367,7 +367,7 @@ function drawSpot(ctx: TextCtx, cv: HTMLCanvasElement, d: ForecastCardInput): vo
 
   setFont(ctx, '500', 26)
   ctx.fillStyle = p.text2
-  ctx.fillText(r.spot.area + ' · 海拔 ' + Math.round(r.spot.lat * 100) / 100 + '°N ' +
+  ctx.fillText(r.spot.area + ' · 坐标 ' + Math.round(r.spot.lat * 100) / 100 + '°N ' +
     Math.round(r.spot.lon * 100) / 100 + '°E', pad, 348)
 
   /* 日期时间 —— 分享图上最该被看清的一行，做成强调块 */
@@ -726,13 +726,13 @@ function clarityWord(v: number): string {
   return v >= 85 ? '水晶天' : v >= 70 ? '玻璃天' : v >= 55 ? '通透' : v >= 40 ? '一般' : '发灰'
 }
 function raysWord(v: number): string {
-  return v >= 70 ? '很可能' : v >= 45 ? '有机会' : v >= 25 ? '可蹲一蹲' : '基本没有'
+  return v >= 70 ? '条件较齐' : v >= 45 ? '有机会' : v >= 25 ? '条件一般' : '条件偏弱'
 }
 function pillarWord(v: number): string {
-  return v >= 55 ? '光柱很可能' : v >= 35 ? '有机会' : v >= 20 ? '看运气' : '基本没有'
+  return v >= 55 ? '条件较齐' : v >= 35 ? '有机会' : v >= 20 ? '条件一般' : '条件偏弱'
 }
 function rainbowWord(v: number): string {
-  return v >= 60 ? '彩虹窗口' : v >= 35 ? '可能有虹' : v >= 15 ? '概率低' : '无'
+  return v >= 60 ? '条件较齐' : v >= 35 ? '有机会' : v >= 15 ? '条件偏弱' : '条件不足'
 }
 
 /* ---------- 入口 ---------- */

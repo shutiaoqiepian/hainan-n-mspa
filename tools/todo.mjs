@@ -143,48 +143,46 @@ export const ITEMS = [
   /* ---------- 雾（§36） ---------- */
   {
     id: 'fog-feedback-label',
-    title: '回填表加「今天有没有起雾」，这是通往「真·起雾概率」的唯一入口',
-    state: 'open',
+    title: '雾况回填表单已加；还差后端落库与判据快照配对，攒够样本后才能校准「概率」',
+    state: 'pending',
     trigger: {
-      text: '现在就能做，不需要等数据（只是没人做）。做完后累计样本 1–2 个雾季（约 2027–2028）可标定',
+      text: '先等 feedback-backend 解决表单 POST 405（或主人选定托管表单/问卷方案）；落库稳定后攒 30–50 个有雾配对样本再做校准',
       metric: null
     },
     why:
-      '现在的雾百分比是「5 条判据满足几条」的除法，不是概率 —— 因为我们一个雾观测都没有。' +
-      '要变成真概率，必须有「当时判断 vs 实际结果」的配对样本。' +
-      '站点已经有「拍完回填」的表单，只要加一个「有没有起雾」的勾选，就能开始攒标签。' +
-      '这是唯一不需要额外买数据、不需要装摄像头的路子（§36.11）。',
+      '【2027-01-01 进度更新】雾况回填入口已经做完：雾卡底部按钮「现场雾况与雾高回填」会打开表单，' +
+      '可选「地面白雾 / 低空云海·穿楼雾 / 无雾（薄霾或低云）」并填写拍摄位置离地高度，POST 字段沿用 sunset-feedback；' +
+      '后台未开通时照旧生成一行文字复制给管理员，不虚报已送达。' +
+      '但要做逻辑回归校准，必须把「回填时刻的模型潜势结论/判据快照」和标签一起结构化存进数据库，' +
+      '光靠人工复制文本攒不齐可机读配对，所以此项继续挂起，不能虚假标 done。',
     how: [
-      '在拍完回填表单里加一项：今天有没有遇到雾（没雾 / 薄雾 / 浓雾遮阳 / 浓雾能见度极低）',
-      '回填数据里同时存下当时的 5 条判据结果（现在每天都会算，只是没存）',
+      '【已完成】FeedbackModal.vue + feedback.ts 增加 mode="fog"（fogScene、fogHeight），不污染霞光反馈 isDone 标记',
+      '等 feedback-backend 落地后：提交雾况时同步写入服务端库（机位、时间、fogScene、fogHeight、当时 verdict/paths/height/times 快照）',
       '攒够 30–50 个「有雾」样本后，用逻辑回归做第一次校准，出可靠性图',
-      '⚠️ 校准前界面永远叫「环境符合度」，不能叫概率（text-lint 已经在管这条）'
+      '⚠️ 校准前界面永远叫「环境符合度 / 潜势」，不能叫概率（text-lint 已经在管这条）'
     ],
-    doc: '交接文档 36.11；调研报告 docs/handoff/topics/平流雾调研-海南.md §7',
-    files: ['src/components/forecast/FeedbackModal.vue', 'src/lib/forecast/feedback.ts']
+    doc: '交接文档 36.12；§36.11 历史设想',
+    files: ['src/components/forecast/FeedbackModal.vue', 'src/lib/forecast/feedback.ts', 'src/components/forecast/FogCard.vue']
   },
   {
     id: 'fog-radiation-type',
-    title: '辐射雾单独一套判据（现在的雾卡片只判了平流雾）',
-    state: 'pending',
+    title: '辐射雾 / 平流海雾 / 山谷云海多路径并联判据（原「辐射雾单独一套判据」）',
+    state: 'done',
     trigger: {
-      text: '等平流雾卡片跑一段时间、看用户反馈有没有「明明是晨雾却说冷面不满足」的困惑',
+      text: '2027-01-01 已闭环：不再要求冷海面一票否决，辐射雾与平流海雾、山谷云海并联，满足一类即点亮',
       metric: null
     },
     why:
-      '现在的 5 条判据要求「露点 > 海温」，这是平流雾的必要条件。' +
-      '但内陆/山区/河谷的晨雾是辐射雾，靠夜间辐射冷却，**根本不需要冷海面**，' +
-      '所以现在内陆机位会一直显示「该点不是海面 / 冷面条件不适用」，对那种雾没有判断力。' +
-      '机制不同，判据要另写（T−Td、弱风 <3 m/s、晴朗少云、夜间时长、逆温代理）。' +
-      '先不写是因为怕两套判据同时出现把界面搞复杂，先看平流雾这条跑得怎么样。',
+      '【历史背景】旧雾卡只有一套 5 判据且要求「露点 > 海温」，内陆辐射雾根本不需要冷海面，' +
+      '导致内陆/山区机位一直显示「该点不是海面 / 冷面条件不适用」，海口 2026-12-31 超级平流雾也被误报「冷面不满足」。',
     how: [
-      '先观察：内陆机位（五指山、白沙九架岭这类）用户有没有反馈「雾没提示出来」',
-      '若要做：新增 radiationFog 判据函数，判据换成 弱风 + 近饱和 + 少云 + 清晨，不需要 SST',
-      '两套判据按机位类型分流：沿海算平流雾，内陆算辐射雾，都算的话两条都显示但标清区别',
-      '⚠️ 视觉上必须区分开 —— 摄影圈的「云海」（辐射雾/层积云）和「海雾」不是一回事（调研报告 §5.3）'
+      '【已完成 2027-01-01】fog.ts 重写为三路并联：辐射雾/城市低空雾（ECMWF A 路 + ICON 印证 B 路）、平流海雾（向岸风+近冷面）、山谷云海（≥200 m 机位上干下湿）',
+      '同时修掉 wind_speed_10m 把 km/h 当 m/s（放大 3.6 倍）的单位 bug；去掉风速下限 2 m/s（真雾中位风速仅 1.56 m/s）',
+      '按用户经验「雨后几乎没有可拍的平流雾」+ 回测假阳性验证，不设雨后加分路径，仅保留雨后低云压顶提醒',
+      '回测证据：29 机场 4,654 桶（56 个 METAR FG），A 路召回 83.9%/FPR 3.50%，A OR B 召回 92.9%/FPR 6.15%（留出测试 86.7%）；node tools/backtest-fog.mjs 逐桶复算'
     ],
-    doc: '调研报告 docs/handoff/topics/平流雾调研-海南.md §7 第 3 条；交接文档 36.11',
-    files: ['src/lib/forecast/fog.ts', 'src/components/forecast/FogCard.vue']
+    doc: '交接文档 36.12；docs/handoff/topics/雾卡多路径重构与回测-2027-01-01.md',
+    files: ['src/lib/forecast/fog.ts', 'src/lib/forecast/fogdata.ts', 'src/components/forecast/FogCard.vue', 'tools/backtest-fog.mjs']
   },
 
   /* ---------- 仓库体积（长期，§35） ---------- */
@@ -217,14 +215,14 @@ export const ITEMS = [
     title: '云种剖面要不要改用多模式平均（现状：剖面看 ECMWF 单模式，计分看三家平均）',
     state: 'pending',
     trigger: {
-      text: 'A 级样本 ≥30 天，或 A 级报 ::warning::（误报率≥25% 且样本≥10），或 A 级误报集中在「高云多但没烧」',
-      metric: 'aFalseAlarmWarning'
+      text: 'A 级样本 ≥30 天，或 A 级误报率 ≥25% 且样本 ≥10（这两条自动判）；另若人工看误报明细发现集中在「高云多但没烧」也可提请评估',
+      metric: 'aSamples30dOrFaWarning'
     },
     why:
       '换了等于换数据源。哪套更准正是 A 级校验要回答的问题，没样本就改是「没有证据的改动」——和第 18 章否定 GPT fAod 同一个理由。',
     how: [
-      '先量不改：用 data/obs 的快照统计分歧大的城市里，实况更接近哪一套（快照存了 high/mid/low 与逐层原始值）',
-      '再写候选实现：参考 candidates/continuous.ts 的做法，独立模块 + tools/compare-candidates.mjs 逐机位对照',
+      '【已完成 2026-12-31】先量不改：node tools/compare-profile-sources.mjs（只读不写）。结果：A 级同址配对 781 个样本（晴空 409、低云封挡 109）中，区分 METAR 无云 vs 低云封挡的 AUC：三模式平均 low = 0.987（封挡组中位 89%），ECMWF 气压层低层最大云量 = 0.956（中位 58%）；两套指标 |差值|≥20 个百分点的占 2529/8288（30.5%）。阈值交叉分歧方向完全单边：三模式 low≥50% 但剖面低层≤25% 的共 76 个（其中 METAR 低云封挡 23、无云 12、SCT/FEW 等其他云况 41），反方向（剖面≥50% 但 low≤25%）0 个。说明在两者严重分歧的样本里，实测有低云或碎云的比例高于完全无云，且三模式 low 的整体 AUC 更高；但 76 例中有 41 例只是 SCT/FEW 等中间云况，不能全算成「低云封挡」。注意口径：气压层只存了 coverPct/heightM 未存各层 RH，且单层最大值与随机重叠云量定义不同。',
+      '下一步（待主人拍板，勿直接换源）：云属判读仍需气压层温湿/液冰，不能整个删掉气压层剖面；可立项讨论「剖面层云量是否改用与计分同源的多模式 cloud_cover 或做两套数值分开展示」，先写独立候选模块做逐机位 A/B',
       '只认 A 级结论；B 级（45km 就近代表）只能看趋势，不能拿来定数据源',
       '动之前跑 test-boundaries / test-physics，并记下 diff-scores 的平均变化；超过 ±1 分要先解释清楚',
     ],
@@ -609,6 +607,22 @@ async function evaluate(item) {
         ? `A 级可判定 ${judged} 个、误报率 ${rate}%（触发线：样本 ≥10 且 ≥25%）`
         : '还没有 A 级可判定样本'
     }
+  }
+
+  /* profile-data-source 的文本是「≥30 天 或 误报率 ≥25%」，两个条件满足其一即到期。
+     2026-12-31 前它只绑了 aFalseAlarmWarning，漏了 ≥30 天分支，A 级已满 42 天也没提醒。 */
+  if (item.trigger.metric === 'aSamples30dOrFaWarning') {
+    const n = days.length
+    const judged = A?.judged ?? 0
+    const rate = A?.falseAlarmRate
+    const fa = judged >= 10 && typeof rate === 'number' && rate >= 25
+    const dPart = n
+      ? `A 级覆盖 ${n} 天（触发线 ≥30 天${n >= 30 ? '，已达' : ''}）`
+      : '还没有 A 级覆盖天数'
+    const fPart = judged
+      ? `误报率 ${rate}%（样本 ${judged}，触发线：样本 ≥10 且 ≥25%）`
+      : '还没有 A 级可判定样本'
+    return { due: n >= 30 || fa, detail: dPart + '；' + fPart }
   }
 
   if (item.trigger.metric === 'repoSize') {

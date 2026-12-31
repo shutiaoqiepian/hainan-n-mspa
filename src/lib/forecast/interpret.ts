@@ -48,7 +48,6 @@ export function interpret(i: InterpretInput): Interpretation {
   const low = m.low ?? 0
   const aod = m.aod ?? 0.25
   const pop = m.pop ?? 0
-  const ell = i.sun?.el ?? null
 
   /* ---- 高云：画布 ----
      ★ 区间必须和 scoring.ts 的 fHigh() 一致，否则文案会自相矛盾：
@@ -78,82 +77,84 @@ export function interpret(i: InterpretInput): Interpretation {
      原来这里写死「沉入海面」，对它们全是错的。
      改成中立说法：日出「升起」、日落「落下」，后面统一用「地平线」。 */
   const horizonAct = i.kind === 'sunrise' ? '升起' : '落下'
+  /* 注意：low 是区域平均低云量，不等于日出/日落方位地平线无遮挡（那部分由 horizonBlock 处理） */
   if (low <= 15) {
-    pros.push('低云只有 ' + pct(low) + '，地平线干净，能看全太阳' + horizonAct + '的全过程')
+    pros.push('低云少（' + pct(low) + '），头顶及周边低层云量不多')
   } else if (low <= 30) {
-    pros.push('低云 ' + pct(low) + '，基本不挡光路，太阳' + horizonAct + '时可能被云带切成几段')
+    pros.push('低云 ' + pct(low) + '，低层云遮挡相对较轻')
   } else if (low <= 60) {
-    cons.push('低云 ' + pct(low) + '，太阳有可能提前没入低云，要多留 10 分钟余量')
+    cons.push('低云 ' + pct(low) + '，太阳' + horizonAct + '前后可能受到低云遮挡')
   } else {
-    cons.push('低云 ' + pct(low) + '，太阳大概率还没' + horizonAct + '就被云挡住')
+    cons.push('低云 ' + pct(low) + '，遮挡较重，太阳可能较早被低云遮住')
   }
 
-  /* ---- 中云：厚不厚 ---- */
+  /* ---- 中云：厚不厚（阈值对齐 scoring.ts 的 fMid：≤55% 满分，55% 起递减） ---- */
   if (mid > 70) {
-    cons.push('中云 ' + pct(mid) + ' 偏厚，会挡住从云缝里洒下来的光')
+    cons.push('中云 ' + pct(mid) + ' 偏多偏厚，容易遮挡阳光')
+  } else if (mid > 55) {
+    cons.push('中云 ' + pct(mid) + ' 开始超出满分区间（55% 以内不扣中云因子）')
   } else if (mid >= 35) {
-    pros.push('中云 ' + pct(mid) + '，能形成块状结构，容易出金边和被切碎的光')
+    pros.push('中云 ' + pct(mid) + '，按评分规则中云项不扣分（55% 以内）')
   }
 
   /* ---- 通透度 ---- */
   const band = aodBand(aod)
   if (aod <= 0.15) {
-    pros.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），空气很透，颜色不会被霾吃掉')
+    pros.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），气溶胶少、空气较通透')
   } else if (aod <= 0.3) {
-    pros.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），通透度够用，颜色是正常的橙红')
+    pros.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），气溶胶不算多')
   } else if (aod <= 0.5) {
-    cons.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），颜色会发浑、饱和度上不去')
+    cons.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），气溶胶偏多，空气通透度一般')
   } else {
-    cons.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），大概率是“污烧”，实际观感比数值差')
+    cons.push('AOD ' + aod.toFixed(2) + '（' + band.name + '），气溶胶较浓，空气通透度偏低')
   }
 
-  /* ---- 降水 / 湿度 ---- */
+  /* ---- 降水 / 湿度（pop 是降水概率，不是云底厚度观测，不能拿 pop 推云底） ---- */
   if (pop >= 70) {
-    cons.push('降水概率 ' + pct(pop) + '，云底又厚又乱，很可能整片压住太阳')
+    cons.push('降水概率 ' + pct(pop) + '，下雨影响观赏和行程的风险较高')
   } else if (pop >= 40) {
-    cons.push('降水概率 ' + pct(pop) + '，要防阵雨把机位浇了，也可能换来雨后的通透霞')
-  } else if (pop >= 25 && (i.cape ?? 0) >= 900) {
-    pros.push('有 ' + pct(pop) + ' 的阵性降水且对流旺盛（CAPE ' + Math.round(i.cape ?? 0) + ' J/kg），雨后常出一波猛霞')
+    cons.push('降水概率 ' + pct(pop) + '，有阵雨风险（若雨后云隙打开也可能转好）')
   }
 
   const rh = m.rh
   if (rh != null && rh >= 93) {
-    cons.push('2 米湿度 ' + pct(rh) + '，接近饱和，容易起雾把地平线糊掉')
+    cons.push('2 米湿度 ' + pct(rh) + '，接近饱和，有起雾风险')
   }
 
-  /* ---- 云底高度 ---- */
-  if (i.cloudBaseLow != null && i.cloudBaseLow < 400) {
-    cons.push('低云云底只有约 ' + i.cloudBaseLow + ' 米，雾感重，远处景物会糊成一片')
+  /* ---- 云底高度：LCL 只是凝结高度估算，只有确有低云时才能说「低云底」，且不等于地面雾 ---- */
+  if (i.cloudBaseLow != null && i.cloudBaseLow < 400 && low >= 25) {
+    cons.push('估算低云云底约 ' + i.cloudBaseLow + ' 米（偏低），近地面到云底的空间较小，注意低层遮挡')
   }
 
   /* ---- 能见度 ---- */
   if (m.vis != null && m.vis < 8) {
-    cons.push('能见度 ' + Math.round(m.vis) + ' km 偏低，远景和地平线会发灰')
+    cons.push('能见度 ' + Math.round(m.vis) + ' km 偏低，远景和地平线容易发灰')
   }
 
   /* ---- 模式分歧 ---- */
   if (i.spread >= 18) {
-    cons.push('模式分歧 ±' + i.spread + ' 分，这次数值本身不太可信，出发前最好再看一眼实时云图')
+    cons.push('模式分歧标准差 ' + i.spread + ' 分，预报把握偏低，出发前可再对照临近预报')
   }
 
   /* ---- 朝向 ---- */
   if (i.faceOff) {
-    cons.push('机位朝' + i.face + '，与此刻太阳方位对不上，太阳可能不在画面里')
+    /* 不写「太阳不在画面里」：35° 偏差在广角镜头里照样进画，只是机位标注朝向不符 */
+    cons.push('太阳方位与机位标注朝向（朝' + i.face + '）偏差较大，已按朝向规则扣分')
   }
 
   /* ---- 云种补充 ---- */
-  const gen = genusPhrase(i.layers)
+  const gen = genusPhrase(i.layers, i.kind)
   if (gen) pros.push(gen)
 
   /* ---- 云层垂直结构（旧口径里最容易被忽略的一项）---- */
   if (i.profileMod != null && i.profileMod < 0.92 && i.profileLabel) {
-    cons.push('云层结构不利于出霞：' + i.profileLabel +
-      '（这一项只拿到 ' + Math.round(i.profileMod * 100) + ' 分/满分 100）')
+    cons.push('高空湿度剖面修正不利：' + i.profileLabel +
+      '（这一项会把分数乘以 ' + i.profileMod.toFixed(2) + '，约扣 ' + Math.round((1 - i.profileMod) * 100) + '%）')
   }
 
   /* ---- 时效 ---- */
   if (i.day === 1) {
-    cons.push('这是明天的预报，时效越长越不准，分数已按 0.95 折过一次')
+    cons.push('这是明天的预报，时效更长、误差可能更大，分数已乘以 0.95（打 95 折）')
   }
 
   /* ---- 找主导因子：分数是乘法，最弱的一项决定结果 ----
@@ -162,7 +163,7 @@ export function interpret(i: InterpretInput): Interpretation {
     { name: '高云画布', v: Math.max(0.05, fHigh(high)),
       say: '高云 ' + pct(high) + (high < 8 ? '，几乎没有' : high < 55 ? '，偏少' : high <= 78 ? '，量正好' : '，偏多挡光') },
     { name: '低云遮挡', v: 0.3 + 0.7 * fLow(low),
-      say: '低云 ' + pct(low) + (low <= 15 ? '，不挡地平线' : low <= 30 ? '，基本不挡' : low <= 55 ? '，开始压住地平线' : '，明显压住地平线') },
+      say: '低云 ' + pct(low) + (low <= 30 ? '，遮挡较轻' : low <= 60 ? '，可能遮挡地平线' : '，明显压住地平线') },
     { name: '通透度', v: 0.55 + 0.45 * fAod(aod), say: 'AOD ' + aod.toFixed(2) + '（' + band.name + '）' },
     { name: '降水湿度', v: 0.55 + 0.45 * fWet(pop, rh ?? 80), say: '降水 ' + pct(pop) + '、湿度 ' + pct(rh) }
   ]
@@ -181,8 +182,9 @@ export function interpret(i: InterpretInput): Interpretation {
   const SHORT_BOARD = 0.7
   const weakest = factors.find((f) => f.v < SHORT_BOARD) ?? null
   /** 短板的中文说法：带系数，并解释「系数是什么」 */
+  /* f.v 是乘法链里的因子，外面还会取 1.8 次方，不能把 f.v×100 说成「子项得分」 */
   const weakPhrase = (f: { name: string; v: number; say: string }): string =>
-    f.name + '（' + f.say + '，这一项只拿到 ' + Math.round(f.v * 100) + ' 分/满分 100）'
+    f.name + '（' + f.say + '，对总分拖累较明显）'
   /* 没有明显短板时的说法。
      ★ 这里**不能**点名具体是哪一项 —— 哪怕它是「最低」的，只要没低于 0.7，
        点它的名就会和上面 pros 里的「地平线干净」直接打架
@@ -214,21 +216,21 @@ export function interpret(i: InterpretInput): Interpretation {
   const strongPhrase = (): string => {
     switch (strongest.name) {
       case '降水湿度':
-        return pop <= 25 ? '下雨可能性很低（' + pct(pop) + '）' : '湿度条件还行（' + pct(rh) + '）'
+        return pop <= 25 ? '降水概率较低（' + pct(pop) + '）' : '近地面湿度条件尚可（' + pct(rh) + '）'
       case '通透度':
-        return '空气通透（AOD ' + aod.toFixed(2) + '，' + band.name + '）'
+        return '空气较通透（AOD ' + aod.toFixed(2) + '，' + band.name + '）'
       case '低云遮挡':
-        return '低云少（' + pct(low) + '），不挡地平线'
+        return '低云不多（' + pct(low) + '），低层遮挡相对较轻'
       case '高云画布':
         /* 只有真的落在 55–78% 才能说「量正合适」。
            低于 55% 是「少」，高于 78% 是「多」，方向相反，不能共用一句
            （实测：高云 80% 曾被说成「略少于最佳量」）。 */
         if (high >= 55 && high <= 78) {
-          return '高云 ' + pct(high) + '，量正合适（55–78% 是火烧云最标准的画布）'
+          return '高云 ' + pct(high) + '，在画布最佳区间（55–78%）内'
         }
         return high < 55
-          ? '高云 ' + pct(high) + '，够铺开一张画布（略少于 55–78% 的最佳量）'
-          : '高云 ' + pct(high) + '，偏多，边缘还能烧但中心容易糊'
+          ? '高云 ' + pct(high) + '，有一定云量但少于 55–78% 的最佳区间'
+          : '高云 ' + pct(high) + '，云量偏多，存在糊成一片或挡光风险'
       default:
         return strongest.say
     }
@@ -248,7 +250,7 @@ export function interpret(i: InterpretInput): Interpretation {
        摊到单个机位约五年一次，不是「一年几次」。改成不编频率的说法。 */
     headline = '这是「世纪大烧」档：' + strongPhrase() + '，各项都在线，本站历史上极少报出'
   } else if (i.score >= B_TOP) {
-    headline = '条件到顶了：' + strongPhrase() + '，各项都在线，值得专程跑一趟'
+    headline = '条件较好（大烧档）：' + strongPhrase() + '，综合分达到「大烧」线'
   } else if (i.score >= B_GOOD) {
     headline = hasWeak
       ? '可以跑：' + strongPhrase() + '；主要短板是' + weakPhrase(weakest)
@@ -264,7 +266,7 @@ export function interpret(i: InterpretInput): Interpretation {
   }
 
   /* ---- 出发建议 ---- */
-  const advice = adviceOf(i, low, pop, ell)
+  const advice = adviceOf(i, low, pop)
 
   return {
     headline,
@@ -274,47 +276,36 @@ export function interpret(i: InterpretInput): Interpretation {
   }
 }
 
-function stripPrefix(s: string): string {
-  /* 去掉“高云 8%，天上没……”里的重复主语感，保持句子顺 */
-  return s.replace(/^([^，,]{1,14})[，,]/, '$1，')
-}
-
-function genusPhrase(layers: CloudLayer[]): string {
+function genusPhrase(layers: CloudLayer[], kind: InterpretInput['kind']): string {
   if (!layers.length) return ''
   const hi = layers.filter((l) => l.height >= 6000 && l.code !== '--').pop()
   if (!hi) return ''
-  if (hi.code === 'Ci') return '高空是卷云（丝缕状），落日会把它们一根根点成金线'
-  if (hi.code === 'Cc') return '高空是卷积云（鱼鳞/排骨状），容易被夕阳点成一片碎金'
-  if (hi.code === 'Cs') return '高空是卷层云（薄幕状），能整片点亮，但要注意会不会太厚'
+  const sunWord = kind === 'sunrise' ? '朝阳' : '夕阳'
+  if (hi.code === 'Ci') return '高空有卷云（丝缕状），有机会被' + sunWord + '照成亮色丝缕'
+  if (hi.code === 'Cc') return '高空有卷积云（鱼鳞/排骨状），有机会被' + sunWord + '照出暖色纹理'
+  if (hi.code === 'Cs') return '高空有卷层云（薄幕状），可能整片被照亮，但是否太厚会影响效果'
   return ''
 }
 
-function adviceOf(i: InterpretInput, low: number, pop: number, ell: number | null): string {
-  const kind = i.kind === 'sunrise' ? '日出' : '日落'
-  /* ★ 日出的时间建议不能照抄日落：
-     「回光返照」是太阳落到地平线下之后、高云仍被从下方照亮的余韵，
-     只在日落后出现；日出前对应的是「霞先亮、太阳后出」，
-     方向相反，所以说法也不一样（见 phenomena.ts「朝霞（日出霞）」词条）。 */
+function adviceOf(i: InterpretInput, low: number, pop: number): string {
+  /* ★ 日出的时间建议不能照抄日落；出发建议只给时间与客观风险，不写主观拍法指令
+     （2026-12-31 起按主人意见删去「机位很挤」「一年排得上号」「一两分钟」等无数据断言）。 */
   const timing = i.kind === 'sunrise'
-    ? '建议提前 30–40 分钟到位：天先亮、太阳后出，最艳的一段常在日出前 10 分钟'
-    : '建议提前 40 分钟到位，太阳落下地平线后 10–15 分钟常有二次爆发（回光返照）'
+    ? '建议提前 30–40 分钟到位'
+    : '建议提前 40 分钟到位，日落后若高云仍在可能还有一段余光'
 
   if (i.score >= B_TOP) {
-    return '这是一年里排得上号的条件，' + timing + '。' +
-      (pop >= 40 ? '带好雨具，阵雨可能打乱计划，但也可能换来雨后的通透霞。' : '机位会很挤，建议早点去占位置。')
+    return timing + '。' +
+      (pop >= 40 ? '降水概率 ' + pct(pop) + '，留意阵雨对行程的影响。' : '')
   }
   if (i.score >= B_GOOD) {
-    return '条件不错，' + timing + '。' +
-      (low > 40 ? '低云偏多，优先选视野开阔、地平线不被挡的位置（地势高一点、或前方没有遮挡）。' : '按预报正常拍就能出片。')
+    return timing + '。' +
+      (low > 40 ? '低云 ' + pct(low) + ' 偏多，地平线方向有遮挡风险。' : '')
   }
   if (i.score >= B_OK) {
-    /* ★ 不再重复 headline 里的「重点赌云缝」——上面已经说过了 */
-    return '值得顺路看看，' + timing + '。盯住云缝：太阳穿过低云缝隙的那一两分钟，颜色才出得来。'
+    return '顺路可以看，' + timing + '。'
   }
-  if (ell != null && ell > 8) {
-    return '现在太阳还高，' + kind + '还早。分数低主要是云量和通透度拖的，可以改天再看。'
-  }
-  return '这一次不建议专程跑。如果人已经在附近，拍蓝调时刻或维纳斯带（背对太阳方向那条粉蓝带）更稳。'
+  return '这一次不建议专程跑；人已经在附近的话，就近看看即可。'
 }
 
 /* ---------- 模式打架：ECMWF（云种用的那套）vs 多模式平均 ----------

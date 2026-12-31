@@ -13,8 +13,8 @@ import { assetUrl } from '@/lib/assets'
   </div>
   <div class="wrap hero-body">
     <p class="eyebrow">404 · NOT FOUND</p>
-    <h1 class="silver">这个机位，<br />今天没有云</h1>
-    <p class="lead">{{ ws(8) }}你要找的页面不存在，或者已经被移走了。<br />{{ ws(8) }}换个方向，说不定能等到一场火烧云。{{ ws(6) }}</p>
+    <h1 class="silver">这个页面<br />不在了</h1>
+    <p class="lead">{{ ws(8) }}你要找的页面不存在，或者已经被移走了。<br />{{ ws(8) }}可以回首页，或者去看看今天的霞光预报。{{ ws(6) }}</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/index.html">回首页</a>
       <a class="btn btn-accent" href="/forecast.html">看霞光预报</a>

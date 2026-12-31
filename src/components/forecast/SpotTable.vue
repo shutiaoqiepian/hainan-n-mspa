@@ -31,7 +31,7 @@ const restText = computed(() => {
   if (!rest.value.length) return ''
   const lo = rest.value[rest.value.length - 1].score
   const hi = rest.value[0].score
-  return '展开其余 ' + rest.value.length + ' 个机位（' + lo + '–' + hi + ' 分，全部不烧）'
+  return '展开其余 ' + rest.value.length + ' 个机位（' + lo + '–' + hi + ' 分）'
 })
 
 function n0(v: number | null): string {
@@ -102,7 +102,7 @@ const kindWord = computed(() => KINDS[state.kind].word)
         <b>{{ r.spot.n }}</b>
         <i class="fac">朝{{ r.spot.face }}</i>
         <i v-if="r.faceOff" class="tag" title="机位朝向与太阳方位不符">⚠朝向</i>
-        <i v-if="r.rainbow" class="tag" title="可能有彩虹">🌈</i>
+        <i v-if="r.rainbow" class="tag" title="彩虹条件指数 ≥35（非概率预报）">🌈</i>
       </span>
       <span class="fr-bar col-bar">
         <i :style="{ width: Math.max(2, r.score / SCORE_MAX * 100) + '%', background: r.level.color }"></i>

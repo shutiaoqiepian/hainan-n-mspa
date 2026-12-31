@@ -18,9 +18,9 @@ const total = PHENOMENA.length
   <section class="fc-pheno glass">
     <h3 class="fc-pheno-title">摄影圈天象词库<span>{{ total }} 个词条</span></h3>
     <p class="fc-pheno-intro">
-      追霞的人不说“层积云覆盖率 40%”，说的是「鱼鳞云」「排骨云」「云被烧穿」「耶稣光」。
-      下面这些词条按「评级 → 出现条件 → 怎么拍 → 主要平台」整理好，
-      每个机位的<b>详情</b>里只会挑此刻真正可能出现的几条，不必全记。
+      追霞的人不说“透光高积云 40%”，说的是「鱼鳞云」「排骨云」「云被烧穿」「耶稣光」。
+      下面这些词条按「评级 → 出现条件 → 主要平台」整理好（少数词条另附一句简短的拍摄提示），
+      每个机位的卡片里会列出此刻匹配到的几条，「今天白天 / 今晚」才成立的另起一行只列名字，不必全记。
     </p>
 
     <!-- 五个评级是什么意思，一次说清；后面每个词条的名字后面贴的就是这五个词 -->
@@ -51,7 +51,7 @@ const total = PHENOMENA.length
             </dt>
             <dd>
               <span class="ph-line"><b>出现条件</b>{{ p.when }}</span>
-              <span class="ph-line"><b>怎么拍</b>{{ p.shoot }}</span>
+              <span v-if="p.shoot" class="ph-line"><b>拍摄提示</b>{{ p.shoot }}</span>
               <span class="ph-line ph-plat"><b>平台</b>{{ p.platform }}</span>
             </dd>
           </template>

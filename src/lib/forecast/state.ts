@@ -2,8 +2,9 @@ import { reactive } from 'vue'
 import { copyText } from '@/composables/useCopyText'
 import { toast } from '@/composables/useToast'
 import { KINDS } from '@/data/forecast/levels'
-import { ACTIVE_PROVINCES, areasFor } from '@/data/forecast/spots'
-import { dateText, distanceText } from './time'
+import { ACTIVE_PROVINCES, areasFor, spotsFor } from '@/data/forecast/spots'
+import { dateText, distanceText, localDateStr } from './time'
+import { sunPosition } from './sun'
 import type { ForecastState, KindKey, Row } from './types'
 
 /* 整个页面共用一份状态：旧版也是模块级的 state 对象 */
@@ -52,18 +53,75 @@ export function toggleSpot(name: string): void {
   state.openSpot = state.openSpot === name ? '' : name
 }
 
-export function nextUpcoming(): { day: number; kind: KindKey } {
-  /* 默认给「最近的一个还没到的时刻」：
-     Hainan 日出大约 6:20–7:10，日落大约 18:00–19:20。
+/**
+ * 在给定经纬度下，找 nowMs 之后最近的一次日出或日落（纯函数，便于测试）。
+ *
+ * 用 sunPosition 每 5 分钟扫一次太阳高度，求 −0.833°（大气折射+日半径口径）的
+ * 上下穿零点并线性插值到秒级近似；按北京时间（UTC+8）日期差换算 day（0=今天、1=明天）。
+ * 扫 48 小时仍找不到（如极昼/极夜区，或事件落在后天）返回 null，交给调用方兜底。
+ *
+ * 旧写法按「本地钟点 7:20/18:20/23:30」硬切，有三个错：
+ *  ① 18:12 在海南日落（约 18:20）前几分钟就跳到明天日出；
+ *  ② 新疆/西藏按北京时间日出比海口晚 2 小时、日落晚 2 小时，全国用海口钟点全错位；
+ *  ③ 23:30 后返回 { day:0, kind:'sunrise' }，而 day=0 取的是「今天」的日出 —— 早已过去十几个小时。
+ */
+export function nextUpcomingAt(nowMs: number, lat: number, lon: number): { day: number; kind: KindKey } | null {
+  const THRESH = -0.833
+  const STEP = 5 * 60 * 1000
+  const HORIZON = 48 * 3600 * 1000
+  let prevMs = nowMs - STEP
+  let prevD = sunPosition(prevMs, lat, lon).el - THRESH
+  let riseMs: number | null = null
+  let setMs: number | null = null
 
-     ⚠ 23:30 之后最近的是「明天日出」，但那时时间戳已经翻到新的一天 ——
-       若仍按「明天」处理，页面会显示成后天。所以深夜一律退回「今天的日出」：
-       那一刻指向的仍是同一个清晨，标签也是「今天」，不会跳一天。 */
-  const now = new Date()
-  const h = now.getHours() + now.getMinutes() / 60
-  if (h < 7.2) return { day: 0, kind: 'sunrise' }
-  if (h < 18.2) return { day: 0, kind: 'sunset' }
-  if (h >= 23.5) return { day: 0, kind: 'sunrise' }
+  for (let t = nowMs - STEP + STEP; t <= nowMs + HORIZON; t += STEP) {
+    const d = sunPosition(t, lat, lon).el - THRESH
+    if (prevD <= 0 && d > 0) {
+      const cross = prevMs + ((t - prevMs) * (-prevD)) / (d - prevD)
+      if (cross > nowMs && riseMs == null) riseMs = cross
+    } else if (prevD >= 0 && d < 0) {
+      const cross = prevMs + ((t - prevMs) * (-prevD)) / (d - prevD)
+      if (cross > nowMs && setMs == null) setMs = cross
+    }
+    if (riseMs != null && setMs != null) break
+    prevMs = t
+    prevD = d
+  }
+
+  let kind: KindKey
+  let eventMs: number
+  if (riseMs != null && (setMs == null || riseMs <= setMs)) {
+    kind = 'sunrise'
+    eventMs = riseMs
+  } else if (setMs != null) {
+    kind = 'sunset'
+    eventMs = setMs
+  } else {
+    return null
+  }
+
+  const todayStart = Date.parse(localDateStr(0, nowMs) + 'T00:00:00+08:00')
+  const eventStart = Date.parse(localDateStr(0, eventMs) + 'T00:00:00+08:00')
+  const day = Math.round((eventStart - todayStart) / 86400000)
+  if (day !== 0 && day !== 1) return null
+  return { day, kind }
+}
+
+export function nextUpcoming(): { day: number; kind: KindKey } {
+  /* 用当前省份机位的平均经纬度估当地昼夜交替，不再拿海口钟点套全国 */
+  const list = spotsFor(state.prov)
+  const nowMs = Date.now()
+  if (list.length) {
+    const lat = list.reduce((a, s) => a + s.lat, 0) / list.length
+    const lon = list.reduce((a, s) => a + s.lon, 0) / list.length
+    const up = nextUpcomingAt(nowMs, lat, lon)
+    if (up) return up
+  }
+  /* 极昼/极夜等 48 小时内无交替事件的兜底：按北京时间大致判断 */
+  const bj = new Date(nowMs + 8 * 3600 * 1000)
+  const h = bj.getUTCHours() + bj.getUTCMinutes() / 60
+  if (h < 7) return { day: 0, kind: 'sunrise' }
+  if (h < 18) return { day: 0, kind: 'sunset' }
   return { day: 1, kind: 'sunrise' }
 }
 

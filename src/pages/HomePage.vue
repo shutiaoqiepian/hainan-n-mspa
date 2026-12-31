@@ -346,8 +346,8 @@ onBeforeUnmount(() => {
         <p class="eyebrow">About Us</p>
         <h2 class="silver">一群生活在海南的人<br />拍自己脚下的地方</h2>
         <p>
-          北纬18度，从海南岛南端外侧的海面掠过；18岁稍后，正值人生的中点。
-          青春有热爱，才更具色彩。
+          北纬 18 度线从海南岛南端外侧的海面掠过，联盟的名字就取自这里。
+          成员主要是中学生和大学生，从校园拍到海岛。
         </p>
       </div>
 
@@ -456,7 +456,7 @@ onBeforeUnmount(() => {
         <div>
           <p class="eyebrow">Join Us</p>
           <h2 class="silver">欢迎你认识我们，加入我们</h2>
-          <p class="muted home-join-p">今天开始，我们很渴望能同你一起，分享这份热爱。</p>
+          <p class="muted home-join-p">想一起拍照、交流作品，点这里看怎么加入。</p>
         </div>
         <a class="btn btn-primary" href="join.html">了解加入方式</a>
       </div>

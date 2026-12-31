@@ -150,28 +150,28 @@ export function genusOfLevel(lv: GenusInput): CloudGenusInfo | null {
       }
       if (solidIce && cover < 25) {
         return mk('Ci', 'Cirrus', '卷云', '毛卷云', 'Cirrus fibratus',
-          '丝缕状薄云，日落后十几分钟仍被照亮，偏粉紫')
+          '丝缕状薄云，太阳在地平线附近时也能被照亮一阵，常带粉紫')
       }
       if (cover >= 40) {
         return mk('Ci', 'Cirrus', '卷云', '密卷云', 'Cirrus spissatus',
-          '较厚的卷云块，能接住夕阳的橙色，但不会整片烧起来')
+          '较厚的卷云块，边缘能染上橙红，但不容易整片烧起来')
       }
       return rh < 32
         ? mk('Ci', 'Cirrus', '卷云', '钩卷云', 'Cirrus uncinus',
           '带钩的丝缕，是高空风的指示牌；厚度薄，容易被点成粉紫')
         : mk('Ci', 'Cirrus', '卷云', '絮状卷云', 'Cirrus floccus',
-          '小团絮状冰晶云，容易被夕阳点成亮橙色')
+          '小团絮状冰晶云，容易被低角度阳光照成亮橙')
     }
     /* 高空出现明显液态/混合相 —— 这类小云块是卷积云 */
     return mk('Cc', 'Cirrocumulus', '卷积云',
       cover > 55 ? '鱼鳞状卷积云' : '絮状卷积云',
       cover > 55 ? 'Cirrocumulus stratiformis' : 'Cirrocumulus floccus',
       cover > 55
-        ? '鱼鳞/排骨状排列，夕阳斜照时像撒了一把碎金'
-        : '成团的小云块，容易被夕阳点成亮橙色')
+        ? '鱼鳞状排列，侧光斜照时容易显出一排排亮色边'
+        : '成团的小云块，容易被低角度阳光照成亮橙')
   }
 
-  /* ---------------- 中云族（3–5.9 km） ---------------- */
+  /* ---------------- 中云族（2–5.9 km，本站粗略分档） ---------------- */
   if (family === 'mid') {
     if (raining && cover >= 60) {
       return mk('Ns', 'Nimbostratus', '雨层云', null, null,
@@ -180,35 +180,35 @@ export function genusOfLevel(lv: GenusInput): CloudGenusInfo | null {
     if (cover >= 60) {
       return rh >= 85
         ? mk('As', 'Altostratus', '高层云', '蔽光高层云', 'Altostratus opacus',
-          '灰白厚幕、几乎不透光，日落往往被压成一片暗灰')
+          '灰白厚幕、几乎不透光，太阳贴近地平线时往往只剩暗灰')
         : mk('As', 'Altostratus', '高层云', '透光高层云', 'Altostratus translucidus',
           '薄处能透出暗橙的光，厚处一片灰——出片要看缝')
     }
     /* 堡状高积云：中层有对流泡，摄影上很值得等 */
     if (strongRise && cover >= 25 && cover < 60) {
       return mk('Ac', 'Altocumulus', '高积云', '堡状高积云', 'Altocumulus castellanus',
-        '像一排城垛的中云，说明中层不稳定；容易被夕阳点成橘红')
+        '像一排城垛的中云，说明中层有对流；侧面受光时容易亮成橘红')
     }
     return cover >= 40
       ? mk('Ac', 'Altocumulus', '高积云', '透光高积云（俗称鱼鳞云）', 'Altocumulus translucidus',
-        '成片的中云，日落时常常整片变成橘红——最出片的一类')
+        '成片的中云，太阳低角度时容易整片透出橘红光')
       : mk('Ac', 'Altocumulus', '高积云', '絮状高积云', 'Altocumulus floccus',
         '零散的中云块，容易被点亮')
   }
 
-  /* ---------------- 低云族（< 3 km） ---------------- */
+  /* ---------------- 低云族（< 2 km，本站粗略分档） ---------------- */
   if (strongRise && raining) {
     return mk('Cb', 'Cumulonimbus', '积雨云', '秃积雨云', 'Cumulonimbus calvus',
-      '强对流云塔、伴随阵雨——云体高耸，一般把西边挡死')
+      '强对流云塔、伴随阵雨——云体高耸，挡在它前面的方向基本看不到低角度阳光')
   }
   if (rising && cover <= 60) {
     if (strongRise) {
       return mk('Cu', 'Cumulus', '积云', '浓积云', 'Cumulus congestus',
-        '高耸的积云，云底低且厚——西边有它就直接挡掉低角度阳光')
+        '高耸的积云，云底低且厚——挡在太阳方向就会截掉低角度阳光')
     }
     return cover >= 30
       ? mk('Cu', 'Cumulus', '积云', '中积云', 'Cumulus mediocris',
-        '一团团鼓起来的云，中等厚度；西边成排出现会挡住地平线那束光')
+        '一团团鼓起来的云，中等厚度；成排挡在太阳方向会截断地平线附近的直射光')
       : mk('Cu', 'Cumulus', '积云', '淡积云', 'Cumulus humilis',
         '扁平的小积云，一般不挡光，天气好的标志')
   }
@@ -221,11 +221,11 @@ export function genusOfLevel(lv: GenusInput): CloudGenusInfo | null {
       ? mk('Sc', 'Stratocumulus', '层积云', '蔽光层积云', 'Stratocumulus opacus',
         '铺满低空的厚层积云，会把太阳提前压进云里')
       : mk('Sc', 'Stratocumulus', '层积云', '透光层积云（俗称排骨云）', 'Stratocumulus translucidus',
-        '成片/波状的低云，西边少的话反而能透出光缝')
+        '成片/波状的低云，太阳一侧有空隙时反而能透出光')
   }
   return rh >= 96
     ? mk('St', 'Stratus', '层云', '碎层云', 'Stratus fractus',
       '被风撕开的低碎云，能见度差、易挡地平线')
     : mk('St', 'Stratus', '层云', '薄幕层云', 'Stratus nebulosus',
-      '低而均匀的灰层，能见度差；西边有它就会挡住地平线那束光')
+      '低而均匀的灰层，能见度差；挡在太阳方向就会遮住地平线上的光')
 }

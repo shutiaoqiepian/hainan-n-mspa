@@ -7,9 +7,9 @@ import { signIn } from '@/lib/auth/session'
 /**
  * 登录页（预留）
  * ------------------------------------------------------------
- * 现在还没有后端：账号密码不校验、不发请求，提交后直接提示
- * 「登录功能尚未开放」。等以后要做真正的登录时，只需要把
- * `signIn` 换成真实接口，页面其余部分不用动。
+ * 站内已有管理后台与投稿审核接口，但面向普通成员的账号系统尚未开放：
+ * `isLaunchEnabled()` 为 false 时输入框与按钮禁用；即便开关打开，
+ * 当前 `signIn` 也只会提示「登录功能尚未开放」，不校验、不发登录请求。
  */
 
 const account = ref('')
@@ -55,7 +55,7 @@ onMounted(() => {
           <b>功能尚未开放。</b>
           这个页面是为以后准备的：等社团有了自己的账号系统，成员就能在这里登录，
           自助上传照片、提交身份头衔、查看自己的作品墙。
-          现在填了也不会生效，请不要输入你在别处的真实密码。
+          现在输入框已停用，也请不要输入你在别处使用的真实密码。
         </p>
 
         <label class="login-field">
@@ -95,7 +95,7 @@ onMounted(() => {
             <input type="checkbox" :disabled="!enabled" />
             <span>记住我（7 天）</span>
           </label>
-          <a class="login-link" href="join.html">忘了密码？先加入社团</a>
+          <a class="login-link" href="join.html">如何加入社团</a>
         </div>
 
         <button class="btn btn-primary login-submit" type="submit" :disabled="!enabled || !canSubmit">
@@ -117,9 +117,9 @@ onMounted(() => {
           <li><b>回填实拍结果</b>——登录后自动记住你反馈过的机位，帮算法校准。</li>
         </ul>
         <p class="login-side-note">
-          这些功能都需要一个「后端」（能存账号、能做校验的服务器），
-          本站现在还是纯静态站点，所以登录先空着占位。
-          真要做时，得先接一个能存账号、能做校验的后端，这部分还没开始。
+          这些功能都需要账号体系来识别「你是谁」。
+          站内目前已经有管理后台和投稿审核接口，但面向普通成员的账号系统还没开放，
+          所以这个登录表单暂时停用。
         </p>
       </aside>
     </div>

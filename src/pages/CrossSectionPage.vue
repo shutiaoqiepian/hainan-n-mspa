@@ -452,17 +452,14 @@ const minutesFromEvent = computed(() => {
 })
 
 /** 受光判断专用的云带：判据 ≥1 mg/kg（与图上着色起点一致；结构卡仍用 ≥10） */
-const lightBands = computed(() => {
-  const f = activeFile.value
-  const sec = section.value
-  if (!f || !sec) return []
-  const pts = expandPoints(f, sec)
-  const mid = pts[Math.floor(pts.length / 2)]
-  return mid ? cloudBands(mid, 1) : []
-})
-
-/** 每段云（取路径中点）的几何受光窗口：云底高度 + 云中心距太阳方位投影距离 */
-const bandLightList = computed<
+/**
+ * 每段云（取路径中点）的几何受光窗口：云底高度 + 云中心距太阳方位投影距离。
+ * ★ 2026-12-31 起直接对 bandList 的每一条计算：
+ *   旧版另用 cloudBands(mid, 1) 切一套云带（bandLightList），在「云层结构」里按 i 贴标签；
+ *   而 bandList 用阈值 10 mg/kg，两套切出来的云带数量和边界不同，按下标会贴错云带。
+ *   现在合并成一张清单，受光就是这一条云带自己的受光，下标天然对齐。
+ */
+const bandLights = computed<
   Array<{ band: (typeof bandList.value)[number]; light: BandLight }>
 >(() => {
   const f = activeFile.value
@@ -472,7 +469,7 @@ const bandLightList = computed<
   const mid = s.samples[Math.floor(s.samples.length / 2)]
   const midD = mid?.d ?? 25
   const dSun = midD * Math.cos((sunV.deviationDeg * Math.PI) / 180)
-  return lightBands.value.map((b) => ({
+  return bandList.value.map((b) => ({
     band: b,
     light: bandLightWindow({
       hM: b.fromKm * 1000,
@@ -1411,19 +1408,6 @@ const lightBoundaryWord = computed(() => (isSunriseFile.value ? '朝阳光照明
                   </template>
                 </template>
               </dd>
-              <dt>受光的云带</dt>
-              <dd>
-                <ul v-if="bandLightList.length" class="xsec-known">
-                  <li v-for="(it, i) in bandLightList" :key="i">
-                    云底 {{ it.band.fromKm.toFixed(1) }} km（{{ it.band.toHpa }}–{{ it.band.fromHpa }} hPa）：
-                    {{ bandLightText(it.light) }}
-                  </li>
-                </ul>
-                <span v-else>这一时刻路径中段没有达到 1 mg/kg 的云层。</span>
-                <p class="xsec-known xsec-known-p">
-                  判据 ≥1 mg/kg（与图中着色起点一致）；上方「云层结构」卡用 ≥10 mg/kg，两处数字不同是阈值不同，不是数据矛盾。
-                </p>
-              </dd>
             </dl>
             <p class="xsec-known xsec-known-p">
               剖面只有 {{ activeFile.lengthKm }} km，而{{ lightBoundaryWord }}通常在数十到数百 km 外，
@@ -1437,9 +1421,9 @@ const lightBoundaryWord = computed(() => (isSunriseFile.value ? '朝阳光照明
             <div class="card xsec-panel">
               <h2 class="xsec-panel-title">这条路径上的云层结构</h2>
               <p class="xsec-panel-sub">
-                取路径中点那一个格点，
-                <template v-if="isOm">按「云量 ≥ 50%」判为有云（RH 诊断，估算）。</template>
-                <template v-else>按「总凝结水 ≥ 10 mg/kg（0.01 g/kg）」判为有云；云底/云顶取中段采样点的最低/最高有云层，厚度 = 云顶 − 云底。
+                取路径中点那一个格点，每条的「受光」就是这条云带自己的结果。
+                <template v-if="isOm">按「模式云量 ≥ 50%」判为有云（Open-Meteo 没有云水变量，只是估算；图上有云不代表都列在这里）。</template>
+                <template v-else>按「总凝结水 ≥ 10 mg/kg（0.01 g/kg）」列出云带（图上着色含 ≥1 mg/kg 的薄云，薄云不一定进这张清单）；云底/云顶取中段采样点的最低/最高有云层，厚度 = 云顶 − 云底。
                 云属按该带内<b>凝结水最浓那层</b>的液冰比例判定（冰晶为主→卷云族，液态为主→层积云族；把鼠标放到云上也能看到单点云属）。</template>
                 <span v-if="!bandList.length">这一时刻路径中段没有达到该阈值的云。</span>
               </p>
@@ -1452,7 +1436,7 @@ const lightBoundaryWord = computed(() => (isSunriseFile.value ? '朝阳光照明
                   {{ b.toHpa === b.fromHpa ? b.fromHpa : b.toHpa + '–' + b.fromHpa }} hPa
                   <span class="xsec-band-h">（{{ b.toKm.toFixed(1) }}–{{ b.fromKm.toFixed(1) }} km）</span>
                   <span class="xsec-band-kind">
-                    {{ b.estimated ? '湿度诊断云量' : (b.liquid ? '含液水' : '冰云为主') }}
+                    {{ b.estimated ? '模式云量估算' : (b.liquid ? '含液水' : '冰云为主') }}
                   </span>
                   <!-- 云属：用 GFS 真三维云水/云冰的液冰比判，比只看云量+湿度更硬 -->
                   <span
@@ -1468,14 +1452,14 @@ const lightBoundaryWord = computed(() => (isSunriseFile.value ? '朝阳光照明
                     峰值 {{ Math.round(b.peakMgKg) }} mg/kg
                   </span>
                   <span
-                    v-if="bandLightList[i]"
+                    v-if="bandLights[i]"
                     class="xsec-band-light"
                     :class="{
-                      'is-lit': bandLightList[i].light.lit === true,
-                      'is-dark': bandLightList[i].light.lit === false,
-                      'is-blocked': bandLightList[i].light.terrainBlocked === true
+                      'is-lit': bandLights[i].light.lit === true,
+                      'is-dark': bandLights[i].light.lit === false,
+                      'is-blocked': bandLights[i].light.terrainBlocked === true
                     }"
-                  >{{ bandLightText(bandLightList[i].light) }}</span>
+                  >{{ bandLightText(bandLights[i].light) }}</span>
                 </li>
               </ul>
             </div>

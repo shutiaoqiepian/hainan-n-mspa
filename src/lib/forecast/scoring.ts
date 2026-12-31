@@ -387,14 +387,15 @@ export function rainbowOf(m: Measure, sun: SunPos | null, cape: number | null, r
 export function clarityLabel(v: number): string {
   return v >= 85 ? '水晶天' : v >= 70 ? '玻璃天' : v >= 55 ? '通透' : v >= 40 ? '一般' : '发灰'
 }
+/* 四个机会指数都是经验公式打分，未做概率标定，标签只描述条件齐备程度，不写「很可能」「概率低」 */
 export function raysLabel(v: number): string {
-  return v >= 70 ? '很可能出现' : v >= 45 ? '有机会' : v >= 25 ? '可以蹲一蹲' : '基本没有'
+  return v >= 70 ? '条件较齐' : v >= 45 ? '有机会' : v >= 25 ? '条件一般' : '条件偏弱'
 }
 export function pillarLabel(v: number): string {
-  return v >= 55 ? '光柱很可能' : v >= 35 ? '有机会' : v >= 20 ? '看运气' : '基本没有'
+  return v >= 55 ? '条件较齐' : v >= 35 ? '有机会' : v >= 20 ? '条件一般' : '条件偏弱'
 }
 export function rainbowLabel(v: number): string {
-  return v >= 60 ? '彩虹窗口' : v >= 35 ? '可能有虹' : v >= 15 ? '概率低' : '无'
+  return v >= 60 ? '条件较齐' : v >= 35 ? '有机会' : v >= 15 ? '条件偏弱' : '条件不足'
 }
 
 /* ---------- 鲜亮度（彩色程度）----------
@@ -457,43 +458,51 @@ export function vividLabel(v: number): string {
 
 /** 一层云能不能被低角度阳光从下方照亮 —— 直接给结论，不让人自己推 */
 export function layerVerdict(l: CloudLayer): string {
-  if (l.code === '--') return '这一层无云，不参与成像'
+  if (l.code === '--') return '这一层无云，不能当发光画布'
 
-  /* ★ 必须按高度分开说，不能一律套「火烧云的主力层」。
-     火烧云的主力层是**中高云**（卷云 / 卷积云 / 卷层云 / 高积云）——
-     它们在太阳落到地平线下之后，仍能被从下方照到并整片染色。
-     低层（积云 / 层积云 / 层云）离地平线近，太阳一低就被地面挡住，
-     正常只会变成暗色剪影，不会被“烧”。
-     原来这里不看高度，实测把「积云 35%，lit=true」也说成主力层，与常识相反。 */
+  /* ★ 必须按高度分开说，且不能写死「太阳落到地平线下」——日出时太阳是从地平线升上来。
+     中高云在日出前/日落后一段时间仍可能被照到；低云更常只亮边缘或成剪影。 */
   const isLow = l.height < 2000
 
   if (l.lit) {
-    if (l.cover < 15) return '薄云但量太少，只能当点缀'
+    if (l.cover < 15) return '薄云但量太少，面积偏小'
     return isLow
-      ? '低云，主要靠侧面被照亮透出金边；不会整片染红（那是中高云的事）'
-      : '中高云，太阳落到地平线下也能从下方照亮 —— 火烧云的主力层'
+      ? '低云，较可能只在边缘被照亮形成金边，整片染色能力弱'
+      : '中高云且遮挡较少，低角度阳光有机会从下方照亮（火烧云的主要画布）'
   }
   if (isLow) {
     return l.cover >= 60
-      ? '低云偏厚，会把阳光和地平线一起挡掉'
-      : '低云，多半是暗色剪影；运气好边缘会被照成金边'
+      ? '低云偏多偏厚，容易挡住地平线方向的光'
+      : '低云，较可能呈暗色剪影，薄边有时会被照亮'
   }
   return l.cover >= 60
-    ? '这层云偏厚，阳光穿不透，只能靠边缘漏光'
-    : '这层照不亮：云太厚或相态不对（云里有冰时更透光）'
+    ? '这层云偏厚，阳光较难穿透'
+    : '按当前湿度和下方遮挡估算，这层云透光条件偏弱'
 }
 
 /** 「日柱 / 太阳光柱」差在哪：一行文字，给界面直接显示 */
-export function sunPillarNote(layers: CloudLayer[], sunAz: number | null): string {
+export function sunPillarNote(
+  layers: CloudLayer[],
+  sunAz: number | null,
+  opts?: { score?: number; sunEl?: number | null }
+): string {
   const t500 = layers.find((l) => l.level === 500)?.t ?? null
   const t300 = layers.find((l) => l.level === 300)?.t ?? null
   const high = layers.filter((l) => l.height >= 6000)
   const highCover = high.reduce((s, l) => Math.max(s, l.cover), 0)
   const iceOk = (t500 == null || t500 <= -18) && (t300 == null || t300 <= -30)
+  const el = opts?.sunEl
+  /* 旧版最后一支不看实际机位朝向也不看分数，只要云温合适就一律说「与机位朝向不匹配」，
+     结果朝向正对的机位也被安上一个假原因。现在按真实判据顺序说。 */
+  if (el != null && Number.isFinite(el) && (el < -6 || el > 20)) {
+    return '当前太阳高度 ' + el.toFixed(1) + '° 不在光柱角度窗口（−6°～20°）内'
+  }
   if (highCover < 8) return '高空几乎没云，缺冰晶载体'
-  if (!iceOk) return '高空温度不够低（500 hPa 需 ≤ −18℃），云里还没有冰晶'
-  if (highCover > 80) return '高空云太厚，把太阳整个挡住'
-  return '高空有薄冰晶云，但太阳方位' + (sunAz == null ? '' : ' ' + sunAz + '°') + '与机位朝向不匹配'
+  if (!iceOk) return '高空温度条件偏弱（光柱判据参考 500 hPa ≤ −18℃、300 hPa ≤ −30℃）'
+  if (highCover > 80) return '高空云量较多（>80%），透光条件受限'
+  return '高空有薄云且温度条件合适，光柱机会分 ' + (opts?.score ?? 0) +
+    '（未直接判现场冰晶与方位匹配，分数为综合指数，太阳方位 ' +
+    (sunAz == null ? '缺测' : sunAz + '°') + '）'
 }
 
 /* 彩虹：太阳高度 4–40°，且日落前两小时内有像样的降水概率
@@ -552,20 +561,22 @@ export function profileOf(pr: RawPoint | null | undefined, idx: number): Profile
   let label: string
   let mod: number
 
+  /* 标签按实际判据（850/700/500/400 hPa 相对湿度）说人话：
+     rh850 ≥80% 只代表低层湿，不等于 METAR 那种「低云封挡」，也不直接等于地平线不清。 */
   if (lowWet && highWet) {
-    label = '低云封挡，高云被遮'
+    label = '低层与高层湿度都偏高（850 hPa ≥80%）'
     mod = 0.72
   } else if (lowWet) {
-    label = '低层潮湿，地平线不清'
+    label = '低层湿度偏高（850 hPa ≥80%）'
     mod = 0.82
   } else if (highWet) {
-    label = '高层有云、低层干爽'
+    label = '高层偏湿、低层干爽'
     mod = 1.1
   } else if (midWet) {
-    label = '中层有云，高层偏干'
+    label = '中层湿度偏高（700 hPa ≥80%）'
     mod = 0.95
   } else {
-    label = '各层偏干，本就不易有霞'
+    label = '各层偏干，云量条件偏少'
     mod = 0.9
   }
 

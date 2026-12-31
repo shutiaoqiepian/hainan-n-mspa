@@ -111,7 +111,7 @@ export function midOpacityOf(i: MidOpacityInput): MidOpacity {
       key: 'Ns',
       label: '雨层云',
       translucency: 0,
-      why: '该小时实测降水 ' + precip.toFixed(1) + ' mm，雨层云会把整片天压暗，基本无霞'
+      why: '该小时预报降水 ' + precip.toFixed(1) + ' mm，若形成雨层云会把整片天压暗'
     }
   }
   if (pop != null && pop >= 80 && mid >= 80) {
@@ -179,7 +179,7 @@ export function midOpacityOf(i: MidOpacityInput): MidOpacity {
       key: 'Ac-trans',
       label: '透光高积云',
       translucency: 0.75,
-      why: '700–500 hPa 最高湿度 ' + Math.round(rh) + '%，块状薄云，云底容易被夕阳点成金边'
+      why: '700–500 hPa 最高湿度 ' + Math.round(rh) + '%，块状薄云，云底容易被低角度阳光照亮'
     }
   }
   return {

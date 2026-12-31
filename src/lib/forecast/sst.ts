@@ -1,6 +1,14 @@
 /**
- * 海表温度（SST）—— 雾判据里唯一需要外部数据源的一项。
+ * 海表温度（SST）—— 仅供「平流雾 / 海雾 / 低空云海」卡片里的「平流海雾」支路参考。
  * ============================================================
+ *
+ * ★ 2027-01-01 口径变更：海温不再是一票否决的总闸。
+ *   它只决定「暖湿空气流经冷海面起雾」这一类平流海雾成不成立；
+ *   辐射雾、城市低空雾、山谷云海本来就不看海温。海温取不到只影响海雾这一条支路。
+ *
+ * ★ 网格粗度注意：Marine 接口网格比陆地细网格粗，海口市区等沿海陆地点也可能返回海温。
+ *   因此雾卡用 fog-site-meta.json 里按 DEM 20 km 探点判出的 seaDirs 判断「是否真临海面」，
+ *   内陆点即便返回海温也不点亮平流海雾支路。
  *
  * 为什么单独一个模块：站点其它所有气象数据都来自 Open-Meteo 的 forecast
  * 接口（`data/forecast/*.json` 缓存），只有海温要调 Open-Meteo 的
@@ -42,7 +50,7 @@ export interface SstResult {
   fetched: boolean
 }
 
-const cache = new Map<string, Promise<SstResult>>()
+const cache = new Map<string, { at: number; p: Promise<SstResult> }>()
 const EMPTY: SstResult = { sst: null, hourly: [], times: [], fetched: false }
 
 async function fetchSst(lat: number, lon: number): Promise<SstResult> {
@@ -86,10 +94,24 @@ async function fetchSst(lat: number, lon: number): Promise<SstResult> {
 export function loadSst(lat: number, lon: number): Promise<SstResult> {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return Promise.resolve(EMPTY)
   const k = keyOf(lat, lon)
+  const now = Date.now()
   const hit = cache.get(k)
-  if (hit) return hit
+  if (hit) {
+    // 成功结果缓存 10 分钟；失败结果也在缓存里，但下方会 60 秒后清掉以便网络抖动后自动重试
+    if (now - hit.at < 10 * 60e3) return hit.p
+    cache.delete(k)
+  }
   const p = fetchSst(lat, lon)
-  cache.set(k, p)
+  cache.set(k, { at: now, p })
+  p.then((r) => {
+    if (!r.fetched) {
+      const timer = setTimeout(() => {
+        const h = cache.get(k)
+        if (h && h.p === p) cache.delete(k)
+      }, 60e3)
+      ;(timer as unknown as { unref?: () => void }).unref?.()
+    }
+  })
   return p
 }
 

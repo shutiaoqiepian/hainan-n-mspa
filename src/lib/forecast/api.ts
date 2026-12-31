@@ -16,7 +16,7 @@ import { state } from './state'
 import { faceMatch, sunPosition } from './sun'
 import { localDateStr, nextUpdateMs, parseIso } from './time'
 import type {
-  CacheData, CloudLayer, DataQuality, Detail, DetailHour, HorizonCols, Interpretation, KindKey, Measure, MidLight, Phototip, RawData, RawPoint, RawSeries, Row, Spot, SpotDetail, StaticFile, SunPos, TimeScope
+  CacheData, CloudLayer, DataQuality, DetailHour, FogHourPoint, HorizonCols, Interpretation, KindKey, Measure, MidLight, Phototip, RawData, RawPoint, RawSeries, Row, Spot, SpotDetail, StaticFile, SunPos, TimeScope
 } from './types'
 
 /* ---------- 工具 ---------- */
@@ -235,8 +235,8 @@ export function measureAt(
     aodMissing: aodMissing,
     /* 降水量（mm/小时）只在天气主数据里，剖面那份没有 */
     precipMm: avg('precipitation'),
-    /* 10 m 风速：雾判据要用（风太弱成浅雾、太强把雾抬成层云）。
-       数据里本来就有 wind_speed_10m，只是以前没提取。见 types.ts 的 wind10 注释。 */
+      /* 10 m 风速：weather 主请求当前未请求该字段（通常返回 null），
+       真正生效的值在下面从 ECMWF 剖面 pr 提取并按 m/s 换算（见 profWindMps）。 */
     wind10: avg('wind_speed_10m')
   }
 }
@@ -516,6 +516,82 @@ function profField(pr: RawPoint | null | undefined, name: string, idx: number): 
 }
 
 /**
+ * 从剖面取 10 m 风速并统一换算为 m/s。
+ * 2026-12-31 查实重大单位 Bug：Open-Meteo `prof` 的 `wind_speed_10m` 单位是 km/h
+ * （hourly_units.wind_speed_10m = "km/h"，默认单位就是 km/h），旧代码直接当 m/s 塞进 m.wind10，
+ * 导致风速被放大 3.6 倍（2 m/s 微风被当成 7.2 m/s 大风），雾判据因此频繁误杀。
+ * 已核实 m.wind10 全站只被雾卡与 fog.ts 消费，不进 scoreOf 主分，此处换算对霞光主分零影响。
+ */
+function profWindMps(pr: RawPoint | null | undefined, idx: number): number | null {
+  const v = profField(pr, 'wind_speed_10m', idx)
+  if (v == null || idx < 0) return null
+  const u = pr?.hourly_units?.wind_speed_10m
+  if (u === 'm/s' || u === 'ms') return v
+  if (u === 'kn' || u === 'kt') return v * 0.514444
+  return v / 3.6
+}
+
+/** 从本地缓存（pr 剖面 + w 多模式天气）惰性组装目标日 00–12 时的雾卡兜底序列（风速 m/s、湿度/云量取 ECMWF） */
+function buildFogLocal(w: RawPoint, pr: RawPoint | null, targetDate: string): FogHourPoint[] {
+  const tAxis: string[] = (pr?.hourly?.time as unknown as string[]) || (w?.hourly?.time as unknown as string[]) || []
+  const wTimes: string[] = (w?.hourly?.time as unknown as string[]) || []
+  if (!Array.isArray(tAxis) || !tAxis.length) return []
+  /* w 与 pr 一般同为 forecast_days=3 同机位查询、时间轴逐点对齐；仍按时间字符串核对，
+     对不上就查 w 自己的下标，避免两套时间轴错位时云量/湿度串行。 */
+  const wIdxOf = (k: number, ts: string): number => {
+    if (!wTimes.length) return -1
+    if (wTimes[k] === ts) return k
+    return wTimes.indexOf(ts)
+  }
+  const out: FogHourPoint[] = []
+  for (let k = 0; k < tAxis.length; k++) {
+    const ts = tAxis[k]
+    if (typeof ts !== 'string' || ts.slice(0, 10) !== targetDate) continue
+    const hh = Number(ts.slice(11, 13))
+    if (!Number.isFinite(hh) || hh < 0 || hh > 12) continue
+    const ms = Date.parse(ts.length === 16 ? ts + ':00+08:00' : ts + '+08:00')
+    if (!Number.isFinite(ms)) continue
+    const wk = wIdxOf(k, ts)
+    let prev6: number | null = null
+    if (pr) {
+      let s = 0
+      let any = false
+      for (let j = Math.max(0, k - 5); j <= k; j++) {
+        const pv = profField(pr, 'precipitation', j)
+        if (pv != null) { s += pv; any = true }
+      }
+      prev6 = any ? Math.round(s * 10) / 10 : null
+    }
+    out.push({
+      ms,
+      t2m: profField(pr, 'temperature_2m', k),
+      td2m: profField(pr, 'dew_point_2m', k),
+      rh2m: fieldOf(w?.hourly, 'relative_humidity_2m', 'ecmwf_ifs025', wk),
+      low: fieldOf(w?.hourly, 'cloud_cover_low', 'ecmwf_ifs025', wk),
+      mid: fieldOf(w?.hourly, 'cloud_cover_mid', 'ecmwf_ifs025', wk),
+      high: fieldOf(w?.hourly, 'cloud_cover_high', 'ecmwf_ifs025', wk),
+      wind10: profWindMps(pr, k),
+      /* PROFILE_VARS 当前未请求 wind_direction_10m，此处通常为 null；如实置空，
+         fog.ts 会标注「风向缺测未核向岸夹角」，不伪造向岸风。若未来剖面/天气带风向会自动取到 */
+      windDir: profField(pr, 'wind_direction_10m', k) ?? fieldOf(w?.hourly, 'wind_direction_10m', 'ecmwf_ifs025', wk),
+      precipMm: profField(pr, 'precipitation', k),
+      precipPrev6: prev6,
+      rh1000: profField(pr, 'relative_humidity_1000hPa', k),
+      t1000: profField(pr, 'temperature_1000hPa', k),
+      z1000: profField(pr, 'geopotential_height_1000hPa', k),
+      rh925: profField(pr, 'relative_humidity_925hPa', k),
+      t925: profField(pr, 'temperature_925hPa', k),
+      z925: profField(pr, 'geopotential_height_925hPa', k),
+      rh850: profField(pr, 'relative_humidity_850hPa', k),
+      t850: profField(pr, 'temperature_850hPa', k),
+      z850: profField(pr, 'geopotential_height_850hPa', k),
+      sst: null
+    })
+  }
+  return out
+}
+
+/**
  * 该时次的 9 层气压云量（%）。
  * 用于影子分数判断「薄卷云 / 厚层云」，不影响线上评分。
  * 没有剖面数据时返回 null（不是空数组，避免被当成"9 层都没云"）。
@@ -644,7 +720,8 @@ function buildSpotDetail(o: {
     faceOff: o.faceOff,
     antiFace: o.antiFace,
     layers: o.layers,
-    t2m: o.m.t2m
+    t2m: o.m.t2m,
+    td2m: o.m.td2m
   })
 
   const detail: SpotDetail = {
@@ -801,15 +878,16 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
       m.td2m = profField(pr, 'dew_point_2m', idx)
       /* 能见度：优先用剖面值（若将来 ECMWF 支持），否则保留上面多模式取到的 GFS 值。
          ⚠️ 2026-11-28 之前这里是无条件覆盖，而 ECMWF 的 visibility 恒为 null
-         （实测 24/24），于是把天气请求里唯一有效的值抹成 null，
-         全站能见度判据（晨雾、雾虹、通透、云隙光、日柱）因此长期是死分支。
+         （实测 24/24），于是把天气请求里唯一有效的值抹成 null，能见度长期是死分支。
+         2027-01-01 起晨雾/雾虹词条已改用 ECMWF 露点差，不再依赖 vis；
+         interpret 的能见度提示与通透/云隙光/日柱等光学指数仍读它作旁证（不进 scoreOf 主分）。
          单位：接口是米，全站按 km，故除以 1000。 */
       const visProf = profField(pr, 'visibility', idx)
       if (visProf != null) m.vis = visProf / 1000
       /* 10 m 风速也只在剖面里有（多模式那份 weather 里没有这个字段）。
          雾判据要用它，所以必须在这里覆盖，否则永远是 null。
          2026-11-05 实测：`prof[].hourly.wind_speed_10m` 有值（42/72 小时非空）。 */
-      m.wind10 = profField(pr, 'wind_speed_10m', idx)
+      m.wind10 = profWindMps(pr, idx)
     }
 
     /* ---- 剖面里的几个标量 + 云底（提前到这里：中云「云底照亮」窗口要用到）---- */
@@ -1017,6 +1095,7 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
        改为向前回溯到当天最接近 el=25° 的整点，用那个时次的云雨与太阳位置评估。
        （彩虹是白天的现象，本来就该按白天的太阳高度判。） */
     let rainbow = 0
+    let rainbowTime = ''
     {
       let bestK = -1
       let bestD = Infinity
@@ -1029,6 +1108,7 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
         if (d < bestD) { bestD = d; bestK = k }
       }
       if (bestK >= 0) {
+        rainbowTime = times[bestK].slice(11, 16)
         const ms = Date.parse(times[bestK] + ':00+08:00')
         const sp = sunPosition(ms, spot.lat, spot.lon)
         const mk = bestK === idx ? m : measureAt(w, airObj, bestK, mids)
@@ -1167,10 +1247,13 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
           l.cover = Math.round(v)
           if (l.code === '--') {
             l.code = seg === 'high' ? 'Ci' : 'Ac'
-            l.genus = seg === 'high' ? '卷云（多模式均）' : '高积云（多模式均）'
-            /* 这一步补出来的云来自多模式平均，ECMWF 单模式没报，所以没有云种判据。
-               薄高云默认「能被夕阳照亮」——否则 74% 的高云会显示成「照不亮」，
-               和下面「会烧成火烧」自相矛盾。 */
+            l.genus = seg === 'high' ? '高云（多模式补）' : '中云（多模式补）'
+            /* 只补「有云」这个事实，不假装知道具体云属：原代码写死卷云/高积云
+               却没改 note，结果页面上同时出现「高云 74%」「卷云」「基本无云」三句打架的话。 */
+            l.note = '多模式平均' + (seg === 'high' ? '高' : '中') +
+              '云 ' + v + '%，ECMWF 气压层未报云，按多模式结果补入；具体云属未判'
+            l.base = l.height
+            l.top = l.height + (seg === 'high' ? 900 : 600)
             l.lit = true
           }
         }
@@ -1186,6 +1269,7 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
     }
     void levelsRaw
 
+    let fogLocalCache: FogHourPoint[] | null = null
     rows.push({
       spot: spot,
       m: m,
@@ -1215,6 +1299,7 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
       hues: layers.map((l) => hueByLevel.get(l.level) ?? '无'),
       rainbow: rainbow >= 35,
       rainbowScore: rainbow,
+      rainbowTime: rainbowTime,
       clarity: clarity,
       rays: crep,
       pillar: pillar,
@@ -1226,6 +1311,11 @@ function compute(weather: RawData, air: RawData | null, profs: RawData | null, h
       faceOff: faceOff,
       date: iso.slice(0, 10),
       ms: ms,
+      /* 雾卡本地缓存兜底序列：惰性计算（默认 169 行列表不读它，只有雾卡读取时才组装） */
+      get fogLocal(): FogHourPoint[] {
+        if (fogLocalCache === null) fogLocalCache = buildFogLocal(w, pr, iso.slice(0, 10))
+        return fogLocalCache
+      },
       detail: detail
     })
   })

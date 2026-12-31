@@ -20,9 +20,32 @@ const PAGES = ['index', 'about', 'gallery', 'forecast', 'members', 'join', 'logi
  */
 const ROOT = process.cwd().replace(/^[a-zA-Z]:/, (d) => d.toUpperCase())
 
+/**
+ * 本地开发 / 预览的 `/api/metar` 代理：与线上 functions/api/metar.ts 行为一致。
+ * 直接转发到 aviationweather.gov/api/data/metar 并补齐 format=json&hours=12，
+ * 保证返回 AVWX 原生 JSON 数组（前端 metar.ts 无需区分线上线下）。
+ */
+const METAR_PROXY = {
+  target: 'https://aviationweather.gov',
+  changeOrigin: true,
+  rewrite: (p: string) => {
+    const qIdx = p.indexOf('?')
+    const qs = qIdx >= 0 ? new URLSearchParams(p.slice(qIdx + 1)) : new URLSearchParams()
+    const ids = qs.get('ids') || ''
+    return `/api/data/metar?ids=${encodeURIComponent(ids)}&format=json&hours=12`
+  },
+  headers: { 'User-Agent': '18n-mspa-fog-card/1.0' }
+}
+
 export default defineConfig({
   base: '/',
   root: ROOT,
+  server: {
+    proxy: { '/api/metar': METAR_PROXY }
+  },
+  preview: {
+    proxy: { '/api/metar': METAR_PROXY }
+  },
   plugins: [
     vue({
       template: {

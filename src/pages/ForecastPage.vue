@@ -82,13 +82,6 @@ function onNarrowChange(e: MediaQueryListEvent): void {
   narrow.value = e.matches
 }
 
-/* 决策卡里展示的第 2–4 名（不含当前选中项） */
-const others = computed(() => {
-  const cur = selected.value
-  if (!cur) return []
-  return rows.value.filter((r) => r.spot.n !== cur.spot.n).slice(0, 3)
-})
-
 /* 决策卡上的「云层剖面」→ 滚到气象分析里的那 8 行，并把判据全部摊开。
    SpotPanel 监听一个自定义事件，比把 ref 传下去干净。 */
 function showLayers(): void {
@@ -236,7 +229,7 @@ onBeforeUnmount(() => {
           <div class="fc-block-head">
             <h2>当次能拍的天象</h2>
             <span class="sub">
-              {{ selected.spot.n }} · 从 {{ phenoTotal }} 条词库里按当前天况挑出的 {{ selected.detail.tips.length }} 条 · 带稀有度评级 · 点卡片看怎么拍
+              {{ selected.spot.n }} · 从 {{ phenoTotal }} 条词库里按当前天况挑出的 {{ selected.detail.tips.length }} 条 · 带稀有度评级 · 点卡片看详情
             </span>
           </div>
           <TipCards
@@ -259,7 +252,7 @@ onBeforeUnmount(() => {
         <div class="fc-block fc-reveal fc-o-fold">
           <div class="fc-block-head">
             <h2>专业判定与参考</h2>
-            <span class="sub">可同时展开多个 · 原有内容一条未删</span>
+            <span class="sub">可同时展开多个</span>
           </div>
           <div class="fc-folds">
             <FoldPanel title="判定依据：这个分怎么来的" :count="selected ? selected.detail.interpret.pros.length + ' 加分 / ' + selected.detail.interpret.cons.length + ' 减分' : ''" :open="!narrow">
@@ -283,9 +276,9 @@ onBeforeUnmount(() => {
                   ：{{ l.note }}<br /><span class="muted">{{ layerVerdict(l) }}</span>
                 </li>
               </ul>
-              <p class="muted">云种按 ECMWF 单模式的气压层数据推得，上方云量百分比是多模式平均，两者口径不同。WMO 国际云图分档：低云 &lt;2 km、中云 2–6 km、高云 &gt;6 km。<b>这是推断，不是实测。</b></p>
+              <p class="muted">云种按 ECMWF 单模式的气压层数据推得，上方云量百分比是三家模式平均，两者口径不同。本站粗略按低云 &lt;2 km、中云 2–6 km、高云 ≥6 km 分层（WMO 正式层面随纬度变化且各层重叠）。<b>这是推断，不是实测。</b></p>
             </FoldPanel>
-            <FoldPanel title="方法说明：时间口径 / 四个机会 / 怎么算的 / 我们做不到的" count="8 节">
+            <FoldPanel title="方法说明：时间口径 / 四个机会 / 怎么算的 / 我们做不到的" count="9 节">
               <Explanations />
             </FoldPanel>
             <FoldPanel title="摄影圈天象词库" :count="phenoTotal + ' 条 · ' + phenoGroups + ' 组'" :open="!narrow">
@@ -299,7 +292,7 @@ onBeforeUnmount(() => {
 
         <p class="fc-fb-hint fc-o-hint">
           <b>拍完请回填一次</b>：点表格每行右侧的「✎」，记录实际烧到什么程度。
-          攒够数据就能校准算法——这是让这个工具变准的唯一办法。
+          目前线上收集尚未开通，点提交后会把文字复制到剪贴板，粘贴发给管理员即可；除了这条人工补充，我们也在用机场观测自动核对预报。
         </p>
       </template>
     </div>

@@ -1,0 +1,2667 @@
+{
+ "generatedAt": "2026-12-31T14:50:32.538Z",
+ "source": "Open-Meteo Elevation API (DEM) + stations-cn.json",
+ "notes": "键为 spots.json 的机位名 n。elev=机位坐标 DEM 地面海拔(m)；seaDirs=距机位20km的8方位探点 DEM 海拔≤0.5m 的海域方位角（风向 wind_direction_10m 指向该方位±75°内即为向岸风）；airport=最近机场及球面距离(km)。",
+ "spots": {
+  "海口西海岸观海台": {
+   "elev": 5,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 20.8
+   }
+  },
+  "海口假日海滩": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 24.9
+   }
+  },
+  "海口西秀海滩": {
+   "elev": 20,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 22.6
+   }
+  },
+  "海口湾·云洞图书馆": {
+   "elev": 7,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 18.3
+   }
+  },
+  "世纪大桥西岸": {
+   "elev": 6,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 19.3
+   }
+  },
+  "海甸岛白沙门": {
+   "elev": 7,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 19.2
+   }
+  },
+  "桂林洋海滩": {
+   "elev": 4,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 7.9
+   }
+  },
+  "东寨港红树林": {
+   "elev": 2,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 14
+   }
+  },
+  "海口火山口": {
+   "elev": 72,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 21.9
+   }
+  },
+  "澄迈盈滨半岛": {
+   "elev": 32,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 34.4
+   }
+  },
+  "临高角": {
+   "elev": 28,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 81.5
+   }
+  },
+  "儋州峨蔓海岸": {
+   "elev": 23,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 117.3
+   }
+  },
+  "昌江棋子湾": {
+   "elev": 5,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 140.5
+   }
+  },
+  "东方鱼鳞洲": {
+   "elev": 3,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 121.7
+   }
+  },
+  "乐东龙沐湾": {
+   "elev": 3,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 78
+   }
+  },
+  "三亚天涯海角": {
+   "elev": 52,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 6.6
+   }
+  },
+  "三亚鹿回头": {
+   "elev": 9,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 13.9
+   }
+  },
+  "三亚亚龙湾": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 25.1
+   }
+  },
+  "陵水清水湾": {
+   "elev": 4,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 55.2
+   }
+  },
+  "万宁日月湾": {
+   "elev": 514,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180
+   ],
+   "airport": {
+    "id": "ZJQH",
+    "name": "琼海机场",
+    "distKm": 68.1
+   }
+  },
+  "万宁大花角": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZJQH",
+    "name": "琼海机场",
+    "distKm": 47.9
+   }
+  },
+  "琼海博鳌": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180
+   ],
+   "airport": {
+    "id": "ZJQH",
+    "name": "琼海机场",
+    "distKm": 13.4
+   }
+  },
+  "文昌东郊椰林": {
+   "elev": 11,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 59.2
+   }
+  },
+  "文昌铜鼓岭": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 69.5
+   }
+  },
+  "五指山主峰": {
+   "elev": 796,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 72.1
+   }
+  },
+  "广州塔·海心沙": {
+   "elev": 7,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGFS",
+    "name": "佛山机场",
+    "distKm": 26
+   }
+  },
+  "猎德大桥": {
+   "elev": 12,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGFS",
+    "name": "佛山机场",
+    "distKm": 27
+   }
+  },
+  "白云山摩星岭": {
+   "elev": 137,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGGG",
+    "name": "广州机场",
+    "distKm": 23.6
+   }
+  },
+  "海珠湖": {
+   "elev": 6,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGFS",
+    "name": "佛山机场",
+    "distKm": 25.5
+   }
+  },
+  "南沙湿地": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    315
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 24.1
+   }
+  },
+  "从化流溪河": {
+   "elev": 166,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGGG",
+    "name": "广州机场",
+    "distKm": 63.1
+   }
+  },
+  "深圳湾公园": {
+   "elev": 7,
+   "nearSea": true,
+   "seaDirs": [
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 21.2
+   }
+  },
+  "人才公园": {
+   "elev": 1,
+   "nearSea": true,
+   "seaDirs": [
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 20.1
+   }
+  },
+  "蛇口渔人码头": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 21.4
+   }
+  },
+  "大梅沙": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    135
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 52.3
+   }
+  },
+  "西涌海滩": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 64.6
+   }
+  },
+  "梧桐山": {
+   "elev": 786,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 43.3
+   }
+  },
+  "莲花山公园": {
+   "elev": 42,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    225
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 28
+   }
+  },
+  "情侣路·日月贝": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGSD",
+    "name": "珠海机场",
+    "distKm": 36.1
+   }
+  },
+  "淇澳岛": {
+   "elev": 4,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 29.6
+   }
+  },
+  "外伶仃岛": {
+   "elev": 172,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 64.3
+   }
+  },
+  "双月湾": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 60.6
+   }
+  },
+  "巽寮湾": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 41.5
+   }
+  },
+  "惠州西湖": {
+   "elev": 21,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 20.9
+   }
+  },
+  "佛山千灯湖": {
+   "elev": 9,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGFS",
+    "name": "佛山机场",
+    "distKm": 8.4
+   }
+  },
+  "东莞松山湖": {
+   "elev": 24,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 30.1
+   }
+  },
+  "中山崖口村": {
+   "elev": 2,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 30.6
+   }
+  },
+  "肇庆七星岩": {
+   "elev": 6,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGFS",
+    "name": "佛山机场",
+    "distKm": 61.5
+   }
+  },
+  "江门开平碉楼": {
+   "elev": 3,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGSD",
+    "name": "珠海机场",
+    "distKm": 91.4
+   }
+  },
+  "江门上下川岛": {
+   "elev": 3,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGSD",
+    "name": "珠海机场",
+    "distKm": 71.4
+   }
+  },
+  "汕头南澳岛青澳湾": {
+   "elev": 16,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGOW",
+    "name": "揭阳机场",
+    "distKm": 63.9
+   }
+  },
+  "汕头礐石": {
+   "elev": 26,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGOW",
+    "name": "揭阳机场",
+    "distKm": 29.7
+   }
+  },
+  "潮州广济桥": {
+   "elev": 15,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGOW",
+    "name": "揭阳机场",
+    "distKm": 16.9
+   }
+  },
+  "汕尾红海湾": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 81.6
+   }
+  },
+  "梅州雁南飞": {
+   "elev": 61,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGOW",
+    "name": "揭阳机场",
+    "distKm": 96.5
+   }
+  },
+  "阳江海陵岛闸坡": {
+   "elev": 6,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGZJ",
+    "name": "湛江机场",
+    "distKm": 128.7
+   }
+  },
+  "阳西月亮湾": {
+   "elev": 309,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGZJ",
+    "name": "湛江机场",
+    "distKm": 95
+   }
+  },
+  "湛江金沙湾": {
+   "elev": 6,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGZJ",
+    "name": "湛江机场",
+    "distKm": 31.4
+   }
+  },
+  "湛江湖光岩": {
+   "elev": 33,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    180
+   ],
+   "airport": {
+    "id": "ZGZJ",
+    "name": "湛江机场",
+    "distKm": 47.6
+   }
+  },
+  "徐闻角尾": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 65.2
+   }
+  },
+  "茂名浪漫海岸": {
+   "elev": 95,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGZJ",
+    "name": "湛江机场",
+    "distKm": 62.1
+   }
+  },
+  "韶关丹霞山": {
+   "elev": 219,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGSG",
+    "name": "韶关机场",
+    "distKm": 33.6
+   }
+  },
+  "清远连州地下河": {
+   "elev": 109,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGSG",
+    "name": "韶关机场",
+    "distKm": 107.3
+   }
+  },
+  "河源万绿湖": {
+   "elev": 46,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 78.5
+   }
+  },
+  "韶关南岭": {
+   "elev": 731,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGSG",
+    "name": "韶关机场",
+    "distKm": 33.3
+   }
+  },
+  "故宫角楼": {
+   "elev": 50,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBAA",
+    "name": "北京机场",
+    "distKm": 23.8
+   }
+  },
+  "国贸 CBD": {
+   "elev": 29,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBAA",
+    "name": "北京机场",
+    "distKm": 21.9
+   }
+  },
+  "香山": {
+   "elev": 116,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBAA",
+    "name": "北京机场",
+    "distKm": 35.8
+   }
+  },
+  "慕田峪长城": {
+   "elev": 504,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBAA",
+    "name": "北京机场",
+    "distKm": 39.3
+   }
+  },
+  "天津之眼": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZBTJ",
+    "name": "天津机场",
+    "distKm": 14.7
+   }
+  },
+  "五大道": {
+   "elev": 2,
+   "nearSea": true,
+   "seaDirs": [
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZBTJ",
+    "name": "天津机场",
+    "distKm": 12.6
+   }
+  },
+  "塘沽海河外滩": {
+   "elev": 3,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    270
+   ],
+   "airport": {
+    "id": "ZBTJ",
+    "name": "天津机场",
+    "distKm": 35.7
+   }
+  },
+  "北戴河": {
+   "elev": 28,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZBDH",
+    "name": "秦皇岛机场",
+    "distKm": 43
+   }
+  },
+  "金山岭长城": {
+   "elev": 410,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBAA",
+    "name": "北京机场",
+    "distKm": 85.9
+   }
+  },
+  "承德避暑山庄": {
+   "elev": 336,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBCD",
+    "name": "承德机场",
+    "distKm": 18.1
+   }
+  },
+  "平遥古城": {
+   "elev": 762,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBYN",
+    "name": "太原机场",
+    "distKm": 72.8
+   }
+  },
+  "五台山": {
+   "elev": 1743,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBSG",
+    "name": "朔州机场",
+    "distKm": 82.8
+   }
+  },
+  "壶口瀑布": {
+   "elev": 550,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLYA",
+    "name": "延安机场",
+    "distKm": 94.8
+   }
+  },
+  "呼伦贝尔草原": {
+   "elev": 668,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBLA",
+    "name": "呼伦贝尔机场",
+    "distKm": 1.9
+   }
+  },
+  "响沙湾": {
+   "elev": 1106,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBOW",
+    "name": "包头机场",
+    "distKm": 36.8
+   }
+  },
+  "额济纳胡杨林": {
+   "elev": 936,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "大连星海广场": {
+   "elev": 8,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZYTL",
+    "name": "大连机场",
+    "distKm": 10.6
+   }
+  },
+  "丹东鸭绿江": {
+   "elev": 13,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYDD",
+    "name": "丹东机场",
+    "distKm": 13.7
+   }
+  },
+  "盘锦红海滩": {
+   "elev": 2,
+   "nearSea": true,
+   "seaDirs": [
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZYJZ",
+    "name": "锦州机场",
+    "distKm": 52.5
+   }
+  },
+  "长白山天池": {
+   "elev": 2189,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYBS",
+    "name": "长白山机场",
+    "distKm": 38.6
+   }
+  },
+  "松花湖": {
+   "elev": 257,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYCC",
+    "name": "长春机场",
+    "distKm": 87.8
+   }
+  },
+  "长春净月潭": {
+   "elev": 278,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYCC",
+    "name": "长春机场",
+    "distKm": 32.3
+   }
+  },
+  "哈尔滨冰雪大世界": {
+   "elev": 114,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYHB",
+    "name": "哈尔滨机场",
+    "distKm": 32.3
+   }
+  },
+  "漠河北极村": {
+   "elev": 295,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYMH",
+    "name": "漠河机场",
+    "distKm": 61.6
+   }
+  },
+  "镜泊湖": {
+   "elev": 402,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZYMD",
+    "name": "牡丹江机场",
+    "distKm": 87.6
+   }
+  },
+  "外滩": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45
+   ],
+   "airport": {
+    "id": "ZSSS",
+    "name": "上海机场",
+    "distKm": 15.6
+   }
+  },
+  "陆家嘴": {
+   "elev": 6,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45
+   ],
+   "airport": {
+    "id": "ZSSS",
+    "name": "上海机场",
+    "distKm": 16.5
+   }
+  },
+  "佘山": {
+   "elev": 3,
+   "nearSea": true,
+   "seaDirs": [
+    270
+   ],
+   "airport": {
+    "id": "ZSSS",
+    "name": "上海机场",
+    "distKm": 17.5
+   }
+  },
+  "崇明东滩": {
+   "elev": 1,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    315
+   ],
+   "airport": {
+    "id": "ZSPD",
+    "name": "上海机场",
+    "distKm": 44.1
+   }
+  },
+  "南京玄武湖": {
+   "elev": 9,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSNJ",
+    "name": "南京机场",
+    "distKm": 37.9
+   }
+  },
+  "苏州金鸡湖": {
+   "elev": 0,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSWX",
+    "name": "无锡机场",
+    "distKm": 32.3
+   }
+  },
+  "无锡鼋头渚": {
+   "elev": 6,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSWX",
+    "name": "无锡机场",
+    "distKm": 19.1
+   }
+  },
+  "扬州瘦西湖": {
+   "elev": 18,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSYA",
+    "name": "扬州机场",
+    "distKm": 33.5
+   }
+  },
+  "杭州西湖": {
+   "elev": 8,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSHC",
+    "name": "杭州机场",
+    "distKm": 27.8
+   }
+  },
+  "舟山东极岛": {
+   "elev": 68,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZSZS",
+    "name": "舟山机场",
+    "distKm": 42.6
+   }
+  },
+  "温州洞头": {
+   "elev": 22,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZSWZ",
+    "name": "温州机场",
+    "distKm": 30.6
+   }
+  },
+  "千岛湖": {
+   "elev": 127,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSJU",
+    "name": "衢州机场",
+    "distKm": 71.5
+   }
+  },
+  "黄山光明顶": {
+   "elev": 1466,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSTX",
+    "name": "黄山机场",
+    "distKm": 44.9
+   }
+  },
+  "宏村": {
+   "elev": 298,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSTX",
+    "name": "黄山机场",
+    "distKm": 39.9
+   }
+  },
+  "合肥巢湖": {
+   "elev": 7,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSOF",
+    "name": "合肥机场",
+    "distKm": 57.2
+   }
+  },
+  "厦门鼓浪屿": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    270
+   ],
+   "airport": {
+    "id": "ZSAM",
+    "name": "厦门机场",
+    "distKm": 11.9
+   }
+  },
+  "霞浦滩涂": {
+   "elev": 12,
+   "nearSea": true,
+   "seaDirs": [
+    135
+   ],
+   "airport": {
+    "id": "ZSFZ",
+    "name": "福州机场",
+    "distKm": 111.3
+   }
+  },
+  "平潭岛": {
+   "elev": 34,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    315
+   ],
+   "airport": {
+    "id": "ZSFZ",
+    "name": "福州机场",
+    "distKm": 49.1
+   }
+  },
+  "武夷山": {
+   "elev": 772,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSWY",
+    "name": "武夷山机场",
+    "distKm": 32
+   }
+  },
+  "庐山": {
+   "elev": 1103,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSCN",
+    "name": "南昌机场",
+    "distKm": 76.5
+   }
+  },
+  "婺源篁岭": {
+   "elev": 100,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSTX",
+    "name": "黄山机场",
+    "distKm": 62.1
+   }
+  },
+  "南昌滕王阁": {
+   "elev": 29,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSCN",
+    "name": "南昌机场",
+    "distKm": 20.7
+   }
+  },
+  "青岛栈桥": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    315
+   ],
+   "airport": {
+    "id": "ZSQD",
+    "name": "青岛机场",
+    "distKm": 39.5
+   }
+  },
+  "泰山日观峰": {
+   "elev": 1165,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSJN",
+    "name": "济南机场",
+    "distKm": 68.3
+   }
+  },
+  "威海成山头": {
+   "elev": 12,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    315
+   ],
+   "airport": {
+    "id": "ZSWH",
+    "name": "威海机场",
+    "distKm": 46.4
+   }
+  },
+  "烟台蓬莱阁": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZSYT",
+    "name": "烟台机场",
+    "distKm": 27.6
+   }
+  },
+  "洛阳龙门石窟": {
+   "elev": 196,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHLY",
+    "name": "洛阳机场",
+    "distKm": 21.5
+   }
+  },
+  "郑州黄河风景区": {
+   "elev": 125,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHCC",
+    "name": "郑州机场",
+    "distKm": 52.6
+   }
+  },
+  "开封清明上河园": {
+   "elev": 70,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHCC",
+    "name": "郑州机场",
+    "distKm": 54.9
+   }
+  },
+  "武汉东湖": {
+   "elev": 19,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHHH",
+    "name": "武汉机场",
+    "distKm": 27.7
+   }
+  },
+  "恩施大峡谷": {
+   "elev": 614,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHES",
+    "name": "恩施机场",
+    "distKm": 25.8
+   }
+  },
+  "宜昌三峡": {
+   "elev": 172,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHYC",
+    "name": "宜昌机场",
+    "distKm": 54.8
+   }
+  },
+  "张家界天子山": {
+   "elev": 894,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGDY",
+    "name": "张家界机场",
+    "distKm": 27.3
+   }
+  },
+  "长沙橘子洲": {
+   "elev": 27,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGHA",
+    "name": "长沙机场",
+    "distKm": 25.5
+   }
+  },
+  "洞庭湖": {
+   "elev": 21,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGYY",
+    "name": "Yueyang Sanhe Airport",
+    "distKm": 33.1
+   }
+  },
+  "洪崖洞": {
+   "elev": 265,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUCK",
+    "name": "重庆机场",
+    "distKm": 18.3
+   }
+  },
+  "南山一棵树": {
+   "elev": 241,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUCK",
+    "name": "重庆机场",
+    "distKm": 21.1
+   }
+  },
+  "武隆仙女山": {
+   "elev": 1388,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUWL",
+    "name": "武隆机场",
+    "distKm": 5.5
+   }
+  },
+  "成都环球中心": {
+   "elev": 485,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUUU",
+    "name": "成都机场",
+    "distKm": 11
+   }
+  },
+  "峨眉山金顶": {
+   "elev": 2953,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUUU",
+    "name": "成都机场",
+    "distKm": 129.8
+   }
+  },
+  "稻城亚丁": {
+   "elev": 4571,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZPDQ",
+    "name": "迪庆机场",
+    "distKm": 95.4
+   }
+  },
+  "四姑娘山": {
+   "elev": 5355,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUUU",
+    "name": "成都机场",
+    "distKm": 116.6
+   }
+  },
+  "黄果树瀑布": {
+   "elev": 972,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUAS",
+    "name": "安顺机场",
+    "distKm": 36.3
+   }
+  },
+  "荔波小七孔": {
+   "elev": 656,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGHC",
+    "name": "Hechi Jinchengjiang Airport",
+    "distKm": 50.7
+   }
+  },
+  "贵阳黔灵山": {
+   "elev": 1095,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUGY",
+    "name": "贵阳机场",
+    "distKm": 11.6
+   }
+  },
+  "大理洱海": {
+   "elev": 1966,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZPDL",
+    "name": "大理机场",
+    "distKm": 16.4
+   }
+  },
+  "元阳梯田": {
+   "elev": 1901,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "梅里雪山": {
+   "elev": 6310,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZPDQ",
+    "name": "迪庆机场",
+    "distKm": 121.3
+   }
+  },
+  "泸沽湖": {
+   "elev": 2693,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZPNL",
+    "name": "Ninglang Luguhu Airport",
+    "distKm": 18.1
+   }
+  },
+  "布达拉宫": {
+   "elev": 3654,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZULS",
+    "name": "拉萨机场",
+    "distKm": 45
+   }
+  },
+  "纳木错": {
+   "elev": 4726,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "珠峰大本营": {
+   "elev": 5137,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUDR",
+    "name": "日喀则机场",
+    "distKm": 52
+   }
+  },
+  "西安钟楼": {
+   "elev": 407,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLXY",
+    "name": "西安机场",
+    "distKm": 26
+   }
+  },
+  "华山": {
+   "elev": 1886,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBYC",
+    "name": "运城机场",
+    "distKm": 112.3
+   }
+  },
+  "太白山": {
+   "elev": 2661,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLXY",
+    "name": "西安机场",
+    "distKm": 103.6
+   }
+  },
+  "敦煌鸣沙山": {
+   "elev": 1150,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLDH",
+    "name": "敦煌机场",
+    "distKm": 14
+   }
+  },
+  "张掖丹霞": {
+   "elev": 1686,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLZY",
+    "name": "张掖机场",
+    "distKm": 52.8
+   }
+  },
+  "兰州中山桥": {
+   "elev": 1526,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLLL",
+    "name": "兰州机场",
+    "distKm": 52.9
+   }
+  },
+  "青海湖": {
+   "elev": 3195,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "茶卡盐湖": {
+   "elev": 3061,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "门源油菜花": {
+   "elev": 2874,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLXN",
+    "name": "西宁机场",
+    "distKm": 101.8
+   }
+  },
+  "沙坡头": {
+   "elev": 1441,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLZW",
+    "name": "中卫机场",
+    "distKm": 19.7
+   }
+  },
+  "西夏王陵": {
+   "elev": 1140,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLIC",
+    "name": "银川机场",
+    "distKm": 36.3
+   }
+  },
+  "喀纳斯": {
+   "elev": 1407,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZWKN",
+    "name": "喀纳斯机场",
+    "distKm": 53.2
+   }
+  },
+  "赛里木湖": {
+   "elev": 2074,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZWYN",
+    "name": "伊宁机场",
+    "distKm": 72.4
+   }
+  },
+  "禾木村": {
+   "elev": 1114,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZWKN",
+    "name": "喀纳斯机场",
+    "distKm": 50.7
+   }
+  },
+  "乌鲁木齐南山": {
+   "elev": 2103,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZWWW",
+    "name": "乌鲁木齐机场",
+    "distKm": 61.4
+   }
+  },
+  "太平山顶": {
+   "elev": 407,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 54.4
+   }
+  },
+  "西环泳棚": {
+   "elev": 39,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 51.5
+   }
+  },
+  "大澳": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 43.6
+   }
+  },
+  "大三巴": {
+   "elev": 29,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    270
+   ],
+   "airport": {
+    "id": "ZGSD",
+    "name": "珠海机场",
+    "distKm": 27.2
+   }
+  },
+  "澳门塔": {
+   "elev": 5,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    270
+   ],
+   "airport": {
+    "id": "ZGSD",
+    "name": "珠海机场",
+    "distKm": 25.5
+   }
+  },
+  "台北象山": {
+   "elev": 88,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "垦丁": {
+   "elev": 24,
+   "nearSea": true,
+   "seaDirs": [
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": null
+  },
+  "阿里山": {
+   "elev": 2136,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": null
+  },
+  "桂林漓江": {
+   "elev": 124,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGKL",
+    "name": "桂林机场",
+    "distKm": 67.4
+   }
+  },
+  "阳朔遇龙河": {
+   "elev": 200,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGKL",
+    "name": "桂林机场",
+    "distKm": 62.1
+   }
+  },
+  "北海银滩": {
+   "elev": 12,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGBH",
+    "name": "北海机场",
+    "distKm": 19.2
+   }
+  },
+  "涠洲岛": {
+   "elev": 39,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "airport": {
+    "id": "ZGBH",
+    "name": "北海机场",
+    "distKm": 58.7
+   }
+  },
+  "合肥机场观测点": {
+   "elev": 63,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSOF",
+    "name": "合肥机场",
+    "distKm": 0
+   }
+  },
+  "黄山机场观测点": {
+   "elev": 132,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSTX",
+    "name": "黄山机场",
+    "distKm": 0
+   }
+  },
+  "北京机场观测点": {
+   "elev": 33,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBAA",
+    "name": "北京机场",
+    "distKm": 0
+   }
+  },
+  "重庆机场观测点": {
+   "elev": 407,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUCK",
+    "name": "重庆机场",
+    "distKm": 0
+   }
+  },
+  "武隆机场观测点": {
+   "elev": 1728,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUWL",
+    "name": "武隆机场",
+    "distKm": 0
+   }
+  },
+  "福州机场观测点": {
+   "elev": 10,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180
+   ],
+   "airport": {
+    "id": "ZSFZ",
+    "name": "福州机场",
+    "distKm": 0
+   }
+  },
+  "厦门机场观测点": {
+   "elev": 14,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZSAM",
+    "name": "厦门机场",
+    "distKm": 0
+   }
+  },
+  "武夷山机场观测点": {
+   "elev": 194,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSWY",
+    "name": "武夷山机场",
+    "distKm": 0
+   }
+  },
+  "佛山机场观测点": {
+   "elev": 4,
+   "nearSea": true,
+   "seaDirs": [
+    180
+   ],
+   "airport": {
+    "id": "ZGFS",
+    "name": "佛山机场",
+    "distKm": 0
+   }
+  },
+  "广州机场观测点": {
+   "elev": 15,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGGG",
+    "name": "广州机场",
+    "distKm": 0
+   }
+  },
+  "惠州机场观测点": {
+   "elev": 18,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGHZ",
+    "name": "惠州机场",
+    "distKm": 0
+   }
+  },
+  "揭阳机场观测点": {
+   "elev": 5,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGOW",
+    "name": "揭阳机场",
+    "distKm": 0
+   }
+  },
+  "韶关机场观测点": {
+   "elev": 81,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGSG",
+    "name": "韶关机场",
+    "distKm": 0
+   }
+  },
+  "深圳机场观测点": {
+   "elev": 2,
+   "nearSea": true,
+   "seaDirs": [
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGSZ",
+    "name": "深圳机场",
+    "distKm": 0
+   }
+  },
+  "湛江机场观测点": {
+   "elev": 21,
+   "nearSea": true,
+   "seaDirs": [
+    135
+   ],
+   "airport": {
+    "id": "ZGZJ",
+    "name": "湛江机场",
+    "distKm": 0
+   }
+  },
+  "珠海机场观测点": {
+   "elev": 6,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZGSD",
+    "name": "珠海机场",
+    "distKm": 0
+   }
+  },
+  "敦煌机场观测点": {
+   "elev": 1123,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLDH",
+    "name": "敦煌机场",
+    "distKm": 0
+   }
+  },
+  "兰州机场观测点": {
+   "elev": 1937,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLLL",
+    "name": "兰州机场",
+    "distKm": 0
+   }
+  },
+  "张掖机场观测点": {
+   "elev": 1588,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLZY",
+    "name": "张掖机场",
+    "distKm": 0
+   }
+  },
+  "北海机场观测点": {
+   "elev": 25,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    270
+   ],
+   "airport": {
+    "id": "ZGBH",
+    "name": "北海机场",
+    "distKm": 0
+   }
+  },
+  "安顺机场观测点": {
+   "elev": 1467,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUAS",
+    "name": "安顺机场",
+    "distKm": 0
+   }
+  },
+  "贵阳机场观测点": {
+   "elev": 1129,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUGY",
+    "name": "贵阳机场",
+    "distKm": 0
+   }
+  },
+  "洛阳机场观测点": {
+   "elev": 260,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHLY",
+    "name": "洛阳机场",
+    "distKm": 0
+   }
+  },
+  "郑州机场观测点": {
+   "elev": 145,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHCC",
+    "name": "郑州机场",
+    "distKm": 0
+   }
+  },
+  "恩施机场观测点": {
+   "elev": 492,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHES",
+    "name": "恩施机场",
+    "distKm": 0
+   }
+  },
+  "武汉机场观测点": {
+   "elev": 38,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHHH",
+    "name": "武汉机场",
+    "distKm": 0
+   }
+  },
+  "宜昌机场观测点": {
+   "elev": 195,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZHYC",
+    "name": "宜昌机场",
+    "distKm": 0
+   }
+  },
+  "承德机场观测点": {
+   "elev": 733,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBCD",
+    "name": "承德机场",
+    "distKm": 0
+   }
+  },
+  "秦皇岛机场观测点": {
+   "elev": 15,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBDH",
+    "name": "秦皇岛机场",
+    "distKm": 0
+   }
+  },
+  "海口机场观测点": {
+   "elev": 20,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    90
+   ],
+   "airport": {
+    "id": "ZJHK",
+    "name": "海口机场",
+    "distKm": 0
+   }
+  },
+  "琼海机场观测点": {
+   "elev": 10,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135
+   ],
+   "airport": {
+    "id": "ZJQH",
+    "name": "琼海机场",
+    "distKm": 0
+   }
+  },
+  "三亚机场观测点": {
+   "elev": 25,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    180,
+    225
+   ],
+   "airport": {
+    "id": "ZJSY",
+    "name": "三亚机场",
+    "distKm": 0
+   }
+  },
+  "张家界机场观测点": {
+   "elev": 208,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGDY",
+    "name": "张家界机场",
+    "distKm": 0
+   }
+  },
+  "长沙机场观测点": {
+   "elev": 63,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZGHA",
+    "name": "长沙机场",
+    "distKm": 0
+   }
+  },
+  "南京机场观测点": {
+   "elev": 31,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSNJ",
+    "name": "南京机场",
+    "distKm": 0
+   }
+  },
+  "无锡机场观测点": {
+   "elev": 4,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSWX",
+    "name": "无锡机场",
+    "distKm": 0
+   }
+  },
+  "扬州机场观测点": {
+   "elev": 5,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSYA",
+    "name": "扬州机场",
+    "distKm": 0
+   }
+  },
+  "南昌机场观测点": {
+   "elev": 41,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSCN",
+    "name": "南昌机场",
+    "distKm": 0
+   }
+  },
+  "包头机场观测点": {
+   "elev": 1007,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZBOW",
+    "name": "包头机场",
+    "distKm": 0
+   }
+  },
+  "银川机场观测点": {
+   "elev": 1134,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLIC",
+    "name": "银川机场",
+    "distKm": 0
+   }
+  },
+  "中卫机场观测点": {
+   "elev": 1239,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLZW",
+    "name": "中卫机场",
+    "distKm": 0
+   }
+  },
+  "成都机场观测点": {
+   "elev": 492,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUUU",
+    "name": "成都机场",
+    "distKm": 0
+   }
+  },
+  "青岛机场观测点": {
+   "elev": 8,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSQD",
+    "name": "青岛机场",
+    "distKm": 0
+   }
+  },
+  "威海机场观测点": {
+   "elev": 37,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSWH",
+    "name": "威海机场",
+    "distKm": 0
+   }
+  },
+  "烟台机场观测点": {
+   "elev": 34,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90
+   ],
+   "airport": {
+    "id": "ZSYT",
+    "name": "烟台机场",
+    "distKm": 0
+   }
+  },
+  "上海机场观测点": {
+   "elev": 2,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSSS",
+    "name": "上海机场",
+    "distKm": 0
+   }
+  },
+  "西安机场观测点": {
+   "elev": 475,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZLXY",
+    "name": "西安机场",
+    "distKm": 0
+   }
+  },
+  "天津机场观测点": {
+   "elev": 0,
+   "nearSea": true,
+   "seaDirs": [
+    135,
+    225
+   ],
+   "airport": {
+    "id": "ZBTJ",
+    "name": "天津机场",
+    "distKm": 0
+   }
+  },
+  "喀纳斯机场观测点": {
+   "elev": 1191,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZWKN",
+    "name": "喀纳斯机场",
+    "distKm": 0
+   }
+  },
+  "拉萨机场观测点": {
+   "elev": 3570,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZULS",
+    "name": "拉萨机场",
+    "distKm": 0
+   }
+  },
+  "日喀则机场观测点": {
+   "elev": 4309,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZUDR",
+    "name": "日喀则机场",
+    "distKm": 0
+   }
+  },
+  "大理机场观测点": {
+   "elev": 2154,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZPDL",
+    "name": "大理机场",
+    "distKm": 0
+   }
+  },
+  "杭州机场观测点": {
+   "elev": 5,
+   "nearSea": false,
+   "seaDirs": [],
+   "airport": {
+    "id": "ZSHC",
+    "name": "杭州机场",
+    "distKm": 0
+   }
+  },
+  "温州机场观测点": {
+   "elev": 3,
+   "nearSea": true,
+   "seaDirs": [
+    90,
+    135,
+    180,
+    315
+   ],
+   "airport": {
+    "id": "ZSWZ",
+    "name": "温州机场",
+    "distKm": 0
+   }
+  },
+  "舟山机场观测点": {
+   "elev": 1,
+   "nearSea": true,
+   "seaDirs": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270
+   ],
+   "airport": {
+    "id": "ZSZS",
+    "name": "舟山机场",
+    "distKm": 0
+   }
+  }
+ }
+}

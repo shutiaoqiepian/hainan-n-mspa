@@ -81,6 +81,7 @@ export interface RawPoint {
   longitude?: number
   elevation?: number
   hourly?: Record<string, RawSeries>
+  hourly_units?: Record<string, string>
   daily?: Record<string, RawSeries>
 }
 
@@ -102,12 +103,14 @@ export interface Measure {
    * ⚠️ 同一批数据里 `boundary_layer_height` 仍然经常返回 null；
    *    `visibility` 有值但单位是米（见下面 vis 字段的说明）。
    */
-  wind10: number | null
+  wind10: number | null // 单位 m/s（api.ts 已将上游 km/h ÷3.6 换算）；仅雾模块使用，不进 scoreOf
   /**
    * 能见度（**km**，已从接口的米换算过）。
    * 接口 `visibility` 单位是米；2026-11-28 之前直接当 km 用，
-   * 导致晨雾/雾虹判据永不成立、通透与光柱的能见度因子恒为 1。
-   * 换算集中在 `api.ts` 的 `avgVis()` 与剖面覆写处，判据一律按 km 写。
+   * 导致判据永不成立、通透与光柱的能见度因子恒为 1。
+   * 2027-01-01 起：晨雾/雾虹词条改用 ECMWF 露点差，不再依赖此字段 ——
+   * 实测三模式里只有 GFS 返回 visibility，且粗网格在浓雾时仍报 7–24 km 假高值；
+   * 本字段保留给 `interpret` 能见度提示与光学指数参考，不进 `scoreOf` 主分。
    */
   vis: number | null
   /** ⚠ 缺测时这里是**计算用的默认值**（0.2），不是观测值；真实与否看 aodMissing */
@@ -188,31 +191,100 @@ export interface FogBasis {
   why: string
 }
 
+/** 雾卡用的一小时气象点（本地缓存兜底或在线 ECMWF+ICON 序列组装）。风速已换算为 m/s。 */
+export interface FogHourPoint {
+  /** 该整点的 UTC 毫秒时间戳 */
+  ms: number
+  t2m: number | null
+  td2m: number | null
+  rh2m: number | null
+  low: number | null
+  /** 中云量 %（夜间保温被：中云多则地面难以辐射降温起雾） */
+  mid: number | null
+  /** 高云量 %（适量高云可给雾顶染色，不作否决项） */
+  high: number | null
+  /** 10 m 风速（m/s，已在数据入口把 km/h 换算为 m/s） */
+  wind10: number | null
+  /** 10 m 风向（°，风从哪边吹来） */
+  windDir: number | null
+  precipMm: number | null
+  /** 前 6 小时累计降水（mm） */
+  precipPrev6: number | null
+  rh1000: number | null
+  t1000: number | null
+  z1000: number | null
+  rh925: number | null
+  t925: number | null
+  z925: number | null
+  rh850: number | null
+  t850: number | null
+  z850: number | null
+  /** ICON 细层（在线补充数据才有；本地缓存兜底时为 null/undefined） */
+  rh975?: number | null
+  z975?: number | null
+  rh950?: number | null
+  z950?: number | null
+  /** ICON 近地印证（可选；缺省时不走 ICON 印证支路，不影响 ECMWF 主路） */
+  iconD2m?: number | null
+  iconRh?: number | null
+  iconLow?: number | null
+  /** 该小时海温（°C，无海温为 null） */
+  sst: number | null
+}
+
+export type FogPathKey = 'radiation' | 'advection' | 'valley'
+
+export interface FogPathHit {
+  key: FogPathKey
+  name: string
+  active: boolean
+  /** 0–100 的路径环境匹配度（非概率） */
+  strength: number
+  detail: string
+}
+
+export interface FogTimes {
+  found: boolean
+  startHm: string
+  endHm: string
+  goldenFrom: string
+  goldenTo: string
+  summary: string
+  goldenNote: string
+  extraNote: string | null
+}
+
+export interface FogHeight {
+  aglFrom: number | null
+  aglTo: number | null
+  aslFrom: number | null
+  aslTo: number | null
+  topBand: 'thin' | 'sweet' | 'thick' | 'open' | 'unknown'
+  relative: 'belowTop' | 'nearTop' | 'inFog' | 'aboveTop' | 'unknown'
+  rangeText: string
+  relativeText: string
+  tipText: string
+}
+
 /**
- * 雾的「环境符合度」结果。
- *
- * ★ 这不是概率，是「5 条判据满足了几条」的除法。
- *   我们没有雾的观测数据，算不了真正的概率（用户 2026-11-05 拍板选 A 方案）。
- *   详见交接文档第 36 节。
+ * 雾的「低空雾层潜势与形态」结果（卡名：平流雾 / 海雾 / 低空云海）。
+ * ★ 2026-12-31 重构：取消冷面条件（露点 > 海温）一票否决，成因多路并联。
+ *   pct 为代表时刻环境依据满足比例，不是概率。
  */
 export interface FogResult {
-  /** 环境符合度 0–100；可用条数为 0 时为 null */
   pct: number | null
-  /** 满足了 n 条 / 共 m 条可用 */
   hit: number
   total: number
-  /** 逐条依据 */
   basis: FogBasis[]
-  /**
-   * 硬门槛状态：平流雾的「冷面条件」（露点 > 海温）。
-   * 'no' 时这一类雾物理上基本不可能 —— 卡片要明确说出来，
-   * 不能拿「4/5 项」去掩盖一个必要条件不满足。
-   */
-  gate: 'ok' | 'no' | 'missing'
-  /** 数据状态：ok 齐全 / partial 缺海温 / missing 缺关键字段 */
   dataStatus: 'ok' | 'partial' | 'missing'
-  /** 怎么结合别的数据判断（指导） */
+  verdict: 'strong' | 'likely' | 'weak' | 'none' | 'missing'
+  verdictText: string
+  paths: FogPathHit[]
+  scenes: string[]
+  times: FogTimes
+  height: FogHeight
   guide: string[]
+  sourceNote: string
 }
 
 /** 天象的稀有度评级 —— 词库、当次卡片、名片共用同一套词 */
@@ -397,6 +469,10 @@ export interface Row {
   profLabel: string
   rainbow: boolean
   rainbowScore: number
+  /** 彩虹机会分实际使用的白天整点（HH:MM）；找不到 6°–42° 太阳高度时次时为空串 */
+  rainbowTime?: string
+  /** 雾卡本地缓存兜底数据（目标日 00–12 时，惰性计算；只读气象缓存，不参与霞光评分） */
+  fogLocal?: FogHourPoint[]
   clarity: number
   /** 云隙光 / 丁达尔（旧字段名保留，含义已明确为“云隙光”） */
   rays: number
@@ -419,7 +495,7 @@ export interface Row {
   rainRelief?: number
   /** 窗口内平均大气质量（AOD 斜程换算的参考光程） */
   aodRefMass?: number | null
-  /** 该时次的 9 层气压云量（%），供影子分数做「垂直连续云」判断；缺测为 null */
+  /** 该时次的 8 层气压云量（%），供影子分数做「垂直连续云」判断；缺测为 null */
   levelCover?: Array<{ hPa: number; coverPct: number | null; heightM: number | null }> | null
   /**
    * 中云「云底照亮」窗口 + 云种分类（2026-11-05 新增）。

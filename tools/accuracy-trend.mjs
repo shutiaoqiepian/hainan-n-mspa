@@ -88,6 +88,15 @@ try {
     if (m === 'aFalseAlarmWarning' && A.judged >= 10 && typeof A.falseAlarmRate === 'number' && A.falseAlarmRate >= 25) {
       due.push([item, 'A 级误报率 ' + A.falseAlarmRate + '%（n=' + A.judged + '）'])
     }
+    if (m === 'aSamples30dOrFaWarning') {
+      const byDays = dates.length >= 30
+      const byFa = A.judged >= 10 && typeof A.falseAlarmRate === 'number' && A.falseAlarmRate >= 25
+      if (byDays || byFa) {
+        due.push([item, byDays
+          ? 'A 级已覆盖 ' + dates.length + ' 天（≥30 天触发线已到）'
+          : 'A 级误报率 ' + A.falseAlarmRate + '%（n=' + A.judged + '）'])
+      }
+    }
   }
   if (due.length) {
     console.log('')

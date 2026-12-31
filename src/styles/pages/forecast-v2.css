@@ -659,7 +659,7 @@ button.fcl-row.open { background: var(--fill-2); }
 /* 中云云底照亮窗口：摄影上最实用的一个数（几点到几分去拍） */
 .fcl-midlit {
   margin: 6px 0 0; padding: 6px 8px; border-radius: var(--r-sm);
-  background: var(--surface-2); border-left: 2px solid var(--warn);
+  background: var(--surface-2, var(--fill-2)); border-left: 2px solid var(--warn);
   font-size: 0.71875rem; line-height: 1.55; color: var(--text-2);
 }
 .fcl-midlit b { color: var(--text); font-weight: 600; }
@@ -710,7 +710,7 @@ button.fcl-row.open { background: var(--fill-2); }
   font-size: 0.71875rem;
   line-height: 1.5;
   color: var(--text-2);
-  background: var(--surface-2);
+  background: var(--surface-2, var(--fill-2));
   border-left: 2px solid var(--accent-b);
   border-radius: 0 6px 6px 0;
 }
@@ -1453,17 +1453,13 @@ button.fcl-row.open { background: var(--fill-2); }
   }
 }
 
-/* ---------- 雾卡片：唯一带百分比的天象 ----------
-   它和普通天象卡片同宽同高（都挂在 .fc-tipcards 网格里），
-   但展开后内容多得多：逐条判据 + 指导。所以打开时让它横跨整行。 */
+/* ---------- 雾卡片：平流雾 / 海雾 / 低空云海 ----------
+   未展开时与普通天象卡片同宽，展开后内容多（三路径 + 时间窗 + 高度区间 + 机场实况 + 逐条依据），
+   所以打开时横跨整行。 */
 .fc-tipcard.fc-fog[open] {
   grid-column: 1 / -1;
 }
-/* 冷面条件不满足时整体压暗：结论是「这一类雾基本不可能」，
-   不能让它看起来和正常机会一样亮。 */
-.fc-tipcard.fc-fog.is-blocked {
-  border-style: dashed;
-}
+.fc-fog-subline { margin-top: 2px; font-variant-numeric: tabular-nums; }
 .fc-fog-badge {
   flex: 0 0 auto;
   font-style: normal;
@@ -1573,3 +1569,139 @@ button.fcl-row.open { background: var(--fill-2); }
 .fc-fog-guide > b { display: block; color: var(--text-2); margin-bottom: 6px; }
 .fc-fog-guide ul { margin: 0; padding-left: 18px; }
 .fc-fog-guide li { margin: 5px 0; line-height: 1.7; color: var(--muted); }
+
+/* 雾卡扩展区块（三路径 / 时间窗 / 高度 / METAR / 回填） */
+.fc-fog-warn {
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(224, 192, 122, 0.32);
+  background: rgba(224, 192, 122, 0.06);
+  color: var(--text-2);
+  line-height: 1.65;
+}
+.fc-fog-sec {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--fc-line);
+}
+.fc-fog-sec > h4 {
+  margin: 0 0 6px;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.fc-fog-sec p { margin: 4px 0 0; }
+.fc-fog-mainline { color: var(--text); line-height: 1.65; }
+.fc-fog-muted { color: var(--muted-2); font-size: 0.71875rem; line-height: 1.65; }
+
+.fc-fog-paths {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 7px;
+}
+.fc-fog-paths li {
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--fc-line);
+  background: var(--fill-1);
+}
+.fc-fog-paths li.is-on {
+  border-color: rgba(154, 217, 184, 0.42);
+  background: rgba(154, 217, 184, 0.06);
+}
+.fc-fog-paths .ph-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fc-fog-paths .ph-top b { font-size: 0.75rem; }
+.fc-fog-paths .ph-top em {
+  flex: 0 0 auto;
+  font-style: normal;
+  font-size: 0.6875rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--fill-3);
+}
+.fc-fog-paths .ph-top em.is-yes { color: #9ad9b8; border-color: rgba(154, 217, 184, 0.38); }
+.fc-fog-paths .ph-top em.is-off { color: var(--muted-2); }
+.fc-fog-paths p { font-size: 0.71875rem; line-height: 1.6; color: var(--muted); }
+
+.fc-fog-scenes { font-size: 0.71875rem; color: var(--muted-2); }
+.fc-fog-scenes span {
+  display: inline-block;
+  margin: 4px 5px 0 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--fc-line);
+  color: var(--text-2);
+}
+
+.fc-fog-golden {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--r-sm);
+  background: rgba(224, 192, 122, 0.1);
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-fog-metar-grid {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.71875rem;
+}
+.fc-fog-metar-grid li b { margin-right: 6px; color: var(--muted); font-weight: 500; }
+.fc-fog-trends { margin-top: 8px; font-size: 0.71875rem; }
+.fc-fog-trends ul { margin: 4px 0 0; padding-left: 18px; }
+.fc-fog-trends li { margin: 3px 0; line-height: 1.6; }
+.fc-fog-trends small { color: var(--muted-2); margin-left: 4px; }
+
+.fc-fog-rawbtn {
+  margin-top: 8px;
+  padding: 2px 8px;
+  font-size: 0.6875rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--fc-line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.fc-fog-rawbtn:hover { color: var(--text-2); border-color: var(--line-strong); }
+.fc-fog-rawcode {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  background: var(--fill-1);
+  border: 1px solid var(--fc-line);
+  font-size: 0.6875rem;
+  word-break: break-all;
+  color: var(--text-2);
+  user-select: all;
+}
+
+.fc-fog-fb {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--fc-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.fc-fog-fbbtn {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--accent-a-line, var(--line-strong));
+  background: var(--fill-2);
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.fc-fog-fbbtn:hover { border-color: var(--accent-a); }

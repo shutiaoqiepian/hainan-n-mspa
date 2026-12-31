@@ -55,7 +55,7 @@ function toggle(level: number): void {
           <template v-else>
             <b>{{ l.genus }}</b>
             <small v-if="l.species && l.species !== l.genus">· {{ l.species }}</small>
-            <small v-if="l.lit" class="fcp-lit">· 能被夕阳照亮</small>
+            <small v-if="l.lit" class="fcp-lit">· 可能被阳光照亮</small>
           </template>
         </span>
         <i class="fcp-caret" aria-hidden="true">{{ openKey === l.level ? '−' : '?' }}</i>
@@ -73,7 +73,7 @@ function toggle(level: number): void {
     </div>
 
     <p class="fcp-foot">
-      高度是该气压层的位势高度；低于 2 km 为低云、2–6 km 为中云、高于 6 km 为高云（WMO 国际云图分档）。
+      高度是该气压层的位势高度（海拔近似）；本站粗略按 &lt;2 km 低云、2–6 km 中云、≥6 km 高云分层（WMO 正式层面随纬度变化且各层重叠）。
       云种由「云量 + 湿度 + 温度 + 降水」推得，不是实测。<b>点任意一行</b>（电脑上鼠标停上去也行）看这一层的判据。
     </p>
   </div>

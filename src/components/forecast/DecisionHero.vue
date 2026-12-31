@@ -23,14 +23,9 @@ const emit = defineEmits<{ (e: 'showLayers'): void }>()
  * 带的是机位**名字 + 经纬度**，不是 id —— 因为 spots.json 里没有 id 字段，
  * 而 /cross 的 national-index.json 里两者都有：那边会先按名字在全国 224 机位里
  * 精确匹配（resolveIncoming），匹配不到再按经纬度就近找。
- * 时次和方位不带：全国机位只有「当天日落方位」那一个剖面，
- * /cross 会自己选最接近日落的时次。
- *
  * ★ 必须带 kind（sunrise / sunset）。
- *   2026-11-04 用户报「我选的是日出，剖面却是日落」：
- *   原来这里不传 kind，/cross 又只有日落逻辑，于是从「朝霞」卡片点进去
- *   看到的仍是西面 254° 的日落剖面 —— 数据没错，但答非所问。
- *   /cross 读到 kind=sunrise 时会明确告诉用户「这是日落剖面，不是朝霞」。
+ *   2026-11-04 起全国机位同时有日出和日落两份剖面；/cross 按 kind 加载对应那份，
+ *   只有该机位缺朝霞剖面时才回退日落并在页面上提示（见 CrossSectionPage 的 sunriseFallback）。
  */
 const crossHref = computed(() => {
   const sp = props.row.spot
@@ -128,7 +123,7 @@ const opps = computed(() => {
     { k: '通透', v: v.clarity, w: clarityLabel(v.clarity), c: '#4fb3e8', note: '气溶胶 + 能见度 + 云量' },
     { k: '云隙光', v: v.rays, w: raysLabel(v.rays), c: '#ffd166', note: '丁达尔 · 耶稣光' },
     { k: '光柱', v: v.pillar, w: pillarLabel(v.pillar), c: '#c9a6ff', note: '冰晶竖着反射阳光' },
-    { k: '彩虹', v: v.rainbowScore, w: rainbowLabel(v.rainbowScore), c: '#7fd6a8', note: '太阳 3–42° + 有雨' }
+    { k: '彩虹', v: v.rainbowScore, w: rainbowLabel(v.rainbowScore), c: '#7fd6a8', note: v.rainbowTime ? '按 ' + v.rainbowTime + ' 白天时次评估' : '白天时段评估' }
   ]
 })
 

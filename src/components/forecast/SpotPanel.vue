@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import CloudProfile from './CloudProfile.vue'
 import HourTable from './HourTable.vue'
-import { FACE_AZ } from '@/lib/forecast/sun'
 import { layerVerdict, sunPillarNote } from '@/lib/forecast/scoring'
 import { state } from '@/lib/forecast/state'
 import { dateText } from '@/lib/forecast/time'
@@ -22,24 +20,21 @@ const layers = computed(() => [...d.value.layers].reverse())
 const verdicts = computed(() =>
   Object.fromEntries(d.value.layers.map((l) => [l.level, layerVerdict(l)]))
 )
-const pillarNote = computed(() => sunPillarNote(d.value.layers, props.row.sunAz))
+const pillarNote = computed(() =>
+  sunPillarNote(d.value.layers, props.row.sunAz, {
+    score: props.row.pillar,
+    sunEl: props.row.detail.sunEl
+  })
+)
 
-/* 跳到大气剖面页：把这个机位的名字/坐标带过去，方位取机位朝向最近的可选方位。
-   注意 /cross 只覆盖 8 个代表机位，落到别的机位时那边会自动取最近的并说明。 */
-const CROSS_AZ = [240, 255, 265, 280, 295]
+/* 跳到大气剖面页：与决策卡的 crossHref 同一口径——按名字+坐标匹配全国机位，
+   并带上当前 kind，避免日出页点过去却落在日落剖面上。 */
 const crossHref = computed(() => {
-  const faceAz = FACE_AZ[props.row.spot.face] ?? 270
-  let best = CROSS_AZ[0]
-  let bd = Infinity
-  for (const a of CROSS_AZ) {
-    const d = Math.abs(a - faceAz)
-    if (d < bd) { bd = d; best = a }
-  }
   const q = new URLSearchParams({
     name: props.row.spot.n,
     lat: String(props.row.spot.lat),
     lon: String(props.row.spot.lon),
-    az: String(best)
+    kind: state.kind
   })
   return `cross.html?${q.toString()}`
 })
@@ -89,8 +84,6 @@ const sunRows = computed(() => {
     { k: '鲜艳度峰值', v: r.vividPeakTime + ' · ' + r.vividPeakLabel + ' ' + r.vividPeak, n: '窗口内颜色最浓' }
   ]
 })
-
-const consistency = computed(() => Math.min(100, Math.max(0, 100 - props.row.spread)))
 
 /* ---------- 剖面图的展开 / 收起 ----------
    云层结构那张卡在手机上要往下滚三屏才看得到，
@@ -186,7 +179,7 @@ const midLitText = computed(() => {
 const midLitTitle = computed(() => midLit.value?.why ?? '')
 
 const modelSummary = computed(
-  () => '一致度 ' + consistency.value + '% · 分歧 ±' + props.row.spread + ' 分 · 完整度 ' + props.row.quality.completeness + '%'
+  () => '分歧标准差 ' + props.row.spread + ' 分 · 完整度 ' + props.row.quality.completeness + '%'
 )
 const airSummary = computed(() => {
   const c = airCells.value
@@ -216,7 +209,7 @@ const hoursSummary = computed(() => {
         {{ row.spot.n }} · {{ dateText(d.date, d.weekday) }} {{ kindWord }} {{ d.time }}
         · 太阳高度 {{ d.sunEl == null ? '—' : d.sunEl.toFixed(1) + '°' }} · {{ d.genusText }}
       </span>
-      <a class="fcd2-cross" :href="crossHref" title="沿这个机位的朝向切开 50 km 空气，看云在哪一层">
+      <a class="fcd2-cross" :href="crossHref" title="沿这个机位的朝向切开 320 km 空气，看云在哪一层">
         看大气剖面 →
       </a>
     </div>
@@ -289,7 +282,7 @@ const hoursSummary = computed(() => {
           </div>
 
           <p v-show="!narrow || layersOpen" class="fcl-legend">
-            低云 &lt;2 km · 中云 2–6 km · 高云 &gt;6 km ·「可被照亮」= 薄到夕阳能从底下透过并染色。云属由「云量 + 湿度 + 温度 + 降水」推得，不是实测。
+            本站粗略分层：低云 &lt;2 km · 中云 2–6 km · 高云 ≥6 km（WMO 正式层面随纬度变化且各层重叠）。「可被照亮」按云种与下方厚云遮挡推得，不等于实际必被照亮。云属由「云量 + 湿度 + 温度 + 降水」推断，不是实测。
           </p>
 
           <p v-if="midLit" v-show="!narrow || layersOpen" class="fcl-midlit" :title="midLitTitle">
@@ -321,25 +314,20 @@ const hoursSummary = computed(() => {
             <div class="fcchain">
               <span class="st">原始分</span><b>{{ row.rawScore }}</b>
               <span class="arw">→</span><span class="st">逐时平滑</span><span class="arw">→</span>
-              <span class="st">朝向 / 云层结构</span><span class="arw">→</span>
+              <span class="st">朝向 / 湿度 / 时效</span><span class="arw">→</span>
               <b :style="{ color: row.level.color }">{{ row.score }}</b><span class="st">最终分</span>
             </div>
             <!-- 档位为什么写成区间（2026-11-06）：分数压在等级分界附近时，
                  「小烧」和「中烧」其实都说得通，这里把距离和分界点摊开讲清楚。 -->
             <p v-if="row.grade.isRange" class="fcd2-range">{{ row.grade.why }}。</p>
-            <div class="fcbox">
-              <span class="nm">8 模式一致度</span>
-              <span class="bar"><i :style="{ width: consistency + '%' }"></i></span>
-              <span class="sg">{{ consistency }}%</span>
-            </div>
-            <div class="fcbox">
+            <div class="fcbox" title="ECMWF、ICON、GFS 三家计分模式各自粗分的标准差（单模式时恒为 0），分歧越大分数打折越多（最多扣 28%）">
               <span class="nm">模式分歧</span>
               <span class="bar">
                 <i
                   :style="{ width: Math.min(100, row.spread * 2) + '%', background: row.spread >= 18 ? 'var(--warn)' : 'var(--muted)' }"
                 ></i>
               </span>
-              <span class="sg">±{{ row.spread }} 分{{ row.spread >= 18 ? '（已打折）' : '' }}</span>
+              <span class="sg">标准差 {{ row.spread }} 分{{ row.spread >= 18 ? '（已打折）' : '' }}</span>
             </div>
             <div class="fcbox">
               <span class="nm">数据完整度</span>
